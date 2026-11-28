@@ -37,6 +37,13 @@ class_name PlayerAbility
 ## Fires after the cost is paid and the ability actually starts. For SFX/VFX/UI
 ## that shouldn't have to know what the ability is.
 signal activated
+## Fires when a press was refused ONLY because the player is short on power —
+## every other gate passed. The HUD shakes this ability's label on it.
+signal insufficient_power
+
+## Name shown in the HUD. Empty = the node's name with spaces added
+## ("TossExplosive" → "Toss Explosive").
+@export var display_name: String = ""
 
 @export_group("Gating")
 ## Whether the player has this ability at all. Uncheck for something granted later
@@ -77,6 +84,11 @@ signal activated
 ## end), so a long ability with a short cooldown is usable again soon after it
 ## finishes.
 @export var cooldown: float = 0.0
+
+@export_group("Feedback")
+## Played on the player when a press is refused for lack of power. Empty = silent.
+@export var insufficient_power_sound: AudioStream = preload("res://assets/sounds/round-click-fx.wav")
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var insufficient_power_volume_db: float = 0.0
 
 @export var debug_log: bool = false
 
@@ -208,6 +220,8 @@ func try_activate() -> bool:
 	if not can_activate():
 		return false
 	if not try_spend():
+		if is_short_on_power():
+			_on_insufficient_power()
 		return false
 
 	_cooldown_left = cooldown
@@ -217,6 +231,11 @@ func try_activate() -> bool:
 	_activate()
 	activated.emit()
 	return true
+
+
+## The name the HUD shows: `display_name`, else the node name spaced out.
+func get_display_name() -> String:
+	return display_name if display_name != "" else String(name).capitalize()
 
 
 ## Grant the ability at runtime. The hook a progression system calls.
@@ -261,6 +280,20 @@ func try_spend() -> bool:
 	if power_cost > 0:
 		body.call("spend_power", power_cost)
 	return true
+
+
+## True when the power cost alone can't be paid right now.
+func is_short_on_power() -> bool:
+	if free_cast or power_cost <= 0 or body == null or not body.has_method("can_afford_power"):
+		return false
+	return not bool(body.call("can_afford_power", power_cost))
+
+
+func _on_insufficient_power() -> void:
+	Sfx.play_on(body, insufficient_power_sound, insufficient_power_volume_db)
+	if debug_log:
+		print("[%s] Not enough power (needs %d)" % [String(name), power_cost])
+	insufficient_power.emit()
 
 
 ## Can every cost be paid right now? For UI and for gating without committing.

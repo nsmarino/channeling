@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://bbkxthx1a2gux" path="res://assets/models/test/halberd.gltf" id="4_ijwuf"]
 [ext_resource type="PackedScene" uid="uid://dybwi8eu0j8nk" path="res://assets/models/character/human/dq-hero-dark.glb" id="4_iy4hj"]
 [ext_resource type="PackedScene" path="res://objects/abilities/power_slam/PowerSlam.tscn" id="6_slam"]
-[ext_resource type="PackedScene" path="res://objects/abilities/toss_explosive/TossExplosive.tscn" id="6_toss"]
 [ext_resource type="Script" uid="uid://bhmq8talgbatr" path="res://objects/components/ability_slots.gd" id="6_slots"]
+[ext_resource type="PackedScene" path="res://objects/abilities/toss_explosive/TossExplosive.tscn" id="6_toss"]
 [ext_resource type="Script" uid="uid://bh7xn2react0c" path="res://objects/components/hit_react_component.gd" id="7_hitreact"]
 [ext_resource type="Script" uid="uid://cx4msavkwt7bn" path="res://objects/components/dash_ability.gd" id="8_dash"]
 [ext_resource type="Script" uid="uid://dn6kt2xwvramr" path="res://objects/components/model_sway_component.gd" id="9_sway"]
@@ -26,13 +26,13 @@ radius = 0.2
 [sub_resource type="SphereShape3D" id="SphereShape3D_bump"]
 radius = 0.9
 
-[sub_resource type="Gradient" id="Gradient_ijwuf"]
+[sub_resource type="Gradient" id="Gradient_iy4hj"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.45, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_iy4hj"]
-gradient = SubResource("Gradient_ijwuf")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4d57e"]
+gradient = SubResource("Gradient_iy4hj")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
@@ -41,8 +41,8 @@ fill_to = Vector2(0.95, 0.5)
 collision_layer = 2
 script = ExtResource("1_player")
 starting_power = 10
-energy_regen = 15.0
-jump_energy_cost = 12.0
+energy_regen = 1.0
+jump_energy_cost = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2668393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -98,7 +98,7 @@ starting_loadout = Array[NodePath]([NodePath("PowerSlam"), NodePath("TossExplosi
 
 [node name="PowerSlam" parent="AbilitySlots" unique_id=712735678 instance=ExtResource("6_slam")]
 
-[node name="TossExplosive" parent="AbilitySlots" instance=ExtResource("6_toss")]
+[node name="TossExplosive" parent="AbilitySlots" unique_id=841204407 instance=ExtResource("6_toss")]
 
 [node name="DashAbility" type="Node" parent="." unique_id=1931096486]
 script = ExtResource("8_dash")
@@ -109,6 +109,8 @@ cooldown = 0.4
 
 [node name="HitReactComponent" type="Node" parent="." unique_id=1500000061]
 script = ExtResource("7_hitreact")
+flash_duration = 0.11
+flash_count = 3
 mesh_root_path = NodePath("../Model")
 
 [node name="ModelSway" type="Node" parent="." unique_id=618335865]
@@ -116,14 +118,15 @@ script = ExtResource("9_sway")
 
 [node name="HealAbility" type="Node" parent="." unique_id=1276619008]
 script = ExtResource("10_heal")
+display_name = "Heal"
 input_action = &"heal"
-power_cost = 10
+power_cost = 6
 usable_in_air = false
 cooldown = 0.5
 
 [node name="BlobShadow" type="Decal" parent="." unique_id=137032353]
 size = Vector3(1.2, 0.75, 2.5)
-texture_albedo = SubResource("GradientTexture2D_iy4hj")
+texture_albedo = SubResource("GradientTexture2D_4d57e")
 modulate = Color(0, 0, 0, 0.58)
 normal_fade = 0.5
 upper_fade = 0.0

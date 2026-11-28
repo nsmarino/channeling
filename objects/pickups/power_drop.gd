@@ -38,6 +38,12 @@ class_name PowerDrop
 ## Random pitch spread (0.05 = ±5%), so a burst of pickups doesn't sound identical.
 @export_range(0.0, 0.5, 0.01) var pickup_pitch_variation: float = 0.05
 
+@export_group("VFX")
+## One-shot particles played where the drop is collected — the ExplosiveOrb's
+## burst, in yellow. Its root should be a one-shot GPUParticles3D; it frees itself
+## when done. Empty = none.
+@export var collect_burst: PackedScene = preload("res://vfx/particles/PowerDropBurst.tscn")
+
 ## Speed below which the drop counts as settled. Checked at `settle_delay` so a
 ## drop still mid-bounce isn't frozen in mid-air.
 const SETTLE_SPEED: float = 0.6
@@ -113,4 +119,20 @@ func _collect(player: Node) -> void:
 	if player.has_method("add_power"):
 		player.call("add_power", power_restore)
 	Sfx.play_at(self, pickup_sound, global_position, pickup_sound_volume_db, pickup_pitch_variation)
+	_play_collect_burst()
 	queue_free()
+
+
+## Spawned into the scene rather than under the drop, which is freed this frame.
+func _play_collect_burst() -> void:
+	var world: Node = get_tree().current_scene
+	if collect_burst == null or world == null:
+		return
+	var burst := collect_burst.instantiate() as GPUParticles3D
+	if burst == null:
+		push_warning("[PowerDrop] collect_burst's root isn't a GPUParticles3D.")
+		return
+	world.add_child(burst)
+	burst.global_position = global_position
+	burst.finished.connect(burst.queue_free)
+	burst.restart()

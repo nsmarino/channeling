@@ -20,8 +20,14 @@ class_name HitReactComponent
 @export var flash_shader: Shader = preload("res://vfx/shaders/blink.gdshader")
 ## Flash colour.
 @export var flash_color: Color = Color(1.0, 0.05, 0.1, 1.0)
-## Seconds the flash fades from full to none.
+## Seconds ONE flash takes to fade from full to none.
 @export var flash_duration: float = 0.18
+## Flashes per hit. 1 = a single blink; more makes a throb — back-to-back
+## flashes, each fainter than the last. Total time = count × flash_duration.
+@export_range(1, 8, 1) var flash_count: int = 1
+## Peak of each flash after the first, relative to the one before it
+## (0.55: full, 55%, 30%…). 1 = every flash equally bright.
+@export_range(0.0, 1.0, 0.05) var flash_falloff: float = 0.55
 ## Peak positional jitter (world units), decays to 0.
 @export var shake_strength: float = 0.12
 ## Seconds the shake decays over.
@@ -42,7 +48,13 @@ var extra_offset: Vector3 = Vector3.ZERO
 var _mesh_root: Node3D = null
 var _mesh_rest: Vector3 = Vector3.ZERO
 var _flash_material: ShaderMaterial = null
-var _flash_timer: float = 0.0
+## Seconds since the current flash sequence started; < 0 = idle.
+var _flash_elapsed: float = -1.0
+# The sequence playing: one colour per pulse, each pulse's length, the falloff.
+var _seq_colors: Array[Color] = []
+var _seq_duration: float = 0.18
+var _seq_falloff: float = 1.0
+var _seq_pulse: int = -1
 var _shake_timer: float = 0.0
 
 
@@ -57,7 +69,10 @@ func _setup() -> void:
 
 ## Kick off a flash + shake and spawn the hit burst.
 func trigger() -> void:
-	_flash_timer = flash_duration
+	var colors: Array[Color] = []
+	for i in maxi(flash_count, 1):
+		colors.append(flash_color)
+	flash(colors, flash_duration, flash_falloff)
 	_shake_timer = shake_duration
 	_spawn_burst(hit_burst)
 
@@ -66,6 +81,19 @@ func trigger() -> void:
 ## the player (no such signal) calls this directly.
 func trigger_death() -> void:
 	_spawn_burst(death_burst)
+
+
+## Play a flash sequence on its own — no shake, no burst. One pulse per colour,
+## each `duration` long, each peak `falloff` × the one before. Replaces whatever
+## sequence is playing. For non-damage feedback (a heal) on the same overlay.
+func flash(colors: Array[Color], duration: float, falloff: float = 1.0) -> void:
+	if colors.is_empty() or _flash_material == null:
+		return
+	_seq_colors = colors.duplicate()
+	_seq_duration = maxf(duration, 0.001)
+	_seq_falloff = falloff
+	_seq_pulse = -1
+	_flash_elapsed = 0.0
 
 
 func _on_parent_hit(_amount: int) -> void:
@@ -77,9 +105,16 @@ func _on_parent_died() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _flash_material and _flash_timer > 0.0:
-		_flash_timer = maxf(_flash_timer - delta, 0.0)
-		_flash_material.set_shader_parameter("flash_modifier", _flash_timer / maxf(flash_duration, 0.001))
+	if _flash_material and _flash_elapsed >= 0.0:
+		var pulse: int = int(_flash_elapsed / _seq_duration)
+		if pulse != _seq_pulse and pulse < _seq_colors.size():
+			_seq_pulse = pulse
+			_flash_material.set_shader_parameter("flash_color", _seq_colors[pulse])
+		_flash_material.set_shader_parameter("flash_modifier", _flash_strength(_flash_elapsed))
+		_flash_elapsed += delta
+		if _flash_elapsed >= _seq_duration * _seq_colors.size():
+			_flash_elapsed = -1.0
+			_flash_material.set_shader_parameter("flash_modifier", 0.0)
 
 	if not _mesh_root:
 		return
@@ -89,6 +124,16 @@ func _physics_process(delta: float) -> void:
 		var decay := _shake_timer / maxf(shake_duration, 0.001)
 		shake = Vector3(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0), 0.0) * shake_strength * decay
 	_mesh_root.position = _mesh_rest + extra_offset + shake
+
+
+## Flash intensity `t` seconds into the sequence: pulse i snaps on at
+## falloff^i and fades linearly to 0 over its duration.
+func _flash_strength(t: float) -> float:
+	var pulse: int = int(t / _seq_duration)
+	if pulse >= _seq_colors.size():
+		return 0.0
+	var within: float = (t - pulse * _seq_duration) / _seq_duration
+	return pow(_seq_falloff, pulse) * (1.0 - within)
 
 
 func _resolve_mesh_root() -> void:
