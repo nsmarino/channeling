@@ -48,13 +48,13 @@ class_name DashAbility
 @export var face_dash_direction: bool = false
 
 @export_group("Attack")
-## BumpCombatComponent switched into mid-move mode for the dash, relative to this
-## component. Empty = a dash-through costs energy and bounces you like a walk-in.
+## BumpCombatComponent switched into mid-move mode for the dash, relative to the
+## player's root. Empty = a dash-through costs energy and bounces you like a walk-in.
 ##
 ## The dash has no damage number of its own: what a dash-through deals is decided
 ## by the same front/back rule as any other bump, because it IS one — you arrived
 ## faster, not differently.
-@export var bump_component_node: NodePath = ^"../BumpCombat"
+@export var bump_component_node: NodePath = ^"BumpCombat"
 
 @export_group("Impact")
 ## Bounce given to the PLAYER when the dash connects, back along the way it came.
@@ -81,10 +81,10 @@ class_name DashAbility
 @export_range(0.0, 0.5, 0.01) var sound_pitch_variation: float = 0.08
 
 @export_group("Aim")
-## Camera the input direction is measured against.
-@export var camera_node: NodePath = ^"../CameraPivot/SpringArm3D/Camera3D"
-## Model turned to face the dash, if `face_dash_direction` is on.
-@export var model_node: NodePath = ^"../Model"
+## Camera the input direction is measured against, relative to the player's root.
+@export var camera_node: NodePath = ^"CameraPivot/SpringArm3D/Camera3D"
+## Model turned to face the dash, if `face_dash_direction` is on (player-relative).
+@export var model_node: NodePath = ^"Model"
 
 var _camera: Node3D = null
 var _model: Node3D = null
@@ -102,9 +102,9 @@ var _connected: bool = false
 
 func _setup() -> void:
 	super._setup()
-	_camera = get_node_or_null(camera_node) as Node3D
-	_model = get_node_or_null(model_node) as Node3D
-	_bump = get_node_or_null(bump_component_node)
+	_camera = player_node(camera_node) as Node3D
+	_model = player_node(model_node) as Node3D
+	_bump = player_node(bump_component_node)
 	_sound_player = AudioStreamPlayer.new()
 	_sound_player.name = "DashSound"
 	add_child(_sound_player)

@@ -102,6 +102,10 @@ signal hit(amount: int)
 ## off the enemies in front of you. Starting at zero means an encounter opens with
 ## nothing banked.
 @export var max_power: int = 10
+## Power the player spawns with (clamped to `max_power`). 0 is the design default —
+## raise it to test power-costed abilities without farming drops first. Applied on
+## every load, so a restart refills it to this.
+@export_range(0, 100, 1) var starting_power: int = 0
 
 @export_category("Energy")
 ## Size of the energy pool. Abilities spend from it; it refills over time so
@@ -139,7 +143,8 @@ signal hit(amount: int)
 
 var hp: int = 0
 
-## Current power. Starts at 0, only ever granted by picking up a PowerDrop.
+## Current power. Starts at `starting_power` (0 by default); otherwise only ever
+## granted by picking up a PowerDrop.
 var power: int = 0
 
 ## Current energy. Regenerates toward max_energy every frame; abilities and jumps
@@ -204,7 +209,7 @@ func _ready() -> void:
 	_gravity = gravity_override if gravity_override > 0.0 \
 		else float(ProjectSettings.get_setting("physics/3d/default_gravity", 9.8))
 	hp = max_hp
-	power = 0  # earned, never granted
+	power = clampi(starting_power, 0, max_power)  # 0 by default: earned, not granted
 	energy = max_energy
 	if _pivot:
 		_yaw = _pivot.rotation.y

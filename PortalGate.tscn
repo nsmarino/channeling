@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bubcwebr5h8nt"]
+
+[ext_resource type="PackedScene" uid="uid://clv1pl14jut10" path="res://assets/models/architecture/portal-gate-temp.glb" id="1_5ej4g"]
+[ext_resource type="Script" uid="uid://bsyino8m8mr5r" path="res://objects/level/portal.gd" id="2_r3adi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gcm6"]
+size = Vector3(3, 3, 4)
+
+[node name="Node3D" type="Node3D" unique_id=492278707]
+
+[node name="basic" parent="." unique_id=523714748 instance=ExtResource("1_5ej4g")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="basic" unique_id=1189781645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.4)
+light_energy = 10.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_negative = true
+light_specular = 0.0
+
+[node name="Portal" type="Area3D" parent="." unique_id=777238677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -3.6000001)
+script = ExtResource("2_r3adi")
+target_scene = "uid://dusrite82uxx0"
+target_spawn = &"FromHamptons"
+metadata/_custom_type_script = "uid://bsyino8m8mr5r"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Portal" unique_id=1896776719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9999999, 0.7999997)
+shape = SubResource("BoxShape3D_7gcm6")

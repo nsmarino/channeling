@@ -28,6 +28,12 @@ func _ready() -> void:
 		_receiver = get_parent()
 
 
+## The node damage is forwarded to. Area-of-effect damage (ExplosiveOrb) uses it to
+## hit an owner once even when the blast overlaps several of its hitboxes.
+func get_receiver() -> Node:
+	return _receiver
+
+
 ## Called by the player's bump combat and by projectiles overlapping this hitbox.
 func receive_hit(amount: int) -> void:
 	if _receiver and _receiver.has_method("take_damage"):

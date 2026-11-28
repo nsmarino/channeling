@@ -4,8 +4,9 @@ class_name PowerSlamComponent
 ## Power move: spend collected PowerDrops to arc into the air and slam down in
 ## front of the player, damaging everything in the landing zone.
 ##
-## The trajectory is NOT hardcoded — it samples the Curve3D of a Path3D child of
-## the player (the NurbsPath3D authored with the editor gizmo). That path is the
+## The trajectory is NOT hardcoded — it samples the Curve3D of the `Trajectory`
+## Path3D child of this node (a NurbsPath3D authored with the editor gizmo; edit
+## it in PowerSlam.tscn, or in Player.tscn with Editable Children). That path is the
 ## in-engine equivalent of a root-motion bake: drag its control points in the
 ## viewport and the move re-tunes on the next play, with no Blender round-trip.
 ##
@@ -18,15 +19,17 @@ class_name PowerSlamComponent
 ## so the controller's gravity and input steering don't fight the curve.
 
 ## Gating, the energy cost, `free_cast`, the cooldown and the input action are all
-## inherited from PlayerAbility — set `input_action` to `power_slam` in the scene.
+## inherited from PlayerAbility. The slam is a SLOTTED ability: leave `input_action`
+## empty and equip it in the player's AbilitySlots, which fires it from its slot.
 ##
-## Path3D whose curve defines the trajectory, relative to this component.
-@export var path_node: NodePath = ^"../NurbsPath3D"
-## Camera whose horizontal heading aims the slam, relative to this component.
+## Path3D whose curve defines the trajectory, relative to THIS node — it ships as
+## the `Trajectory` child of PowerSlam.tscn, so the move carries its own arc.
+@export var path_node: NodePath = ^"Trajectory"
+## Camera whose horizontal heading aims the slam, relative to the player's root.
 ## Falls back to the Model's facing if it can't be resolved.
-@export var camera_node: NodePath = ^"../CameraPivot/SpringArm3D/Camera3D"
-## Model snapped to the aim heading on cast, relative to this component.
-@export var model_node: NodePath = ^"../Model"
+@export var camera_node: NodePath = ^"CameraPivot/SpringArm3D/Camera3D"
+## Model snapped to the aim heading on cast, relative to the player's root.
+@export var model_node: NodePath = ^"Model"
 ## Seconds the whole arc takes.
 @export_range(0.1, 3.0, 0.05) var duration: float = 0.6
 ## Optional time warp along the arc (x = time 0-1, y = distance travelled 0-1).
@@ -52,8 +55,8 @@ class_name PowerSlamComponent
 
 @export_group("Misc")
 ## BumpCombatComponent switched into airborne mode for the flight, relative to
-## this component. Leave empty to skip the handoff.
-@export var bump_component_node: NodePath = ^"../BumpCombat"
+## the player's root. Leave empty to skip the handoff.
+@export var bump_component_node: NodePath = ^"BumpCombat"
 
 var _path: Path3D = null
 var _model: Node3D = null
@@ -73,9 +76,9 @@ var _start_basis: Basis = Basis.IDENTITY
 func _setup() -> void:
 	super._setup()
 	_path = get_node_or_null(path_node) as Path3D
-	_model = get_node_or_null(model_node) as Node3D
-	_camera = get_node_or_null(camera_node) as Node3D
-	_bump = get_node_or_null(bump_component_node)
+	_model = player_node(model_node) as Node3D
+	_camera = player_node(camera_node) as Node3D
+	_bump = player_node(bump_component_node)
 	if _path == null or _path.curve == null:
 		push_warning("[PowerSlam] No Path3D curve at '%s' — the slam is disabled." % path_node)
 
@@ -165,7 +168,9 @@ func _advance(delta: float) -> void:
 func _point_at(travel: float) -> Vector3:
 	var curve: Curve3D = _path.curve
 	var local: Vector3 = curve.sample_baked(travel * curve.get_baked_length())
-	# Respect the Path3D's own offset/rotation under the player.
+	# Respect the Path3D's own offset/rotation. Its LOCAL transform, read as
+	# player-local space: the ability node above it isn't spatial, so nothing
+	# else positions it.
 	local = _path.transform * local
 	return _start_pos + _start_basis * local
 

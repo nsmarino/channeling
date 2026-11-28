@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://be2y8p0rt8i2p" path="res://assets/brackeys-vfx/particles/alpha/light_01_a.png" id="1_light"]
+
+[sub_resource type="Gradient" id="Gradient_motes"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(0.6, 1, 0.45, 0, 0.55, 1, 0.4, 0.85, 0.4, 0.9, 0.3, 0.6, 0.3, 0.75, 0.2, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_motes"]
+gradient = SubResource("Gradient_motes")
+
+[sub_resource type="Curve" id="Curve_motes_scale"]
+_data = [Vector2(0, 0), 0.0, 4.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4), -0.8, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_motes_scale"]
+curve = SubResource("Curve_motes_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_motes"]
+emission_shape = 3
+emission_box_extents = Vector3(20, 6, 20)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.12
+gravity = Vector3(0.04, -0.03, 0.02)
+damping_min = 0.01
+damping_max = 0.03
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_motes_scale")
+color_ramp = SubResource("GradientTexture1D_motes")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 6.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.04
+turbulence_influence_max = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_motes"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_light")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_motes"]
+material = SubResource("StandardMaterial3D_motes")
+size = Vector2(0.075, 0.075)
+
+[node name="LocationParticles" type="GPUParticles3D"]
+editor_description = "Ambient motes over a whole location: they drift down slowly and wander on turbulence.
+
+Place it over the middle of the area. The box they spawn in is Process Material > Emission Shape > Box Extents (half-sizes, metres; default 40 x 12 x 40 m), centred on this node, so set the node's height to about the middle of the air you want filled. They fall about 4 m over their life.
+
+Density = Amount: scale it with the box's area. Preprocess fills the air before the level appears.
+If you enlarge the box, enlarge Visibility AABB to match or motes pop out at the edges of view."
+amount = 800
+lifetime = 14.0
+preprocess = 14.0
+randomness = 0.5
+visibility_aabb = AABB(-22, -12, -22, 44, 20, 44)
+process_material = SubResource("ParticleProcessMaterial_motes")
+draw_pass_1 = SubResource("QuadMesh_motes")

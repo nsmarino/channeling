@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://b32e4wns2c2tm" path="res://resources/items/smoldering_ember.tres" id="4_ember_item"]
 [ext_resource type="Script" uid="uid://caki6d3is5hve" path="res://objects/level/flag_spawner.gd" id="5_spawner"]
 [ext_resource type="PackedScene" uid="uid://dxp3e6puqojrj" path="res://objects/ember.tscn" id="6_ember_scene"]
+[ext_resource type="PackedScene" uid="uid://ds0abvhd5gxfh" path="res://assets/models/character/baby-bird.glb" id="7_0m218"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_npc"]
 radius = 0.2
@@ -26,6 +27,7 @@ radius = 2.0
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=258421617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_npc")
 surface_material_override/0 = SubResource("StandardMaterial3D_npc")
 
@@ -46,7 +48,11 @@ shape = SubResource("CylinderShape3D_talk")
 
 [node name="say_Describe" type="Node" parent="Interaction" unique_id=1975350246]
 script = ExtResource("2_0m218")
-lines = Array[String](["A baby bird that fell from its nest. It looks cold and hungry."])
+lines = Array[String](["A baby Gevi-Dava...Its mother has abandoned the nest."])
+
+[node name="say_Describe2" type="Node" parent="Interaction" unique_id=861029428]
+script = ExtResource("2_0m218")
+lines = Array[String](["It looks cold and hungry."])
 
 [node name="use_GiveEmber" type="Node" parent="Interaction" unique_id=1540563108]
 script = ExtResource("3_use")
@@ -76,3 +82,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8493595, 0, -0.82377607)
 script = ExtResource("5_spawner")
 scene = ExtResource("6_ember_scene")
 flag = &"gave_ember_to_bird"
+
+[node name="BabyBird" parent="." unique_id=1643677072 instance=ExtResource("7_0m218")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41960055, 0)
+
+[node name="Skeleton3D" parent="BabyBird/rig" parent_id_path=PackedInt32Array(1643677072, 1374825605) index="0" unique_id=1450056567]
+bones/1/rotation = Quaternion(0.68837094, -0.1183127, 0.6342691, -0.33143675)
+bones/8/rotation = Quaternion(0.68837094, 0.1183127, -0.6342691, -0.33143675)
+bones/15/position = Vector3(4.2409996e-09, -0.20238848, 0.6549365)
+bones/16/position = Vector3(-7.126154e-14, -1.1641532e-08, -1.2514646e-08)
+bones/16/rotation = Quaternion(0.9071151, 0.12843876, 0.05619046, 0.39684784)
+bones/18/position = Vector3(-1.6439455e-15, 0.2114803, 0.2854573)
+bones/18/rotation = Quaternion(-0.70100003, 0.092730105, 0.70100015, -0.092730016)
+bones/19/rotation = Quaternion(6.9238792e-09, 2.5608498e-08, 0.34555492, 0.9383986)
+bones/20/rotation = Quaternion(-2.021815e-08, 1.9804347e-08, 0.24254787, 0.97013956)
+bones/21/position = Vector3(-0.03796468, -0.039018035, 0.0089709805)
+bones/21/rotation = Quaternion(0.5124143, -0.4778199, -0.54371536, -0.46205357)
+bones/22/rotation = Quaternion(0.73468727, 0.13973646, -0.64223516, -0.168055)
+bones/23/rotation = Quaternion(0.14244781, -0.031048466, 0.14346543, 0.97885764)
+bones/24/rotation = Quaternion(-0.62188137, 0.1312141, 0.75640655, -0.15458189)
+bones/25/rotation = Quaternion(0.16094926, 0.03086489, -0.16209936, 0.9730707)
+bones/26/position = Vector3(0.17393863, 0.29955488, 0.28698644)
+bones/26/rotation = Quaternion(0.70180243, 0.67093784, -0.08644898, 0.22325423)
+bones/28/position = Vector3(-0.15853062, 0.29955485, 0.2670269)
+bones/28/rotation = Quaternion(0.70165414, -0.67131704, 0.08764375, 0.22211157)
+
+[editable path="BabyBird"]

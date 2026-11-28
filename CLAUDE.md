@@ -40,6 +40,11 @@ It covers the action system, the component map, testing practice and the traps.
 - **`objects/`**
   - `player/` — third-person player (`player.gd` + `Player.tscn`).
   - `components/` — reusable behaviour components + the `Component` base.
+  - `abilities/` — one self-contained scene per slottable player ability, with
+    its scripts: `power_slam/` (slot 1), `toss_explosive/` (slot 2: lobs an
+    `ExplosiveOrb` that detonates on a fuse, damaging enemy HitBoxes in its
+    radius once each — orb tuning on `ExplosiveOrb.tscn`, throw on
+    `TossExplosive.tscn`); see Player abilities.
   - `enemy/` — `Destructible` / `Enemy` bases, `actions/` (the AI action library),
     concrete enemies, the blast system, movement patterns.
   - `breakables/` — `Breakable` base + Mushroom 1.
@@ -217,7 +222,30 @@ bake or it will overwrite another location's lightmap.
 Third-person `CharacterBody3D`, mouse/keyboard and gamepad interchangeable. The
 body never rotates: look lives on a `CameraPivot`, facing on a `Model` child.
 Rig: `Player → CameraPivot → SpringArm3D → Camera3D`, plus `Model`, `BumpCombat`,
-`PowerSlamComponent`, `LockOnComponent`.
+`LockOnComponent`, the fixed abilities (`DashAbility`, `HealAbility`) and
+`AbilitySlots` (holding `PowerSlam` and `TossExplosive`).
+
+**Player abilities** (`PlayerAbility`, `objects/components/player_ability.gd`)
+come in two kinds. **Fixed** ones (Dash, Heal) sit directly on the player and
+read their own `input_action`. **Slotted** ones are children of **`AbilitySlots`**
+(`ability_slots.gd`), leave `input_action` empty (AbilitySlots clears and warns
+if not), and are fired by the slot buttons in `slot_actions` (`ability_1`,
+`ability_2`). Every child of AbilitySlots is *owned*; `starting_loadout` (paths
+to those children, one per slot) says what's *equipped*. `equip(slot, ability)`
+swaps if the ability is already in another slot, `unequip(slot)`,
+`add_ability(ability, slot)` adopts a newly instanced one, and
+`loadout_changed(slot, ability)` is for a HUD. Owned abilities are never freed —
+one unequipped mid-cast finishes normally, and cooldowns keep running — because
+freeing an ability that holds the body claim would freeze the player.
+A slotted ability is its own scene under `objects/abilities/` carrying its tuning
+and helper nodes (PowerSlam's arc is its `Trajectory` NurbsPath3D child; its
+local transform is read as player-local space). Abilities resolve the player by
+ancestry, not parent, and reach the rig with **player-relative** paths through
+`player_node(path)` (`^"Model"`, `^"CameraPivot/SpringArm3D/Camera3D"`,
+`^"BumpCombat"`) — never `../` paths, so moving one between fixed and slotted is
+just moving its node. Phase 1 only: the loadout is the Inspector export; owned
+abilities and the loadout will move to a session autoload (like `Inventory`) once
+abilities can be picked up, since the player node is rebuilt on restart.
 
 **Three distinct ways to move the player from outside** — pick deliberately:
 
@@ -528,7 +556,8 @@ player. The brain collects regions from the actions that reference them.
 ### Input map (`project.godot`)
 
 Keyboard + gamepad throughout. `move_*` (WASD **and** IJKL), `jump`, `look_*`,
-`lock_on` (O / R3), `attack` (LMB / R2), `power_slam` (`;` / X), `interact`
+`lock_on` (O / R3), `attack` (LMB / R2), `dash` (H / LB), `heal` (P),
+`ability_1` (`[` / X), `ability_2` (`'`; no pad button yet), `interact`
 (E / Y), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
 `key_item_prev` / `key_item_next` (← → / d-pad left, right).
 

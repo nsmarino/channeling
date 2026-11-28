@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ijktbaavdm6b" path="res://objects/components/power_slam_component.gd" id="1_slam"]
+[ext_resource type="Script" uid="uid://cn8rbspth3d0a" path="res://addons/nurbs_path/nurbs_path_3d.gd" id="2_nurbs"]
+
+[sub_resource type="Curve" id="Curve_t2uaq"]
+_data = [Vector2(0, 0), 0.0, 0.17514817, 0, 0, Vector2(1, 1), 3.014817, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve3D" id="Curve3D_ijwuf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.6666667, 1.6666666, 0.6666667, 0, 0, 0, 0.33333337, -0.83333325, 0.16666675, -0.3333333, 0.8333335, -0.16666663, 1, 4.1666665, 1.1666666, 0.3333333, 0.8333335, 2.3333333, -0.33333337, -0.83333325, -2.3333333, -1, 4.1666665, -2.3333333, -0.6666667, 1.6666666, 3.666667, 0, 0, 0, 0, 0, -12),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[node name="PowerSlam" type="Node"]
+script = ExtResource("1_slam")
+duration = 1.0
+time_curve = SubResource("Curve_t2uaq")
+impact_damage = 2
+energy_cost = 40.0
+power_cost = 4
+usable_in_air = false
+
+[node name="Trajectory" type="Path3D" parent="."]
+curve = SubResource("Curve3D_ijwuf")
+script = ExtResource("2_nurbs")
+control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(2, 5, 2), Vector3(-2, 5, -1), Vector3(0, 0, -12)])
+metadata/_custom_type_script = "uid://cn8rbspth3d0a"

@@ -46,7 +46,9 @@ signal activated
 
 @export_group("Input")
 ## Input action that triggers it. Empty = never self-triggers, for an ability
-## driven by something else calling try_activate().
+## driven by something else calling try_activate() — which is how every SLOTTED
+## ability works: AbilitySlots owns the slot buttons and fires what's equipped.
+## Set this only on fixed abilities that live directly on the player (Dash).
 @export var input_action: StringName = &""
 
 @export_group("Cost")
@@ -85,6 +87,13 @@ var _cooldown_left: float = 0.0
 
 
 func _setup() -> void:
+	# The player, not merely the parent: a slotted ability sits under AbilitySlots,
+	# so Component's default host (get_parent()) would be the container. An
+	# explicit host_path still wins.
+	if host_path == NodePath():
+		var player := _find_player_ancestor()
+		if player:
+			host = player
 	body = host as CharacterBody3D
 	# Live from spawn. `is_active` is normally driven by Destructible's
 	# _dispatch_active() broadcast, but the player is not a Destructible and
@@ -105,6 +114,27 @@ func _physics_process(delta: float) -> void:
 
 	if input_action != &"" and Input.is_action_just_pressed(input_action) and _host_accepts_input():
 		try_activate()
+
+
+## Nearest CharacterBody3D above this node — the player, however deep the ability
+## is nested (directly on the player, or under AbilitySlots).
+func _find_player_ancestor() -> CharacterBody3D:
+	var node: Node = get_parent()
+	while node:
+		if node is CharacterBody3D:
+			return node as CharacterBody3D
+		node = node.get_parent()
+	return null
+
+
+## Resolve a node on the PLAYER by a path relative to the player's root, e.g.
+## ^"Model" or ^"CameraPivot/SpringArm3D/Camera3D". Abilities reach the rig this
+## way rather than with ../ paths, so the same ability works wherever it is
+## parented. Call from _setup() (after super._setup()) or later.
+func player_node(path: NodePath) -> Node:
+	if body == null or path == NodePath():
+		return null
+	return body.get_node_or_null(path)
 
 
 ## False while the player's control is suspended (cutscene, interaction).
