@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/abilities/spin_slash/spin_slash_ability.gd" id="1_spin"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
+radius = 2.5
+
+[node name="SpinSlash" type="Node"]
+script = ExtResource("1_spin")
+power_cost = 3
+usable_in_air = false
+cooldown = 0.5
+
+[node name="HitSphere" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitSphere"]
+shape = SubResource("SphereShape3D_hit")

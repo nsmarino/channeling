@@ -657,7 +657,7 @@ metadata/vs_commit_mode = 2
 shape = SubResource("ConvexPolygonShape3D_d1eu7")
 
 [node name="rockwall8" parent="NavigationRegion3D/Ground" unique_id=1959608523 instance=ExtResource("13_d1eu7")]
-transform = Transform3D(0.8985246, 0, -0.43892324, 0, 1, 0, 0.43892324, 0, 0.8985246, -30.055, -6.718, -22.586)
+transform = Transform3D(0.9867672, 0, -0.16214323, 0, 1, 0, 0.16214323, 0, 0.9867672, -27.196629, -6.718, -34.5239)
 
 [node name="Cube" parent="NavigationRegion3D/Ground/rockwall8" index="0" unique_id=1133099672]
 mesh = SubResource("ArrayMesh_li4kh")
@@ -966,6 +966,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.997254, 0, -1.1920929e-07)
 transform = Transform3D(0.9250972, -0.076452225, 0.37195474, 0.070933335, 0.99707323, 0.028520234, -0.37304655, 0, 0.92781276, -22.233047, -0.24804688, -15.676544)
 
 [node name="rockskirt" parent="NavigationRegion3D/Ground/bluff-wall2" unique_id=1038929477 instance=ExtResource("19_5b5yo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.997254, 0, -1.1920929e-07)
+
+[node name="bluff-wall8" parent="NavigationRegion3D/Ground" unique_id=362202263 instance=ExtResource("18_qs0uc")]
+transform = Transform3D(0.9250972, -0.076452225, 0.37195474, 0.070933335, 0.99707323, 0.028520234, -0.37304655, 0, 0.92781276, -27.544758, -0.4371338, -20.482376)
+
+[node name="rockskirt" parent="NavigationRegion3D/Ground/bluff-wall8" unique_id=455322944 instance=ExtResource("19_5b5yo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.997254, 0, -1.1920929e-07)
 
 [node name="triangle-rock10" parent="NavigationRegion3D/Ground" unique_id=782036372 instance=ExtResource("17_eul3c")]
@@ -1604,7 +1610,7 @@ size = Vector3(7, 25, 6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -6.6, -44.149998)
 size = Vector3(10, 23, 4.7000003)
 
-[node name="Node3D" parent="NavigationRegion3D" unique_id=492278707 instance=ExtResource("39_ichg8")]
+[node name="PortalToHub" parent="NavigationRegion3D" unique_id=492278707 instance=ExtResource("39_ichg8")]
 transform = Transform3D(-0.9659258, 0.06698732, -0.25000006, 0, 0.9659258, 0.25881904, 0.25881916, 0.25, -0.93301266, 9.6, -2.2, 17)
 
 [node name="EnemyCoordinator" type="Node" parent="." unique_id=1575834191]
@@ -1613,10 +1619,6 @@ max_attackers = 2
 
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=240514062]
 visible = false
-
-[node name="Cutscenes" type="Node3D" parent="." unique_id=783004402]
-
-[node name="Portals" type="Node3D" parent="." unique_id=1279512129]
 
 [node name="Lights" type="Node3D" parent="." unique_id=223197341]
 

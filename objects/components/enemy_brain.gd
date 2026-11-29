@@ -42,9 +42,14 @@ enum State { WANDER, CHASE, COMBAT }
 @export var can_chase: bool = true
 
 @export_group("Navigation")
-## How far off the navmesh a projected step may land before it counts as blocked.
-## Read by actions through `is_navigable()`.
-@export var navmesh_tolerance: float = 1.0
+## How far a projected step may land from walkable navmesh before it counts as
+## blocked (metres). Keep it well under the bake's agent_radius (0.5) — that gap
+## is what makes walls solid. Read through `is_navigable()`.
+@export_range(0.0, 1.0, 0.01) var navmesh_tolerance: float = 0.1
+## How far above or below the creature's feet a step may find walkable navmesh,
+## so a step can't hop onto a ledge or another level. Match the bake's
+## agent_max_climb (0.5 in the template).
+@export_range(0.0, 3.0, 0.05) var navmesh_max_step: float = 0.5
 
 @export_group("References")
 ## Container whose EnemyAction children are this enemy's combat repertoire.

@@ -33,6 +33,11 @@ class_name MovementComponent
 @export var follow_navmesh_height: bool = true
 ## How quickly the height catches up with the navmesh (higher = tighter).
 @export var height_follow_speed: float = 12.0
+## How far above or below the creature's feet the height-follow looks for ground.
+## Ground outside this band (a ledge overhead, a drop below) is ignored, so the
+## body is never lifted onto a ledge it is merely standing beside. Match the bake's
+## agent_max_climb, with a little slack.
+@export_range(0.1, 3.0, 0.05) var height_search: float = 0.6
 
 var _body: CharacterBody3D = null
 var _player: Node3D = null
@@ -205,21 +210,41 @@ func _snap_to_navmesh() -> void:
 	if not map.is_valid():
 		return  # not nav-driven, or the map isn't ready; leave it where it landed.
 	var offset: float = _nav_height_offset if _ensure_nav_offset(map) else 0.0
-	_body.global_position = NavigationServer3D.map_get_closest_point(map, _body.global_position) \
+	# From the feet, not the origin, so a ledge level with the origin doesn't win.
+	_body.global_position = NavigationServer3D.map_get_closest_point(map, get_feet_position()) \
 			+ Vector3.UP * offset
 
 
 ## Ease the body's height toward the navmesh surface under it (plus its placed
 ## offset). Horizontal motion is left alone — this only answers "how high is the
 ## ground here", which is all a shapeless body moving sideways is missing.
+##
+## Looks for the surface along a short vertical segment through the FEET, rather
+## than for the mesh point nearest the body in 3D: beside a raised ledge the
+## nearest point can be up on the ledge, which used to lift creatures onto it
+## through its side. With nothing walkable inside `height_search`, the height is
+## left alone.
 func _follow_navmesh_height(delta: float) -> void:
 	var map: RID = _nav_map()
 	if not map.is_valid() or not _ensure_nav_offset(map):
 		return
-	var surface: Vector3 = NavigationServer3D.map_get_closest_point(map, _body.global_position)
+	var feet: Vector3 = get_feet_position()
+	var surface: Vector3 = NavigationServer3D.map_get_closest_point_to_segment(map,
+			feet + Vector3.UP * height_search, feet + Vector3.DOWN * height_search)
+	if Vector2(surface.x - feet.x, surface.z - feet.z).length() > 0.3 \
+			or absf(surface.y - feet.y) > height_search:
+		return
 	var target_y: float = surface.y + _nav_height_offset
 	var weight: float = 1.0 - exp(-height_follow_speed * delta)
 	_body.global_position.y = lerpf(_body.global_position.y, target_y, weight)
+
+
+## Where the creature's feet are: its origin less the offset it was placed with
+## above the navmesh. The height navmesh queries should be made at.
+func get_feet_position() -> Vector3:
+	if _body == null:
+		return Vector3.ZERO
+	return _body.global_position + Vector3.DOWN * (_nav_height_offset if _nav_offset_known else 0.0)
 
 
 ## Measure the placed offset once, and only against a real answer: for the first

@@ -34,23 +34,35 @@ material = SubResource("StandardMaterial3D_floor")
 
 [node name="Enemies" type="Node3D" parent="NavigationRegion3D" unique_id=250288495]
 
-[node name="Items" type="Node3D" parent="NavigationRegion3D" unique_id=2123690795]
+[node name="Ground" type="Node3D" parent="NavigationRegion3D" unique_id=903817863]
 
 [node name="EnemyCoordinator" type="Node" parent="." unique_id=1575834191]
 script = ExtResource("3_77cs5")
 max_attackers = 2
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1971866417]
-transform = Transform3D(0.9258706, -0.24688895, 0.28602362, 0, 0.7569951, 0.65342057, -0.3778408, -0.6049829, 0.7008795, 0, 0, 0)
-light_color = Color(1, 0.84561145, 0.742742, 1)
-light_bake_mode = 1
-shadow_enabled = true
-
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=240514062]
 visible = false
 
-[node name="Interactions" type="Node3D" parent="." unique_id=2122647854]
+[node name="Lights" type="Node3D" parent="." unique_id=216450151]
 
-[node name="Cutscenes" type="Node3D" parent="." unique_id=783004402]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=907606772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.068314, 3.706787, -9.084607)
+visible = false
+light_energy = 1.916
+light_negative = true
+omni_range = 10.0
 
-[node name="Portals" type="Node3D" parent="." unique_id=1279512129]
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=379000929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.389145, 3.706787, -6.269696)
+visible = false
+light_energy = 1.916
+light_negative = true
+omni_range = 6.23
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1890959735]
+transform = Transform3D(0.6743025, 0.5073833, -0.53654283, 0, -0.7265747, -0.6870875, -0.7384552, 0.46330482, -0.48993117, 0, 0, 0)
+light_energy = 0.8
+light_angular_distance = 0.5
+light_negative = true
+light_specular = 0.0
+sky_mode = 1

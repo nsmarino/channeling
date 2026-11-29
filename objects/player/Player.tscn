@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://copeff2v7xmtw" path="res://objects/components/bump_combat_component.gd" id="3_bump"]
 [ext_resource type="PackedScene" uid="uid://bbkxthx1a2gux" path="res://assets/models/test/halberd.gltf" id="4_ijwuf"]
 [ext_resource type="PackedScene" uid="uid://dybwi8eu0j8nk" path="res://assets/models/character/human/dq-hero-dark.glb" id="4_iy4hj"]
-[ext_resource type="PackedScene" path="res://objects/abilities/power_slam/PowerSlam.tscn" id="6_slam"]
 [ext_resource type="Script" uid="uid://bhmq8talgbatr" path="res://objects/components/ability_slots.gd" id="6_slots"]
 [ext_resource type="PackedScene" path="res://objects/abilities/toss_explosive/TossExplosive.tscn" id="6_toss"]
+[ext_resource type="PackedScene" path="res://objects/abilities/spin_slash/SpinSlash.tscn" id="6_spin"]
 [ext_resource type="Script" uid="uid://bh7xn2react0c" path="res://objects/components/hit_react_component.gd" id="7_hitreact"]
 [ext_resource type="Script" uid="uid://cx4msavkwt7bn" path="res://objects/components/dash_ability.gd" id="8_dash"]
 [ext_resource type="Script" uid="uid://dn6kt2xwvramr" path="res://objects/components/model_sway_component.gd" id="9_sway"]
@@ -94,9 +94,9 @@ shape = SubResource("SphereShape3D_bump")
 
 [node name="AbilitySlots" type="Node" parent="." unique_id=551366257]
 script = ExtResource("6_slots")
-starting_loadout = Array[NodePath]([NodePath("PowerSlam"), NodePath("TossExplosive")])
+starting_loadout = Array[NodePath]([NodePath("SpinSlash"), NodePath("TossExplosive")])
 
-[node name="PowerSlam" parent="AbilitySlots" unique_id=712735678 instance=ExtResource("6_slam")]
+[node name="SpinSlash" parent="AbilitySlots" instance=ExtResource("6_spin")]
 
 [node name="TossExplosive" parent="AbilitySlots" unique_id=841204407 instance=ExtResource("6_toss")]
 

@@ -351,33 +351,80 @@ func yaw_toward(point: Vector3) -> float:
 	return atan2(-to.x, -to.z)
 
 
-## Is `pos` on (or within tolerance of) the navigation mesh? Enemy bodies carry no
-## collision shape, so the navmesh is the only thing keeping them in the level —
-## steer with this rather than assuming open ground.
+## Is `pos` on the navigation mesh, reachable by a step from where we stand?
+## Enemy bodies carry no collision shape, so the navmesh is the only thing keeping
+## them in the level — steer with this rather than assuming open ground.
+##
+## Asks for walkable mesh at `pos`'s x/z within `navmesh_max_step` above or below
+## the creature's FEET (a short vertical segment through `pos`). Mesh there →
+## distance 0. A wall (the bake stops agent_radius short of it), a drop or a ledge
+## out of reach → the nearest mesh is off the segment, and any distance past
+## `navmesh_tolerance` blocks the step.
+##
+## (This used to be one 3D distance from `pos` with a 1 m tolerance, which let
+## creatures walk ~1 m past the mesh edge — through thin walls, between patches
+## and up onto ledges beside them.)
+##
+## A body already off the mesh (shoved, or placed slightly off) may still take any
+## step that brings it closer, so it can always work its way back on.
 func is_navigable(pos: Vector3) -> bool:
-	if agent == null:
-		return true
-	var map: RID = agent.get_navigation_map()
-	if not map.is_valid() or NavigationServer3D.map_get_iteration_id(map) == 0:
-		return true  # map not ready; don't block movement on it.
-	var tolerance: float = 1.0
+	var map: RID = _ready_nav_map()
+	if not map.is_valid():
+		return true  # no agent, or the map isn't ready; don't block movement on it.
+	var tolerance: float = 0.1
+	var max_step: float = 0.5
 	if brain:
 		tolerance = float(brain.get("navmesh_tolerance"))
-	return NavigationServer3D.map_get_closest_point(map, pos).distance_to(pos) <= tolerance
+		max_step = float(brain.get("navmesh_max_step"))
+	var feet: Vector3 = _feet_position()
+	var off: float = _off_mesh(map, pos, feet.y, max_step)
+	if off <= tolerance:
+		return true
+	# Off the mesh. Allowed only as a move back toward it, from off it.
+	var off_now: float = _off_mesh(map, feet, feet.y, max_step)
+	return off_now > tolerance and off < off_now
 
 
 ## Inward navmesh normal at a blocked point: the direction from it back onto the
 ## mesh. Works off open ledges too, where a raycast would find no wall to hit.
 func navmesh_normal(pos: Vector3) -> Vector3:
-	if agent == null:
+	var map: RID = _ready_nav_map()
+	if not map.is_valid():
 		return Vector3.ZERO
-	var map: RID = agent.get_navigation_map()
-	if not map.is_valid() or NavigationServer3D.map_get_iteration_id(map) == 0:
-		return Vector3.ZERO
-	var closest: Vector3 = NavigationServer3D.map_get_closest_point(map, pos)
+	var max_step: float = float(brain.get("navmesh_max_step")) if brain else 0.5
+	var feet_y: float = _feet_position().y
+	var closest: Vector3 = NavigationServer3D.map_get_closest_point_to_segment(map,
+			Vector3(pos.x, feet_y + max_step, pos.z), Vector3(pos.x, feet_y - max_step, pos.z))
 	var n: Vector3 = closest - pos
 	n.y = 0.0
 	return n.normalized() if n.length_squared() > 0.0001 else Vector3.ZERO
+
+
+## How far the nearest walkable mesh is from the vertical segment at `pos`'s x/z
+## spanning `ref_y` ± `band`. 0 = there's mesh right there at a reachable height.
+func _off_mesh(map: RID, pos: Vector3, ref_y: float, band: float) -> float:
+	var top := Vector3(pos.x, ref_y + band, pos.z)
+	var bottom := Vector3(pos.x, ref_y - band, pos.z)
+	var c: Vector3 = NavigationServer3D.map_get_closest_point_to_segment(map, top, bottom)
+	var on_segment := Vector3(pos.x, clampf(c.y, bottom.y, top.y), pos.z)
+	return c.distance_to(on_segment)
+
+
+## The creature's feet (MovementComponent knows the offset it was placed with
+## above the navmesh); the body origin when there's no MovementComponent.
+func _feet_position() -> Vector3:
+	if move and move.has_method("get_feet_position"):
+		return move.call("get_feet_position")
+	return body.global_position if body else Vector3.ZERO
+
+
+func _ready_nav_map() -> RID:
+	if agent == null:
+		return RID()
+	var map: RID = agent.get_navigation_map()
+	if not map.is_valid() or NavigationServer3D.map_get_iteration_id(map) == 0:
+		return RID()
+	return map
 
 
 func random_heading() -> Vector3:

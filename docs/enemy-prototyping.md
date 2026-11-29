@@ -381,7 +381,15 @@ change (the Ugrehk's eruption), not because of its combat.
   component does it automatically; a pause in the air needs `hold_height()`
   (`GroundPoundAction` calls it during its hang). Forget it and the leap is pulled
   flat. A creature that should never follow the ground (a flier) turns
-  `follow_navmesh_height` off.
+  `follow_navmesh_height` off. It only looks for ground within `height_search`
+  of the creature's feet, so standing beside a ledge never lifts it on top.
+- **`is_navigable()` is the wall.** It asks for walkable mesh at the step's x/z
+  within `navmesh_max_step` of the feet, and blocks anything further than
+  `navmesh_tolerance` (0.1 m) from it — both on `EnemyBrain`. The bake stops
+  `agent_radius` (0.5) short of walls, so that small tolerance is what makes them
+  solid; raising it toward 0.5 lets blind runners graze into walls again. Any
+  action that steers without a NavigationAgent path (erratic runs, orbits,
+  retreats) must check it every step.
 - **Bake location navmeshes from Static Colliders.** The default bake ("Mesh
   Instances") treats an enemy's visible model under the NavigationRegion3D as an
   obstacle and carves a permanent hole around its spawn point, so it starts

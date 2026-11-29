@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cqbbwpl62xslm"]
+
+[ext_resource type="Script" uid="uid://bklpq4tq42chm" path="res://objects/abilities/spin_slash/spin_slash_vfx.gd" id="1_vfx"]
+[ext_resource type="Texture2D" uid="uid://be2y8p0rt8i2p" path="res://assets/brackeys-vfx/particles/alpha/light_01_a.png" id="2_light"]
+[ext_resource type="Texture2D" uid="uid://bame5ny83ed8a" path="res://assets/brackeys-vfx/particles/alpha/flare_01_a.png" id="3_flare"]
+
+[sub_resource type="Gradient" id="Gradient_wave"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(0.85, 0.95, 1, 0.55, 0.7, 0.85, 1, 0.35, 0.5, 0.7, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wave"]
+gradient = SubResource("Gradient_wave")
+
+[sub_resource type="Curve" id="Curve_wave_scale"]
+_data = [Vector2(0, 0.15), 0.0, 2.5, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wave_scale"]
+curve = SubResource("Curve_wave_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wave"]
+gravity = Vector3(0, 0, 0)
+scale_min = 5.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_wave_scale")
+color_ramp = SubResource("GradientTexture1D_wave")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wave"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_light")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wave"]
+material = SubResource("StandardMaterial3D_wave")
+size = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_mote"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.75, 0.9, 1, 1, 0.5, 0.7, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mote"]
+gradient = SubResource("Gradient_mote")
+
+[sub_resource type="Curve" id="Curve_mote_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mote_scale"]
+curve = SubResource("Curve_mote_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mote"]
+emission_shape = 1
+emission_sphere_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -1.5, 0)
+damping_min = 2.0
+damping_max = 3.0
+scale_min = 0.6
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_mote_scale")
+color_ramp = SubResource("GradientTexture1D_mote")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mote"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_flare")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_mote"]
+material = SubResource("StandardMaterial3D_mote")
+size = Vector2(0.18, 0.18)
+
+[node name="SpinSlashVFX" type="Node3D" unique_id=1408236715]
+script = ExtResource("1_vfx")
+
+[node name="Shockwave" type="GPUParticles3D" parent="." unique_id=404281725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+emitting = false
+amount = 1
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-8, -2, -8, 16, 4, 16)
+process_material = SubResource("ParticleProcessMaterial_wave")
+draw_pass_1 = SubResource("PlaneMesh_wave")
+
+[node name="Motes" type="GPUParticles3D" parent="." unique_id=1593685721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+emitting = false
+amount = 32
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_mote")
+draw_pass_1 = SubResource("QuadMesh_mote")

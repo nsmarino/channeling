@@ -41,7 +41,11 @@ It covers the action system, the component map, testing practice and the traps.
   - `player/` — third-person player (`player.gd` + `Player.tscn`).
   - `components/` — reusable behaviour components + the `Component` base.
   - `abilities/` — one self-contained scene per slottable player ability, with
-    its scripts: `power_slam/` (slot 1), `toss_explosive/` (slot 2: lobs an
+    its scripts: `power_slam/` (cut from the player for now — aiming and
+    sequence-breaking — but kept as an example), `spin_slash/` (slot 1: freezes
+    the player via the body claim, spins the Model a full turn and hits enemy
+    HitBoxes in its `HitSphere` once; `SpinSlashVFX` layers a shockwave, motes
+    and a staggered ring of slash quads), `toss_explosive/` (slot 2: lobs an
     `ExplosiveOrb` that detonates on a fuse, damaging enemy HitBoxes in its
     radius once each — orb tuning on `ExplosiveOrb.tscn`, throw on
     `TossExplosive.tscn`); see Player abilities.
@@ -223,7 +227,7 @@ Third-person `CharacterBody3D`, mouse/keyboard and gamepad interchangeable. The
 body never rotates: look lives on a `CameraPivot`, facing on a `Model` child.
 Rig: `Player → CameraPivot → SpringArm3D → Camera3D`, plus `Model`, `BumpCombat`,
 `LockOnComponent`, the fixed abilities (`DashAbility`, `HealAbility`) and
-`AbilitySlots` (holding `PowerSlam` and `TossExplosive`).
+`AbilitySlots` (holding `SpinSlash` in slot 1 and `TossExplosive` in slot 2).
 
 **Player abilities** (`PlayerAbility`, `objects/components/player_ability.gd`)
 come in two kinds. **Fixed** ones (Dash, Heal) sit directly on the player and
