@@ -25,6 +25,13 @@ class_name Portal
 @export_file("*.tscn") var target_scene: String = ""
 ## Name of the node in the target location to arrive at (a Marker3D, by convention).
 @export var target_spawn: StringName = &"PlayerSpawn"
+## Shown at the bottom of the screen while the player stands in front of the portal,
+## e.g. "To Lower Gatehouse" (the HUD's PortalLabel). Empty = no label.
+@export var label_text: String = ""
+## How close the player must be for the label to show (metres, from this node). A
+## PortalGate's trigger already starts about 3 m in front of its Portal node, so
+## leave a few metres on top of that.
+@export_range(0.5, 20.0, 0.1) var label_distance: float = 8.0
 ## Group a body must belong to to use the portal.
 @export var target_group: StringName = &"player"
 
@@ -49,6 +56,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	add_to_group(&"portal")
 	monitoring = true
 	var label := get_node_or_null(^"Label3D") as Label3D
 	if label:
@@ -87,6 +95,20 @@ func _travel() -> void:
 		return
 	_armed = false
 	main.call("travel", target_scene, target_spawn)
+
+
+## True while `player` is within `label_distance` and facing the portal, from either
+## side. Facing matters on arrival: you step out next to the return portal with your
+## back to it, and its label shouldn't greet you.
+func is_in_front(player: Node3D) -> bool:
+	var to_portal: Vector3 = global_position - player.global_position
+	if to_portal.length() > label_distance:
+		return false
+	to_portal.y = 0.0
+	var facing_node: Node3D = player
+	if player.has_method("get_facing_node"):
+		facing_node = player.call("get_facing_node") as Node3D
+	return to_portal.dot(-facing_node.global_basis.z) > 0.0
 
 
 func _find_target() -> Node3D:

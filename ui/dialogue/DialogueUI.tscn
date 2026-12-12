@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b4md1gq6juexh" path="res://ui/dialogue/DialogueBox.tscn" id="1_box"]
 [ext_resource type="PackedScene" uid="uid://bskwjh1ps6wpq" path="res://ui/dialogue/PromptBox.tscn" id="2_prompt"]
+[ext_resource type="PackedScene" path="res://ui/portal_label/PortalLabel.tscn" id="3_portal"]
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=732968718]
 layer = 2
@@ -9,3 +10,5 @@ layer = 2
 [node name="DialogueBox" parent="." unique_id=1572184394 instance=ExtResource("1_box")]
 
 [node name="PromptBox" parent="." unique_id=698099409 instance=ExtResource("2_prompt")]
+
+[node name="PortalLabel" parent="." instance=ExtResource("3_portal")]

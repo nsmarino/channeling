@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://iaar1xksguys" path="res://ui/key_items/key_items_ui.gd" id="1_ui"]
 [ext_resource type="Shader" uid="uid://c4sgx48b3mlln" path="res://ui/key_items/vignette.gdshader" id="2_vignette"]
 [ext_resource type="Shader" uid="uid://cj3q53telmlhv" path="res://ui/key_items/icon_glow.gdshader" id="3_glow"]
-[ext_resource type="SystemFont" path="res://ui/fonts/serif_italic.tres" id="4_serif"]
+[ext_resource type="FontFile" uid="uid://cdpkx4snejok2" path="res://assets/fonts/InriaSerif-Italic.ttf" id="4_serif"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
 shader = ExtResource("3_glow")
@@ -56,10 +56,10 @@ offset_right = 224.0
 offset_bottom = -16.0
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
-theme_override_constants/shadow_offset_x = 0
+theme_override_colors/font_shadow_color = Color(0.188235, 0.117647, 0.011765, 0.8)
+theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_constants/shadow_outline_size = 8
+theme_override_constants/shadow_outline_size = 3
 theme_override_fonts/font = ExtResource("4_serif")
 theme_override_font_sizes/font_size = 20
 text = "[U] Items"
@@ -80,10 +80,12 @@ theme_override_constants/separation = 6
 alignment = 2
 
 [node name="Name" type="Label" parent="Caption" unique_id=2007814075]
-modulate = Color(1, 1, 1, 0.75)
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
-theme_override_constants/outline_size = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.188235, 0.117647, 0.011765, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 3
 theme_override_fonts/font = ExtResource("4_serif")
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
@@ -91,11 +93,10 @@ horizontal_alignment = 1
 [node name="Description" type="Label" parent="Caption" unique_id=1022679444]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
-theme_override_constants/shadow_offset_x = 0
+theme_override_colors/font_shadow_color = Color(0.188235, 0.117647, 0.011765, 0.8)
+theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 3
 theme_override_fonts/font = ExtResource("4_serif")
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1

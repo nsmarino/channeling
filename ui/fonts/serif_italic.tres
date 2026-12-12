@@ -1,6 +1,0 @@
-[gd_resource type="SystemFont" format=3 uid="uid://cornmjiwnbnbv"]
-
-[resource]
-font_names = PackedStringArray("Georgia", "Times New Roman", "Serif")
-font_italic = true
-subpixel_positioning = 0

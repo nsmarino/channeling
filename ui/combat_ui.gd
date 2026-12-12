@@ -67,11 +67,13 @@ extends CanvasLayer
 @export var slot_key_labels: Array[String] = []
 ## Shown in place of the name for an empty slot.
 @export var empty_slot_text: String = "—"
-@export var ability_font: Font = preload("res://ui/fonts/serif_italic.tres")
+## Font, colour and shadow match the dialogue box's speaker name.
+@export var ability_font: Font = preload("res://assets/fonts/InriaSerif-Italic.ttf")
 @export_range(8, 64, 1) var ability_font_size: int = 22
-@export var ability_font_color: Color = Color(1, 1, 1, 0.95)
-@export_range(0, 16, 1) var ability_outline_size: int = 4
-@export var ability_outline_color: Color = Color(0, 0, 0, 0.8)
+@export var ability_font_color: Color = Color(1, 1, 1, 1)
+@export_range(0, 16, 1) var ability_shadow_size: int = 3
+@export var ability_shadow_color: Color = Color(0.188235, 0.117647, 0.011765, 0.8)
+@export var ability_shadow_offset: Vector2 = Vector2(2.0, 2.0)
 ## On-screen size of the power pip beside the cost (uses `power_full_texture`).
 @export var ability_cost_pip_size: Vector2 = Vector2(20.0, 20.0)
 ## Gap between the screen's lower-right corner and the list.
@@ -345,8 +347,9 @@ func _get_ability_label_settings() -> LabelSettings:
 		_ability_label_settings.font = ability_font
 		_ability_label_settings.font_size = ability_font_size
 		_ability_label_settings.font_color = ability_font_color
-		_ability_label_settings.outline_size = ability_outline_size
-		_ability_label_settings.outline_color = ability_outline_color
+		_ability_label_settings.shadow_size = ability_shadow_size
+		_ability_label_settings.shadow_color = ability_shadow_color
+		_ability_label_settings.shadow_offset = ability_shadow_offset
 	return _ability_label_settings
 
 

@@ -72,10 +72,13 @@ It covers the action system, the component map, testing practice and the traps.
   The PromptBox is a port of the Svelte prototype's `.interaction-prompt` (CSS px
   × 1.5): a prompt written `[O] Examine` shows "Examine" in the box and "O" on the
   keycap. Its font is `assets/fonts/SourceSans3-Regular.ttf`.
+- **`ui/portal_label/`** — `PortalLabel`, instanced in DialogueUI: the PromptBox's
+  look without a keycap, showing the nearest portal's `label_text`.
 - **`ui/styles/`** — pieces shared by both boxes: `keycap.tres`,
   `interaction_gradient.tres`, `rounded_mask.tres` (clips the gradient's corners).
-- **`ui/fonts/serif_italic.tres`** — the shared serif italic (a SystemFont:
-  Georgia / Times) used by the HUD and key-item subtitles. Dialogue uses Inria Serif.
+- **`assets/fonts/`** — `InriaSerif-Italic` (speaker names, HUD labels, key-item
+  text: white with a soft brown drop shadow), `InriaSerif-Regular` (dialogue body),
+  `SourceSans3-Regular` (prompts and keycaps).
 - **`ui/key_items/`** — `KeyItemsUI` (HUD thumbnails + inspect mode), its glow and
   vignette shaders; instanced in Main's HUD.
 - **`resources/`** — data resources (`.tres` + their scripts), one folder per kind:
@@ -191,6 +194,8 @@ a node anywhere in the target location. So a location takes as many entry points
 as it needs: a Marker3D per door, named for where it leads from (`FromCave`), and
 the default `PlayerSpawn` for a fresh start. The spawn's -Z is the arrival facing;
 aim it away from the return portal.
+`label_text` ("To Lower Gatehouse") shows at the bottom of the screen while the
+player is within `label_distance` and facing the portal; empty = none.
 
 Walking in calls `Main.travel()`, which fades to black (`Cinematic`), swaps the
 location while the screen is dark, holds briefly and fades back in (Main ›
@@ -684,7 +689,7 @@ Registered in code (`_ready`) and looked up with
 `get_tree().get_first_node_in_group(...)` / `get_nodes_in_group(...)`:
 
 `player`, `enemy`, `breakable`, `destructible`, `lockable`, `trigger_region`,
-`enemy_coordinator`, `dialogue_box` (the HUD's DialogueBox, found by SayStep).
+`enemy_coordinator`, `portal`, `dialogue_box` (the HUD's DialogueBox, found by SayStep).
 
 `project.godot` also declares `level` as a global group, but nothing joins it —
 `GameManager` holds the level by direct reference instead. Don't write lookups

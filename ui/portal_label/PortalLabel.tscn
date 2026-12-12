@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/portal_label/portal_label.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://disk6hon2re2q" path="res://assets/fonts/SourceSans3-Regular.ttf" id="2_sans"]
+[ext_resource type="StyleBox" path="res://ui/styles/rounded_mask.tres" id="3_mask"]
+[ext_resource type="Texture2D" path="res://ui/styles/interaction_gradient.tres" id="4_gradient"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[node name="PortalLabel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
+
+[node name="Background" type="Panel" parent="PanelContainer"]
+clip_children = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_mask")
+
+[node name="Gradient" type="TextureRect" parent="PanelContainer/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_gradient")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 7
+theme_override_constants/margin_right = 45
+theme_override_constants/margin_bottom = 7
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.803922, 0.792157, 0.67451, 1)
+theme_override_fonts/font = ExtResource("2_sans")
+theme_override_font_sizes/font_size = 21
+text = "To Lower Gatehouse"
+horizontal_alignment = 1
