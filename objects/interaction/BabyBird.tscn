@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_ttyct"]
 [ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_0m218"]
+[ext_resource type="Texture2D" uid="uid://bpy5771vpnrb6" path="res://assets/sprites/portraits/yoshua-1.PNG" id="3_6vnlc"]
 [ext_resource type="Script" uid="uid://bybfdcsoahonk" path="res://objects/interaction/steps/use_key_item_step.gd" id="3_use"]
 [ext_resource type="Resource" uid="uid://b32e4wns2c2tm" path="res://resources/items/smoldering_ember.tres" id="4_ember_item"]
 [ext_resource type="Script" uid="uid://caki6d3is5hve" path="res://objects/level/flag_spawner.gd" id="5_spawner"]
@@ -48,10 +49,13 @@ shape = SubResource("CylinderShape3D_talk")
 
 [node name="say_Describe" type="Node" parent="Interaction" unique_id=1975350246]
 script = ExtResource("2_0m218")
+speaker = "Baby Bird"
+portrait = ExtResource("3_6vnlc")
 lines = Array[String](["A baby Gevi-Dava...Its mother has abandoned the nest."])
 
 [node name="say_Describe2" type="Node" parent="Interaction" unique_id=861029428]
 script = ExtResource("2_0m218")
+narration = true
 lines = Array[String](["It looks cold and hungry."])
 
 [node name="use_GiveEmber" type="Node" parent="Interaction" unique_id=1540563108]

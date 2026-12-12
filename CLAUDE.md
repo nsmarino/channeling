@@ -64,11 +64,18 @@ It covers the action system, the component map, testing practice and the traps.
   `mcp_interaction_server.gd` is injected per-run by the MCP tool, not a project
   autoload; **treat its warnings as noise** when triaging.
 - **`ui/dialogue/`** — `DialogueUI` (DialogueBox + PromptBox), instanced in Main's HUD.
-  The DialogueBox is styled like the key-item inspect mode: vignette, centred
-  subtitle text (width capped by `text_max_width` and kept clear of the portrait),
-  portrait pinned to the lower-left corner, blinking ▼ hint to the lower-right.
+  The DialogueBox is a port of the prototype's `.interaction-card` (CSS px × 1.5):
+  portrait left, 750 px card right, speaker name over its top edge, keycap on the
+  corner, blinking ▼ above it, light vignette. The card grows upward for long text
+  and centres when there is no portrait. Dark card = a person, light card =
+  narration and choices.
+  The PromptBox is a port of the Svelte prototype's `.interaction-prompt` (CSS px
+  × 1.5): a prompt written `[O] Examine` shows "Examine" in the box and "O" on the
+  keycap. Its font is `assets/fonts/SourceSans3-Regular.ttf`.
+- **`ui/styles/`** — pieces shared by both boxes: `keycap.tres`,
+  `interaction_gradient.tres`, `rounded_mask.tres` (clips the gradient's corners).
 - **`ui/fonts/serif_italic.tres`** — the shared serif italic (a SystemFont:
-  Georgia / Times) used by dialogue and key-item subtitles.
+  Georgia / Times) used by the HUD and key-item subtitles. Dialogue uses Inria Serif.
 - **`ui/key_items/`** — `KeyItemsUI` (HUD thumbnails + inspect mode), its glow and
   vignette shaders; instanced in Main's HUD.
 - **`resources/`** — data resources (`.tres` + their scripts), one folder per kind:
@@ -390,7 +397,8 @@ closes whenever a run of SaySteps ends and the next step isn't one (Say →
 Timeline → Say exits and re-enters); back-to-back SaySteps share one open box.
 
 Steps (`steps/`): `SayStep` (speaker, portrait, `lines` array — the DialogueBox
-types each out; press to reveal, press again to advance), `CameraStep` (blend to a
+types each out; press to reveal, press again to advance; tick `narration` for
+the narrator: light card, no speaker name, the previous portrait kept but dimmed), `CameraStep` (blend to a
 Camera3D in the level, optional `look_at_target`), `SoundStep`, `AnimationStep`,
 `WaitStep`, `EventStep` (sets a GameManager flag and emits `fired` — connect it in
 the editor for any state change), `PickupStep` (takes a KeyItem; see Key items),

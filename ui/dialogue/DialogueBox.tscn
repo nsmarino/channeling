@@ -2,7 +2,12 @@
 
 [ext_resource type="Script" uid="uid://36li23p1rn8e" path="res://ui/dialogue/dialogue_box.gd" id="1_script"]
 [ext_resource type="Shader" uid="uid://c4sgx48b3mlln" path="res://ui/key_items/vignette.gdshader" id="2_vignette"]
-[ext_resource type="SystemFont" path="res://ui/fonts/serif_italic.tres" id="3_serif"]
+[ext_resource type="FontFile" uid="uid://dekcir7pq2fhp" path="res://assets/fonts/InriaSerif-Regular.ttf" id="3_serif"]
+[ext_resource type="FontFile" uid="uid://cdpkx4snejok2" path="res://assets/fonts/InriaSerif-Italic.ttf" id="4_italic"]
+[ext_resource type="FontFile" uid="uid://disk6hon2re2q" path="res://assets/fonts/SourceSans3-Regular.ttf" id="5_sans"]
+[ext_resource type="StyleBox" path="res://ui/styles/rounded_mask.tres" id="6_mask"]
+[ext_resource type="Texture2D" path="res://ui/styles/interaction_gradient.tres" id="7_gradient"]
+[ext_resource type="StyleBox" path="res://ui/styles/keycap.tres" id="8_keycap"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = ExtResource("2_vignette")
@@ -10,9 +15,16 @@ shader_parameter/color = Color(0, 0, 0, 1)
 shader_parameter/amount = 0.0
 shader_parameter/inner = 0.3
 shader_parameter/outer = 0.85
-shader_parameter/opacity = 0.85
+shader_parameter/opacity = 0.45
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_narration"]
+bg_color = Color(0.831373, 0.831373, 0.831373, 0.9)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
 
 [node name="DialogueBox" type="Control" unique_id=1984558970]
 layout_mode = 3
@@ -35,76 +47,135 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Portrait" type="TextureRect" parent="." unique_id=653945718]
-visible = false
+[node name="Layout" type="HBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 2
+anchors_preset = 12
 anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 32.0
-offset_top = -160.0
-offset_right = 160.0
-offset_bottom = -32.0
+offset_top = -110.0
+offset_bottom = -110.0
+grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="Layout" unique_id=653945718]
+visible = false
+custom_minimum_size = Vector2(300, 276)
+layout_mode = 2
+size_flags_vertical = 8
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=30464679]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -360.0
-offset_top = -110.0
-offset_right = 360.0
-offset_bottom = -56.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Card" type="PanelContainer" parent="Layout" unique_id=30464679]
+custom_minimum_size = Vector2(750, 180)
+layout_mode = 2
+size_flags_vertical = 8
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_panel")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2017937685]
+[node name="PersonBackground" type="Panel" parent="Layout/Card"]
+clip_children = 1
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
-alignment = 2
+theme_override_styles/panel = ExtResource("6_mask")
 
-[node name="SpeakerLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=101661332]
-modulate = Color(1, 1, 1, 0.75)
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("3_serif")
-theme_override_font_sizes/font_size = 18
-text = "Speaker"
-horizontal_alignment = 1
+[node name="Gradient" type="TextureRect" parent="Layout/Card/PersonBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_gradient")
+expand_mode = 1
 
-[node name="BodyText" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=346839264]
+[node name="NarrationBackground" type="Panel" parent="Layout/Card"]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 5
+theme_override_styles/panel = SubResource("StyleBoxFlat_narration")
+
+[node name="MarginContainer" type="MarginContainer" parent="Layout/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Layout/Card/MarginContainer" unique_id=2017937685]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="BodyText" type="RichTextLabel" parent="Layout/Card/MarginContainer/VBoxContainer" unique_id=346839264]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.803922, 0.792157, 0.67451, 1)
+theme_override_constants/line_separation = 12
 theme_override_fonts/normal_font = ExtResource("3_serif")
-theme_override_font_sizes/normal_font_size = 26
+theme_override_font_sizes/normal_font_size = 21
 fit_content = true
 scroll_active = false
-horizontal_alignment = 1
 visible_characters_behavior = 1
 
-[node name="Choices" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1559378626]
+[node name="Choices" type="VBoxContainer" parent="Layout/Card/MarginContainer/VBoxContainer" unique_id=1559378626]
 visible = false
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 4
 
-[node name="ContinueHint" type="Label" parent="." unique_id=1520023364]
+[node name="Overlay" type="Control" parent="Layout/Card"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpeakerLabel" type="Label" parent="Layout/Card/Overlay" unique_id=101661332]
+layout_mode = 0
+offset_left = 30.0
+offset_top = -27.0
+offset_right = 720.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.188235, 0.117647, 0.011765, 0.8)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 3
+theme_override_fonts/font = ExtResource("4_italic")
+theme_override_font_sizes/font_size = 30
+text = "Speaker"
+
+[node name="KeyCap" type="PanelContainer" parent="Layout/Card/Overlay"]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("8_keycap")
+
+[node name="KeyLabel" type="Label" parent="Layout/Card/Overlay/KeyCap"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.639216, 1, 1)
+theme_override_fonts/font = ExtResource("5_sans")
+theme_override_font_sizes/font_size = 18
+text = "O"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueHint" type="Label" parent="Layout/Card/Overlay" unique_id=1520023364]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -112,14 +183,12 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -72.0
+offset_left = -55.0
 offset_top = -64.0
-offset_right = -32.0
+offset_right = -15.0
 offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.6)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "▼"
 horizontal_alignment = 2

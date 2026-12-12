@@ -1,13 +1,14 @@
 extends Control
 class_name DialogueBox
 
-## The on-screen dialogue, styled like film subtitles to match the key-item
-## inspect mode: a vignette darkens the screen edges while it's open, and the
-## speaker name and typewriter body text sit centred near the bottom in the shared
-## serif italic. The portrait is pinned to the lower-left corner and the ▼
-## continue hint to the lower-right, both outside the text's layout, so neither
-## shifts it; the text's width is capped to stay clear of the portrait.
-## Ported from Nightbloom v1.
+## The on-screen dialogue: a card with typewriter text in the lower part of the
+## screen, the portrait to its left, and a soft vignette behind. Styled after the
+## Svelte prototype's `.interaction-card` (its CSS pixels × 1.5).
+##
+## Three looks:
+## - PERSON: dark gradient card, the speaker's name over its top edge.
+## - NARRATION: light card, no name; the portrait already showing stays, dimmed.
+## - Choices (`ask()`): the light card with the options listed under the question.
 ##
 ## Driven by SayStep, not by the Events bus — a step calls `say()` and awaits it,
 ## so a conversation is just steps running in order. The box stays open between
@@ -27,11 +28,6 @@ class_name DialogueBox
 @export var advance_actions: Array[StringName] = [&"interact", &"jump", &"attack"]
 @export var fade_in_duration: float = 0.25
 @export var fade_out_duration: float = 0.25
-## Widest the text may get (px). It also always stops short of the portrait's
-## corner, on both sides so it stays centred.
-@export var text_max_width: float = 720.0
-## Space kept between the text and the portrait (px).
-@export var text_portrait_gap: float = 24.0
 ## Seconds for one blink of the ▼ continue hint (0 = steady).
 @export var hint_blink_period: float = 1.0
 ## How far the hint dims at the bottom of a blink.
@@ -45,19 +41,37 @@ class_name DialogueBox
 ## Options ignore input for this long after appearing, so a press meant to
 ## reveal the question can't also pick an answer.
 @export var choice_input_delay: float = 0.2
-@export var choice_selected_color: Color = Color(1, 1, 1, 1)
-@export var choice_unselected_color: Color = Color(1, 1, 1, 0.45)
+## The highlighted option: text and the pill behind it.
+@export var choice_selected_color: Color = Color(0.803922, 0.792157, 0.67451, 1)
+@export var choice_selected_background: Color = Color(0.188235, 0.117647, 0.011765, 1)
+@export var choice_unselected_color: Color = Color(0.196078, 0.196078, 0.196078, 0.75)
+
+@export_group("Look")
+## The keycap on the card's lower-right corner (empty = none).
+@export var continue_key_text: String = "O"
+@export var person_text_color: Color = Color(0.803922, 0.792157, 0.67451, 1)
+@export var person_hint_color: Color = Color(1, 1, 1, 1)
+@export var narration_text_color: Color = Color(0.196078, 0.196078, 0.196078, 0.9)
+@export var narration_hint_color: Color = Color(0.196078, 0.196078, 0.196078, 1)
+## The portrait's opacity while the narrator talks over it.
+@export_range(0.0, 1.0) var narration_portrait_alpha: float = 0.6
+## Seconds to cross-fade between the person and narration looks.
+@export var state_fade_duration: float = 0.2
 
 signal _line_advanced
 signal _choice_made(index: int)
 
-@onready var panel_container: PanelContainer = $PanelContainer
 @onready var vignette: ColorRect = $Vignette
-@onready var speaker_label: Label = $PanelContainer/VBoxContainer/SpeakerLabel
-@onready var body_label: RichTextLabel = $PanelContainer/VBoxContainer/BodyText
-@onready var portrait_rect: TextureRect = $Portrait
-@onready var continue_hint: Label = $ContinueHint
-@onready var choices_box: VBoxContainer = $PanelContainer/VBoxContainer/Choices
+@onready var layout: HBoxContainer = $Layout
+@onready var portrait_rect: TextureRect = $Layout/Portrait
+@onready var person_background: CanvasItem = $Layout/Card/PersonBackground/Gradient
+@onready var narration_background: CanvasItem = $Layout/Card/NarrationBackground
+@onready var body_label: RichTextLabel = $Layout/Card/MarginContainer/VBoxContainer/BodyText
+@onready var choices_box: VBoxContainer = $Layout/Card/MarginContainer/VBoxContainer/Choices
+@onready var speaker_label: Label = $Layout/Card/Overlay/SpeakerLabel
+@onready var key_cap: Control = $Layout/Card/Overlay/KeyCap
+@onready var key_label: Label = $Layout/Card/Overlay/KeyCap/KeyLabel
+@onready var continue_hint: Label = $Layout/Card/Overlay/ContinueHint
 
 var _current_text: String = ""
 var _reveal_progress: float = 0.0
@@ -70,22 +84,32 @@ var _options: Array[String] = []
 var _choice: int = 0
 # The options are listed and taking input (after choice_input_delay).
 var _choosing: bool = false
+# The portrait of this conversation, which narration without one of its own keeps.
+var _portrait: Texture2D
+var _look_tween: Tween
 
 
 func _ready() -> void:
 	add_to_group("dialogue_box")
 	hide()
 	_set_vignette(0.0)
-	resized.connect(_update_text_width)
-	_update_text_width()
+	key_label.text = continue_key_text
+	key_cap.visible = not continue_key_text.is_empty()
 
 
 ## Show `lines` one at a time under `speaker`, waiting for the player to advance
 ## each. Returns once the last line is dismissed; the box stays open.
-func say(speaker: String, portrait: Texture2D, lines: Array[String]) -> void:
+## With `narration`, the narrator is talking: `speaker` is ignored, and the
+## portrait already showing stays (dimmed) unless `portrait` replaces it.
+func say(speaker: String, portrait: Texture2D, lines: Array[String], narration: bool = false) -> void:
 	if lines.is_empty():
 		return
-	await _open_for(speaker, portrait)
+	if portrait != null or not narration:
+		_portrait = portrait
+	if narration:
+		await _open_for("", _portrait, true, narration_portrait_alpha)
+	else:
+		await _open_for(speaker, _portrait, false, 1.0)
 	for line: String in lines:
 		_show_line(line)
 		await _line_advanced
@@ -97,7 +121,8 @@ func say(speaker: String, portrait: Texture2D, lines: Array[String]) -> void:
 func ask(speaker: String, portrait: Texture2D, question: String, options: Array[String]) -> int:
 	if options.is_empty():
 		return -1
-	await _open_for(speaker, portrait)
+	# The narration look, but with the portrait (the item on offer) at full strength.
+	await _open_for(speaker, portrait, true, 1.0)
 	_options = options
 	_choice = 0
 	# Lay the options out (invisible) before typing, so the question doesn't jump
@@ -113,11 +138,12 @@ func ask(speaker: String, portrait: Texture2D, question: String, options: Array[
 
 # Load this speaker before the intro, so a reopened box doesn't fade in still
 # showing the previous run's speaker and line.
-func _open_for(speaker: String, portrait: Texture2D) -> void:
+func _open_for(speaker: String, portrait: Texture2D, light: bool, portrait_alpha: float) -> void:
 	speaker_label.text = speaker
 	speaker_label.visible = not speaker.is_empty()
 	portrait_rect.texture = portrait
 	portrait_rect.visible = portrait != null
+	_apply_look(light, portrait_alpha)
 	if not visible:
 		body_label.text = ""
 		continue_hint.visible = false
@@ -139,16 +165,23 @@ func close() -> void:
 	hide()
 	_current_text = ""
 	portrait_rect.texture = null
+	_portrait = null
 
 
-# Centre the text and cap its width: no wider than text_max_width, and clear of
-# the portrait's corner on both sides (whether or not a portrait is showing, so
-# the text never changes width between speakers).
-func _update_text_width() -> void:
-	var side: float = portrait_rect.offset_right + text_portrait_gap
-	var width: float = maxf(minf(text_max_width, size.x - 2.0 * side), 120.0)
-	panel_container.offset_left = -width * 0.5
-	panel_container.offset_right = width * 0.5
+# Switch between the dark (person) and light (narration, choices) card. Cross-fades
+# when the box is already open; a box about to fade in starts in the right look.
+func _apply_look(light: bool, portrait_alpha: float) -> void:
+	body_label.add_theme_color_override(&"default_color",
+			narration_text_color if light else person_text_color)
+	continue_hint.add_theme_color_override(&"font_color",
+			narration_hint_color if light else person_hint_color)
+	if _look_tween:
+		_look_tween.kill()
+	var duration: float = state_fade_duration if visible else 0.0
+	_look_tween = create_tween().set_parallel(true)
+	_look_tween.tween_property(person_background, ^"modulate:a", 0.0 if light else 1.0, duration)
+	_look_tween.tween_property(narration_background, ^"modulate:a", 1.0 if light else 0.0, duration)
+	_look_tween.tween_property(portrait_rect, ^"modulate:a", portrait_alpha, duration)
 
 
 func is_open() -> bool:
@@ -217,13 +250,13 @@ func _handle_choice_input(event: InputEvent) -> void:
 func _build_choices() -> void:
 	_clear_choices()
 	var font: Font = body_label.get_theme_font(&"normal_font")
+	var font_size: int = body_label.get_theme_font_size(&"normal_font_size")
 	for option: String in _options:
 		var label := Label.new()
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.text = option
+		label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		label.add_theme_font_override(&"font", font)
-		label.add_theme_font_size_override(&"font_size", 22)
-		label.add_theme_color_override(&"font_outline_color", Color(0, 0, 0, 0.6))
-		label.add_theme_constant_override(&"outline_size", 4)
+		label.add_theme_font_size_override(&"font_size", font_size)
 		choices_box.add_child(label)
 	choices_box.modulate.a = 0.0
 	choices_box.visible = true
@@ -245,14 +278,23 @@ func _set_choice(index: int) -> void:
 	for i: int in choices_box.get_child_count():
 		var label := choices_box.get_child(i) as Label
 		var selected: bool = i == index
-		# Marks on both sides keep the centred word where it was.
-		label.text = ("›  %s  ‹" if selected else "%s") % _options[i]
+		# Every option has the pill, see-through unless selected, so the text never
+		# moves as the highlight does.
+		var pill := StyleBoxFlat.new()
+		pill.bg_color = choice_selected_background if selected else Color.TRANSPARENT
+		pill.set_corner_radius_all(6)
+		pill.content_margin_left = 14.0
+		pill.content_margin_right = 14.0
+		pill.content_margin_top = 3.0
+		pill.content_margin_bottom = 3.0
+		label.add_theme_stylebox_override(&"normal", pill)
 		label.add_theme_color_override(&"font_color",
 				choice_selected_color if selected else choice_unselected_color)
 
 
 func _clear_choices() -> void:
 	for child: Node in choices_box.get_children():
+		choices_box.remove_child(child)
 		child.queue_free()
 	choices_box.visible = false
 
@@ -291,11 +333,9 @@ func _blink_hint(delta: float) -> void:
 
 func _play_intro_transition() -> void:
 	_is_transitioning = true
-	panel_container.modulate.a = 0.0
-	portrait_rect.modulate.a = 0.0
+	layout.modulate.a = 0.0
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tween.tween_property(panel_container, ^"modulate:a", 1.0, fade_in_duration)
-	tween.tween_property(portrait_rect, ^"modulate:a", 1.0, fade_in_duration)
+	tween.tween_property(layout, ^"modulate:a", 1.0, fade_in_duration)
 	tween.tween_method(_set_vignette, _vignette_amount(), 1.0, fade_in_duration)
 	await tween.finished
 	_is_transitioning = false
@@ -304,8 +344,7 @@ func _play_intro_transition() -> void:
 func _play_outro_transition() -> void:
 	_is_transitioning = true
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tween.tween_property(panel_container, ^"modulate:a", 0.0, fade_out_duration)
-	tween.tween_property(portrait_rect, ^"modulate:a", 0.0, fade_out_duration)
+	tween.tween_property(layout, ^"modulate:a", 0.0, fade_out_duration)
 	tween.tween_method(_set_vignette, _vignette_amount(), 0.0, fade_out_duration)
 	await tween.finished
 	_is_transitioning = false
