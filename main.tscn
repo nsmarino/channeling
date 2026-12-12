@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ba2v8hmkv07hv" path="res://ui/dialogue/DialogueUI.tscn" id="3_dialogue"]
 [ext_resource type="PackedScene" uid="uid://dkspe3go2x8xu" path="res://ui/CombatUI.tscn" id="3_hud"]
 [ext_resource type="Material" uid="uid://27ofud5ccbqe" path="res://vfx/shaders/cloud_sky_material.tres" id="5_cloudsky"]
-[ext_resource type="PackedScene" path="res://ui/key_items/KeyItemsUI.tscn" id="6_keyitems"]
+[ext_resource type="PackedScene" uid="uid://q3i4lsmt12mk" path="res://ui/key_items/KeyItemsUI.tscn" id="6_keyitems"]
 [ext_resource type="Shader" uid="uid://cspds12nopkmg" path="res://vfx/shaders/screen_posterize_dither.gdshader" id="7_screenfx"]
 [ext_resource type="AudioStream" uid="uid://cuip57nqj36pc" path="res://assets/sounds/music/Voices From Heaven.ogg" id="8_kek77"]
 [ext_resource type="AudioStream" uid="uid://o0wy031u1fcy" path="res://assets/sounds/music/tree-rustle.ogg" id="9_4c57u"]
@@ -30,16 +30,17 @@ ssao_intensity = 3.0
 glow_enabled = true
 glow_intensity = 0.4
 glow_strength = 0.66
-glow_bloom = 1.0
+glow_bloom = 0.2
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.6657462, 0.6985278, 0.65786326, 1)
+fog_light_energy = 0.9
 fog_density = 0.7415
 fog_sky_affect = 0.022
-fog_height = -20.0
+fog_height = -5.0
 fog_height_density = 0.2
-fog_depth_curve = 6.498042
-fog_depth_begin = 20.0
+fog_depth_curve = 2.639026
+fog_depth_begin = 18.0
 fog_depth_end = 40.0
 volumetric_fog_density = 0.001
 volumetric_fog_albedo = Color(0, 0, 0, 1)
@@ -150,3 +151,4 @@ shadow_enabled = true
 spot_range = 7.567
 
 [editable path="Player"]
+[editable path="Player/Model/eu"]

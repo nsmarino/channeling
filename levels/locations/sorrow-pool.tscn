@@ -90,6 +90,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
 [node name="Portal" parent="NavigationRegion3D/PlazaPortal/PortalGateToPlaza" index="1" unique_id=777238677]
 target_scene = "uid://cyiesrm1qu2pu"
 target_spawn = &"FromHub"
+label_text = "Prceed along the mountain path"
 
 [node name="FromPlaza" type="Marker3D" parent="NavigationRegion3D/PlazaPortal" unique_id=1861107696]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
@@ -138,7 +139,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 mesh = SubResource("PlaneMesh_rdbjv")
 
 [node name="LowerGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1868683136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -32)
+
+[node name="PortalGateToOtherSide" parent="NavigationRegion3D/LowerGatehouse" unique_id=833977498 instance=ExtResource("4_f10ic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
+
+[node name="Portal" parent="NavigationRegion3D/LowerGatehouse/PortalGateToOtherSide" index="1" unique_id=777238677]
+target_scene = "uid://cyiesrm1qu2pu"
+target_spawn = &"FromLowerGatehouse"
+label_text = "To the other side of the ravine"
+
+[node name="FromOtherSideOfRavine" type="Marker3D" parent="NavigationRegion3D/LowerGatehouse" unique_id=1595386268]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
 
 [node name="UpperGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1370451889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -13)
@@ -181,3 +193,4 @@ light_specular = 0.0
 sky_mode = 1
 
 [editable path="NavigationRegion3D/PlazaPortal/PortalGateToPlaza"]
+[editable path="NavigationRegion3D/LowerGatehouse/PortalGateToOtherSide"]

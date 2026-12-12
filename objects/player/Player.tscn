@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://copeff2v7xmtw" path="res://objects/components/bump_combat_component.gd" id="3_bump"]
 [ext_resource type="PackedScene" uid="uid://bbkxthx1a2gux" path="res://assets/models/test/halberd.gltf" id="4_ijwuf"]
 [ext_resource type="PackedScene" uid="uid://dybwi8eu0j8nk" path="res://assets/models/character/human/dq-hero-dark.glb" id="4_iy4hj"]
+[ext_resource type="PackedScene" uid="uid://xlun6uu6ig4d" path="res://assets/models/character/eu-rig1.glb" id="5_4d57e"]
 [ext_resource type="Script" uid="uid://bhmq8talgbatr" path="res://objects/components/ability_slots.gd" id="6_slots"]
 [ext_resource type="PackedScene" uid="uid://dwpygqt1yyien" path="res://objects/abilities/spin_slash/SpinSlash.tscn" id="6_spin"]
 [ext_resource type="PackedScene" uid="uid://bapcnujby7scc" path="res://objects/abilities/toss_explosive/TossExplosive.tscn" id="6_toss"]
@@ -26,13 +27,13 @@ radius = 0.2
 [sub_resource type="SphereShape3D" id="SphereShape3D_bump"]
 radius = 0.9
 
-[sub_resource type="Gradient" id="Gradient_iy4hj"]
+[sub_resource type="Gradient" id="Gradient_2qrau"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.45, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4d57e"]
-gradient = SubResource("Gradient_iy4hj")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x2mbb"]
+gradient = SubResource("Gradient_2qrau")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
@@ -58,10 +59,47 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6123047, 0.9638977, -1.3920898)
 
 [node name="AuxScene" parent="Model" unique_id=249640567 instance=ExtResource("4_ijwuf")]
-transform = Transform3D(0.0015799537, -0.0022094233, -0.0029363574, -0.00083583675, -0.0033285476, 0.0020547868, -0.0035784247, -0.00019803827, -0.001776417, 0.27621707, 0.82392526, 0.06304807)
+transform = Transform3D(0.00045858911, 0.0009989082, -0.0027913938, -0.0006268774, -0.0027280557, -0.0010792302, -0.0028977096, 0.0007482617, -0.00020828785, 0.2627174, 0.86367345, 0.06304807)
 
 [node name="dq-hero-dark" parent="Model" unique_id=1968691563 instance=ExtResource("4_iy4hj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+visible = false
+
+[node name="eu" parent="Model" unique_id=1910086142 instance=ExtResource("5_4d57e")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Model/eu/root" parent_id_path=PackedInt32Array(1910086142, 1941701417) index="0" unique_id=1483986196]
+bones/1/position = Vector3(0.0025887515, 0.89393044, -0.07532912)
+bones/1/rotation = Quaternion(-1.1141201e-07, -3.5415308e-06, -0.021882528, 0.99976057)
+bones/2/rotation = Quaternion(0.8040747, 0.13466124, 0.576963, 0.049435496)
+bones/3/rotation = Quaternion(-9.882498e-09, -3.1667838e-08, 0.28081083, 0.9597632)
+bones/4/rotation = Quaternion(0.39895982, 0.5666549, -0.4180488, 0.5873402)
+bones/5/rotation = Quaternion(4.0690463e-07, 0.9750677, 0.22190757, -1.433758e-06)
+bones/6/rotation = Quaternion(4.5635957e-08, -0.00015344845, -3.864818e-08, 1)
+bones/7/rotation = Quaternion(1.3923207e-06, -0.0021078575, 1.0887227e-06, 0.9999978)
+bones/8/rotation = Quaternion(0.8107132, -0.086004816, -0.5757994, 0.061664954)
+bones/9/rotation = Quaternion(-9.728176e-09, 4.265694e-08, -0.23868984, 0.97109586)
+bones/10/rotation = Quaternion(0.382647, -0.5758204, 0.4050556, 0.5982827)
+bones/12/rotation = Quaternion(4.660752e-09, -0.00021161376, 3.4690586e-08, 1)
+bones/13/rotation = Quaternion(1.1223202e-06, -0.0018594983, -8.7916345e-07, 0.9999983)
+bones/14/position = Vector3(-0.007872071, 0.1498455, -0.0035550836)
+bones/14/rotation = Quaternion(0.0039944616, 0.00011639612, 0.028264355, 0.9995925)
+bones/17/rotation = Quaternion(-0.49417856, -0.46621105, -0.53159714, 0.50580573)
+bones/18/rotation = Quaternion(-0.48313218, 0.28827462, -0.16232522, 0.8106366)
+bones/19/rotation = Quaternion(4.6479156e-05, -0.0001165024, -0.36745077, 0.930043)
+bones/20/rotation = Quaternion(0.050680116, 0.040896147, -0.060437366, 0.9960454)
+bones/21/rotation = Quaternion(-8.892258e-09, 0.12356505, -5.8567444e-08, 0.9923366)
+bones/22/rotation = Quaternion(2.292292e-07, -0.18938713, 1.8669421e-07, 0.98190254)
+bones/23/rotation = Quaternion(0.28859988, -0.004345329, -0.020009717, 0.95723087)
+bones/25/rotation = Quaternion(-0.49417856, 0.46621105, 0.53159714, 0.50580573)
+bones/26/rotation = Quaternion(-0.47743416, -0.2867658, 0.14469406, 0.8178543)
+bones/27/rotation = Quaternion(-7.259225e-05, -0.00016789712, 0.39835608, 0.91723096)
+bones/28/rotation = Quaternion(0.04645317, -0.05401606, 0.036297876, 0.99679834)
+bones/29/rotation = Quaternion(-9.332428e-08, -0.12932731, -6.856853e-08, 0.991602)
+bones/30/rotation = Quaternion(1.06443785e-07, 0.18470517, -4.042364e-08, 0.982794)
+
+[node name="AnimationPlayer" parent="Model/eu" index="1" unique_id=2098913449]
+autoplay = &"Idle"
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1118956827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -127,7 +165,7 @@ cooldown = 0.5
 
 [node name="BlobShadow" type="Decal" parent="." unique_id=137032353]
 size = Vector3(1.2, 0.75, 2.5)
-texture_albedo = SubResource("GradientTexture2D_4d57e")
+texture_albedo = SubResource("GradientTexture2D_x2mbb")
 modulate = Color(0, 0, 0, 0.58)
 normal_fade = 0.5
 upper_fade = 0.0
@@ -147,3 +185,5 @@ script = ExtResource("21_camerafeel")
 punch_distance = 1.5
 punch_out_time = 1.0
 punch_overshoot = 0.3
+
+[editable path="Model/eu"]
