@@ -25,6 +25,18 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
 
+[sub_resource type="Curve" id="Curve_twirl_width"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_twirl_blade"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0.75, 1, 0.6, 0.35, 0.45, 0.9, 0.15, 0.05, 0)
+
+[sub_resource type="Gradient" id="Gradient_twirl_tip"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.85, 1, 1, 0.45, 0.3, 0.7, 0.7, 0.05, 0.03, 0)
+
 [node name="Enemy" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
 max_hp = 5
 
@@ -52,10 +64,11 @@ committed = true
 requires_attack_slot = true
 timeout = 20.0
 
-[node name="ZigzagTwirl" type="Node3D" parent="Actions/AttackCombo" index="0" unique_id=588432485]
+[node name="ZigzagTwirl" type="Node3D" parent="Actions/AttackCombo" index="0" unique_id=588432485 node_paths=PackedStringArray("weapon_trails")]
 script = ExtResource("10_twirl")
 damage = 1
 speed = 6.0
+weapon_trails = [NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene/TwirlTrail"), NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene/TwirlTrailTip")]
 chance = 0.7
 
 [node name="Retreat" type="Node3D" parent="Actions/AttackCombo" index="1" unique_id=492881008]
@@ -64,7 +77,7 @@ script = ExtResource("11_retreat")
 [node name="manicoppo-for-export" parent="." index="10" unique_id=516075957 instance=ExtResource("2_e4ut0")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -0.2)
 
-[node name="Skeleton3D" parent="manicoppo-for-export/CharacterArmature" parent_id_path=PackedInt32Array(516075957, 1655222848) index="0" unique_id=52580403]
+[node name="Skeleton3D" parent="manicoppo-for-export/CharacterArmature" parent_id_path=PackedInt32Array(516075957, 412295934) index="0" unique_id=39057235]
 bones/1/position = Vector3(0.34293205, 0.8316578, 0.9532225)
 bones/2/position = Vector3(-0.34293205, 0.8316578, 0.9532225)
 bones/3/position = Vector3(0.40417477, 0.95125085, 0.60113156)
@@ -157,14 +170,37 @@ bones/81/rotation = Quaternion(0.7071068, 5.3385087e-08, 5.3385087e-08, 0.707106
 bones/88/position = Vector3(-9.105638e-08, -0.5123129, 0.57645375)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="manicoppo-for-export/CharacterArmature/Skeleton3D" index="1" unique_id=693036775]
-transform = Transform3D(-0.8817328, 0.027882814, 0.47092453, 0.3739545, -0.567238, 0.7337568, 0.2875856, 0.82308173, 0.4897252, -0.59043163, 0.4898536, -0.17780326)
 bone_name = "Hand.R"
 bone_idx = 23
 
 [node name="AuxScene" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" unique_id=249640567 instance=ExtResource("8_vx05k")]
 transform = Transform3D(0.00044535025, 0.0028242196, -0.0041018827, 0.0015357555, 0.0038396625, 0.0028104167, 0.0047374163, -0.001510222, -0.0005254633, -0.08, 0.051, -0.14)
 
-[node name="AnimationPlayer" parent="manicoppo-for-export" index="1" unique_id=2133788793]
+[node name="TwirlTrail" type="Trail3D" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 0, 0)
+cast_shadow = 0
+mesh_alignment = 0
+material_mode = 1
+emitting = false
+lifetime = 0.22
+min_section_length = 0.05
+width = 0.9
+width_curve = SubResource("Curve_twirl_width")
+color_gradient = SubResource("Gradient_twirl_blade")
+
+[node name="TwirlTrailTip" type="Trail3D" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 415, 0, 0)
+cast_shadow = 0
+mesh_alignment = 0
+material_mode = 1
+emitting = false
+lifetime = 0.32
+min_section_length = 0.05
+width = 0.1
+width_curve = SubResource("Curve_twirl_width")
+color_gradient = SubResource("Gradient_twirl_tip")
+
+[node name="AnimationPlayer" parent="manicoppo-for-export" index="1" unique_id=18898988]
 autoplay = &"Idle1"
 
 [node name="LocomotionAnimator" type="Node" parent="." index="11" unique_id=1500000032]

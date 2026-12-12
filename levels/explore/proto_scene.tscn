@@ -215,7 +215,6 @@ transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 7, 0, -10)
 [node name="SupportWithArchesTextured2" type="MeshInstance3D" parent="NavigationRegion3D/support-with-arches" unique_id=1952869597]
 transform = Transform3D(0.6226076, -0.699898, 0.35000327, -0.06774982, 0.397378, 0.91515046, -0.779596, -0.5934923, 0.19999272, -15.599999, -4.2000003, 24)
 mesh = SubResource("ArrayMesh_jvhv5")
-skeleton = NodePath("")
 metadata/vs_orig_overrides = [null]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/support-with-arches/SupportWithArchesTextured2" unique_id=509122514]

@@ -24,8 +24,13 @@ uniform vec4 color8 : source_color = vec4(0.05, 0.169, 0.271, 1.0);
 
 uniform bool enable_dithering = true;
 uniform float dither_strength : hint_range(0.0, 1.0) = 1.0;
-// Screen pixels per dither cell; raise it for a chunkier pattern on big screens.
-uniform float dither_pixel_size : hint_range(1.0, 8.0, 1.0) = 1.0;
+// Size of a dither cell, in pixels of a screen `dither_reference_height` tall.
+// On other screens it scales with the height and rounds to whole pixels, so the
+// pattern keeps the same apparent size and every cell stays crisp and even.
+uniform float dither_pixel_size : hint_range(0.5, 8.0, 0.5) = 1.0;
+// Off = dither_pixel_size is exact screen pixels at any resolution.
+uniform bool dither_follow_resolution = true;
+uniform float dither_reference_height : hint_range(360.0, 2160.0, 1.0) = 900.0;
 
 float posterize(float val, int levels) {
 	return round(val * float(levels)) / float(levels);
@@ -73,7 +78,13 @@ void fragment() {
 	}
 
 	if (enable_dithering) {
-		vec2 cell = floor(FRAGCOORD.xy / dither_pixel_size);
+		float cell_px = dither_pixel_size;
+		if (dither_follow_resolution) {
+			cell_px *= (1.0 / SCREEN_PIXEL_SIZE.y) / dither_reference_height;
+		}
+		// Whole pixels only: a fractional cell size makes uneven, shimmering cells.
+		cell_px = max(1.0, round(cell_px));
+		vec2 cell = floor(FRAGCOORD.xy / cell_px);
 		float brightness = dot(final_color, vec3(0.3, 0.59, 0.11));
 		brightness += dither_strength * (dither(cell, brightness) - 0.5);
 		final_color *= 1.0 + dither_strength * (dither(cell, brightness) - 0.5);

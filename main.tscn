@@ -63,6 +63,8 @@ shader_parameter/color8 = Color(0.05, 0.169, 0.271, 1)
 shader_parameter/enable_dithering = true
 shader_parameter/dither_strength = 0.30000001425
 shader_parameter/dither_pixel_size = 1.0
+shader_parameter/dither_follow_resolution = false
+shader_parameter/dither_reference_height = 900.0
 
 [sub_resource type="Gradient" id="Gradient_4c57u"]
 interpolation_mode = 2
@@ -132,8 +134,6 @@ bob_hz = 0.2
 
 [node name="BlobShadow" parent="Player" index="11" unique_id=137032353]
 texture_albedo = SubResource("GradientTexture2D_efxa6")
-exclude_owner = true
-owner_layer = 20
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Player" unique_id=494559094]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5999999, 0.2)

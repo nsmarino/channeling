@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://b5drycwyjb0n8" path="res://vfx/particles/streak_burst.gd" id="1_streak"]
+
+[sub_resource type="Curve" id="Curve_width"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_color"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.8, 0.4, 1, 1, 0.3, 0.08, 0.9, 0.7, 0.04, 0.02, 0)
+
+[node name="StreakBurst" type="Node3D"]
+script = ExtResource("1_streak")
+width_curve = SubResource("Curve_width")
+color_gradient = SubResource("Gradient_color")

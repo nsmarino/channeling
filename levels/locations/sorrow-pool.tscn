@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bxvhtowap2v4q" path="res://levels/location.gd" id="1_qtyo5"]
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="2_f10ic"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_77cs5"]
+[ext_resource type="PackedScene" uid="uid://swn0ih2hmidy" path="res://assets/models/bluff/bluff-wall.glb" id="3_fg6cw"]
+[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://PortalGate.tscn" id="4_f10ic"]
+[ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="5_fg6cw"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1
@@ -16,6 +19,15 @@ roughness = 0.8
 uv1_scale = Vector3(0.125, 0.125, 0.125)
 uv1_triplanar = true
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_rdbjv"]
+material = ExtResource("5_fg6cw")
+size = Vector2(33, 3)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rdbjv"]
+material = ExtResource("5_fg6cw")
+top_radius = 3.0
+bottom_radius = 3.0
+
 [node name="SorrowPool" type="Node3D" unique_id=711727893]
 script = ExtResource("1_qtyo5")
 notes = "Rename this root. What is this location for? What works, what to try next?"
@@ -26,15 +38,116 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=485095318]
 navigation_mesh = SubResource("NavigationMesh_tpl")
 
-[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1126404787]
+[node name="Blockout" type="CSGCombiner3D" parent="NavigationRegion3D" unique_id=1913312569]
+use_collision = true
+
+[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=1126404787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 use_collision = true
 size = Vector3(32, 1, 32)
 material = SubResource("StandardMaterial3D_floor")
 
+[node name="Floor2" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=465104509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, -12)
+use_collision = true
+size = Vector3(11, 1, 56)
+material = SubResource("StandardMaterial3D_floor")
+
+[node name="Floor3" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=1128202127]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 21.200962, -0.5, 20.75)
+use_collision = true
+size = Vector3(8, 1, 46)
+material = SubResource("StandardMaterial3D_floor")
+
 [node name="Enemies" type="Node3D" parent="NavigationRegion3D" unique_id=250288495]
 
-[node name="Ground" type="Node3D" parent="NavigationRegion3D" unique_id=903817863]
+[node name="_SUBROOT" type="Marker3D" parent="NavigationRegion3D" unique_id=857520487]
+
+[node name="PlazaPortal" type="Marker3D" parent="NavigationRegion3D" unique_id=1775854539]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -11, 0, -8.3)
+
+[node name="household4" parent="NavigationRegion3D/PlazaPortal" unique_id=1457266467 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2066216, -1, -5.499204)
+
+[node name="household8" parent="NavigationRegion3D/PlazaPortal" unique_id=531768623 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2066216, -2, -2.4992042)
+
+[node name="household9" parent="NavigationRegion3D/PlazaPortal" unique_id=703105948 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -5.7933784, -2, -2.4992042)
+
+[node name="household5" parent="NavigationRegion3D/PlazaPortal" unique_id=1318236828 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(-4.1075268e-08, 0.34202012, -0.9396926, 1.4950174e-08, 0.9396926, 0.34202012, 1, 0, -4.371139e-08, -7.4933777, 1, -6.299204)
+
+[node name="household7" parent="NavigationRegion3D/PlazaPortal" unique_id=1647005240 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.4933777, -1, -3.2992039)
+
+[node name="household6" parent="NavigationRegion3D/PlazaPortal" unique_id=1869719863 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.1933794, 2.4, -9.299204)
+
+[node name="PortalGateToPlaza" parent="NavigationRegion3D/PlazaPortal" unique_id=492278707 instance=ExtResource("4_f10ic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
+
+[node name="Portal" parent="NavigationRegion3D/PlazaPortal/PortalGateToPlaza" index="1" unique_id=777238677]
+target_scene = "uid://cyiesrm1qu2pu"
+target_spawn = &"FromHub"
+
+[node name="FromPlaza" type="Marker3D" parent="NavigationRegion3D/PlazaPortal" unique_id=1861107696]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
+
+[node name="Travelers" type="Marker3D" parent="NavigationRegion3D" unique_id=1075221271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -10)
+
+[node name="Shelter" type="Marker3D" parent="NavigationRegion3D" unique_id=1962960072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 37)
+
+[node name="Gatekeeper" type="Marker3D" parent="NavigationRegion3D" unique_id=1430284241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
+
+[node name="Quartermaster" type="Marker3D" parent="NavigationRegion3D" unique_id=1312523352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
+
+[node name="Brothel" type="Marker3D" parent="NavigationRegion3D" unique_id=1171616857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 13)
+
+[node name="Barracks" type="Marker3D" parent="NavigationRegion3D" unique_id=757372829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 13)
+
+[node name="BackWall" type="Marker3D" parent="NavigationRegion3D" unique_id=1258465942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="household8" parent="NavigationRegion3D/BackWall" unique_id=1195347513 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="household9" parent="NavigationRegion3D/BackWall" unique_id=619044128 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+
+[node name="household10" parent="NavigationRegion3D/BackWall" unique_id=1370172335 instance=ExtResource("3_fg6cw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 8)
+
+[node name="Channel" type="Marker3D" parent="NavigationRegion3D" unique_id=325262302]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Channel" unique_id=458824572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("PlaneMesh_rdbjv")
+
+[node name="Channel2" type="Marker3D" parent="NavigationRegion3D" unique_id=1430307520]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 60, -25, -10)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Channel2" unique_id=1699502442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("PlaneMesh_rdbjv")
+
+[node name="LowerGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1868683136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -38)
+
+[node name="UpperGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1370451889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -13)
+
+[node name="BirthingPool" type="Marker3D" parent="NavigationRegion3D" unique_id=643076486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/BirthingPool" unique_id=2048034628]
+mesh = SubResource("CylinderMesh_rdbjv")
 
 [node name="EnemyCoordinator" type="Node" parent="." unique_id=1575834191]
 script = ExtResource("3_77cs5")
@@ -66,3 +179,5 @@ light_angular_distance = 0.5
 light_negative = true
 light_specular = 0.0
 sky_mode = 1
+
+[editable path="NavigationRegion3D/PlazaPortal/PortalGateToPlaza"]

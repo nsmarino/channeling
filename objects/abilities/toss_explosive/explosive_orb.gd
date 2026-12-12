@@ -13,6 +13,11 @@ class_name ExplosiveOrb
 ##
 ## The blast radius is set from `blast_radius` on ready (the scene's sphere shape is
 ## just a placeholder), so tune it here in the Inspector.
+##
+## Looks are child nodes, tuned on the nodes themselves: `TrailGlow` / `TrailCore`
+## (Trail3D, the wide red and thin hot ribbons behind the orb), `Burst` (motes) and
+## `Streaks` (StreakBurst, sparks thrown from the blast). Any of the trails or
+## Streaks can be deleted. Extra Trail3D children are picked up automatically.
 
 ## Seconds after the toss before it detonates.
 @export_range(0.1, 10.0, 0.05) var fuse_time: float = 1.5
@@ -50,6 +55,7 @@ var _pending_impulse: Vector3 = Vector3.ZERO
 @onready var _mesh: Node3D = $Mesh
 @onready var _light: Light3D = get_node_or_null(^"Light") as Light3D
 @onready var _burst: GPUParticles3D = $Burst
+@onready var _streaks: StreakBurst = get_node_or_null(^"Streaks") as StreakBurst
 @onready var _radius_flash: MeshInstance3D = $RadiusFlash
 
 
@@ -110,12 +116,21 @@ func detonate() -> void:
 	_mesh.visible = false
 	if _light:
 		_light.visible = false
+	var linger: float = maxf(_burst.lifetime, radius_flash_time if show_radius_flash else 0.0)
+	# Stop drawing the toss trails; what's already drawn fades over their lifetime.
+	for child in get_children():
+		var trail := child as Trail3D
+		if trail:
+			trail.emitting = false
+			linger = maxf(linger, trail.lifetime)
 	_burst.restart()
+	if _streaks:
+		_streaks.play()
+		linger = maxf(linger, _streaks.get_duration())
 	Sfx.play_at(self, detonate_sound, global_position, detonate_volume_db, detonate_pitch_variation)
 	if show_radius_flash:
 		_radius_flash.visible = true
 		get_tree().create_timer(radius_flash_time).timeout.connect(_hide_radius_flash)
-	var linger: float = maxf(_burst.lifetime, radius_flash_time if show_radius_flash else 0.0)
 	get_tree().create_timer(linger + 0.3).timeout.connect(queue_free)
 	if debug_log:
 		print("[ExplosiveOrb] Detonated at %s — %d hit(s)" % [str(global_position), hits])

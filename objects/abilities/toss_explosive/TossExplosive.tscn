@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bapcnujby7scc"]
 
-[ext_resource type="Script" path="res://objects/abilities/toss_explosive/toss_explosive_ability.gd" id="1_toss"]
+[ext_resource type="Script" uid="uid://blyt3j0bpigsc" path="res://objects/abilities/toss_explosive/toss_explosive_ability.gd" id="1_toss"]
 
-[node name="TossExplosive" type="Node"]
+[node name="TossExplosive" type="Node" unique_id=1109620812]
 script = ExtResource("1_toss")
 power_cost = 2
 cooldown = 0.3

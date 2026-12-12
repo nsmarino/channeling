@@ -48,7 +48,8 @@ It covers the action system, the component map, testing practice and the traps.
     and a staggered ring of slash quads), `toss_explosive/` (slot 2: lobs an
     `ExplosiveOrb` that detonates on a fuse, damaging enemy HitBoxes in its
     radius once each — orb tuning on `ExplosiveOrb.tscn`, throw on
-    `TossExplosive.tscn`); see Player abilities.
+    `TossExplosive.tscn`; `TrailGlow` / `TrailCore` follow it, `Streaks` fly from
+    the blast); see Player abilities.
   - `enemy/` — `Destructible` / `Enemy` bases, `actions/` (the AI action library),
     concrete enemies, the blast system, movement patterns.
   - `breakables/` — `Breakable` base + Mushroom 1.
@@ -78,8 +79,14 @@ It covers the action system, the component map, testing practice and the traps.
 ## Running & Tooling
 
 - **Run**: `mcp__godot__run_project`. **Editor**: `mcp__godot__launch_editor`.
-- **Godot 4.6/4.7, Forward+.** GDScript with **typed declarations throughout**;
+- **Godot 4.8, Forward+.** GDScript with **typed declarations throughout**;
   untyped is a warning.
+- **Display:** stretch mode `canvas_items` (expand), so the 2D layers — including
+  the screen posterize/dither in Main › ScreenEffect — draw at native screen
+  pixels, while `rendering/scaling_3d/scale` keeps 3D cost down. Don't go
+  back to `viewport` stretch: its non-integer upscale smears the 1-pixel dither.
+  The dither's cell size follows screen height (`dither_reference_height`) and
+  always rounds to whole pixels.
 - `run_project` then `game_eval` in **separate turns** — the MCP server needs a
   moment to connect, so calls batched with `run_project` fail with "Not connected".
 - Break-on-error is on; a parse error in eval-injected GDScript pauses the game.
@@ -91,7 +98,7 @@ A freshly written `.gd` with a new `class_name` will **not** register from a bar
 `run_project` — `extends NewClass` fails with *"Could not find base class"*. Fix:
 
 ```bash
-/Applications/Godot_4.7.app/Contents/MacOS/Godot --headless --editor --quit-after 400 --path .
+/Applications/Godot_4.8.app/Contents/MacOS/Godot --headless --editor --quit-after 400 --path .
 ```
 
 This rebuilds `.godot/global_script_class_cache.cfg` and runs fine alongside an
@@ -617,6 +624,23 @@ rooted at the bottom unless `anchor_at_top`).
   relinked it.
 - Headless reimport: `Godot --headless --import --path .` (touch the .glb first
   if its import settings didn't change).
+
+### Trails (`Trail3D`, Godot 4.8+)
+
+Use the built-in `Trail3D` for new trails (the `GPUTrail` addon is only still used
+by the legacy `HomingProjectile`). The ribbon follows the node's movement;
+gradient and width-curve x = 0 is the head. Billboard alignment (default) ignores
+the owner's tumbling; Local is for blades: the ribbon's width runs along the
+node's **local X** and stays in metres even under a scaled model (tested in 4.8).
+The Manicoppo's `TwirlTrail` / `TwirlTrailTip`, children of its halberd, are the
+example — ZigzagTwirl's `weapon_trails` switches them. Built-in materials clamp colours to SDR,
+so layer two additive trails (wide colour + thin hot core) for glow. To end one,
+set `emitting = false` and keep it alive for its `lifetime` — turning `emitting`
+back on clears it.
+
+**`StreakBurst`** (`vfx/particles/StreakBurst.tscn`) throws a ring of Trail3D
+streaks on `play()`; visual only. Its owner must outlive `get_duration()`, or tick
+`free_when_done`.
 
 ### Blob shadows (`objects/components/blob_shadow.gd`)
 

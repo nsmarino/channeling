@@ -41,6 +41,11 @@ class_name ZigzagTwirlAction
 ## Seconds before the twirl can fling the same target again.
 @export var hit_cooldown: float = 0.5
 
+@export_group("VFX")
+## Trail3Ds on the weapon, drawn only while it spins (off during the windup). Tune
+## their look on the nodes themselves. Empty = no trail.
+@export var weapon_trails: Array[Trail3D] = []
+
 @export_group("Sound")
 ## Played on each full turn of the spin, following the creature. Empty = silent.
 @export var swing_sound: AudioStream = preload("res://assets/sounds/whoosh.wav")
@@ -50,6 +55,11 @@ class_name ZigzagTwirlAction
 
 var _yaw: float = 0.0
 var _spun: float = 0.0  # radians turned since the last whoosh
+
+
+func _setup() -> void:
+	super._setup()
+	_set_trails(false)
 
 
 func _begin(token: int) -> bool:
@@ -71,6 +81,7 @@ func _begin(token: int) -> bool:
 	# per-target cooldown, so a spin is a series of impacts, not a per-frame barrage.
 	open_hitbox(damage, fling_force, fling_up, fling_duration, hit_cooldown)
 	Sfx.play_on(body, swing_sound, swing_sound_volume_db, swing_pitch_variation)
+	_set_trails(true)
 	return true
 
 
@@ -85,8 +96,17 @@ func _step(delta: float) -> void:
 		Sfx.play_on(body, swing_sound, swing_sound_volume_db, swing_pitch_variation)
 
 
+## Turning a trail on clears whatever it drew last time; turning it off stops it
+## growing and lets what's drawn fade.
+func _set_trails(on: bool) -> void:
+	for trail in weapon_trails:
+		if is_instance_valid(trail) and trail.emitting != on:
+			trail.emitting = on
+
+
 func _cleanup() -> void:
 	close_hitbox()
+	_set_trails(false)
 	if anim:
 		anim.speed_scale = 1.0
 		if anim.current_animation == String(pose_animation):
