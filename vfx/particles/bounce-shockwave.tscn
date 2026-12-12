@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://be2py1no3ug1d"]
 
-[ext_resource type="Script" path="res://vfx/particles/burst.gd" id="1_burst"]
+[ext_resource type="Script" uid="uid://lyhlqldkgrmy" path="res://vfx/particles/burst.gd" id="1_burst"]
 [ext_resource type="Texture2D" uid="uid://chrunhl81eno7" path="res://assets/brackeys-vfx/particles/alpha/circle_02_a.png" id="2_ring"]
 [ext_resource type="Texture2D" uid="uid://c4uuysv6fkvmw" path="res://assets/brackeys-vfx/particles/alpha/effect_03_a.png" id="3_flash"]
 [ext_resource type="Texture2D" uid="uid://15mwgfsi04u5" path="res://assets/brackeys-vfx/particles/alpha/star_04_a.png" id="4_sparkle"]
@@ -67,9 +67,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("3_flash")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_flash"]
 material = SubResource("StandardMaterial3D_flash")
@@ -95,6 +92,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.1
 emission_ring_radius = 0.5
 emission_ring_inner_radius = 0.35
+emission_ring_cone_angle = 90.0
 direction = Vector3(0, 1, 0)
 spread = 25.0
 initial_velocity_min = 1.0
@@ -116,9 +114,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("4_sparkle")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_sparkle"]
 material = SubResource("StandardMaterial3D_sparkle")
@@ -144,6 +139,7 @@ emission_ring_axis = Vector3(0, 1, 0)
 emission_ring_height = 0.1
 emission_ring_radius = 0.6
 emission_ring_inner_radius = 0.5
+emission_ring_cone_angle = 90.0
 angle_min = -180.0
 angle_max = 180.0
 direction = Vector3(0, 1, 0)
@@ -166,18 +162,15 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("5_dust")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_dust"]
 material = SubResource("StandardMaterial3D_dust")
 size = Vector2(0.9, 0.9)
 
-[node name="BounceShockwave" type="Node3D"]
+[node name="BounceShockwave" type="Node3D" unique_id=810462442]
 script = ExtResource("1_burst")
 
-[node name="Ring" type="GPUParticles3D" parent="."]
+[node name="Ring" type="GPUParticles3D" parent="." unique_id=908677644]
 emitting = false
 amount = 1
 lifetime = 0.45
@@ -187,7 +180,7 @@ visibility_aabb = AABB(-2, -0.5, -2, 4, 1, 4)
 process_material = SubResource("ParticleProcessMaterial_ring")
 draw_pass_1 = SubResource("QuadMesh_ring")
 
-[node name="Flash" type="GPUParticles3D" parent="."]
+[node name="Flash" type="GPUParticles3D" parent="." unique_id=601825247]
 emitting = false
 amount = 1
 lifetime = 0.3
@@ -197,7 +190,7 @@ visibility_aabb = AABB(-1, -1, -1, 2, 2, 2)
 process_material = SubResource("ParticleProcessMaterial_flash")
 draw_pass_1 = SubResource("QuadMesh_flash")
 
-[node name="Sparkles" type="GPUParticles3D" parent="."]
+[node name="Sparkles" type="GPUParticles3D" parent="." unique_id=1386864461]
 emitting = false
 amount = 12
 lifetime = 0.7
@@ -208,9 +201,8 @@ visibility_aabb = AABB(-2.5, -1, -2.5, 5, 3, 5)
 process_material = SubResource("ParticleProcessMaterial_sparkle")
 draw_pass_1 = SubResource("QuadMesh_sparkle")
 
-[node name="Dust" type="GPUParticles3D" parent="."]
+[node name="Dust" type="GPUParticles3D" parent="." unique_id=2087287592]
 emitting = false
-amount = 8
 lifetime = 0.9
 one_shot = true
 explosiveness = 1.0

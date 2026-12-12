@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dk5vr8nqym4bt" path="res://objects/components/bounce_pad_component.gd" id="1_pad"]
 [ext_resource type="PackedScene" uid="uid://bedph0bmygq77" path="res://assets/models/household/mushroom.glb" id="2_wm6mx"]
 [ext_resource type="Texture2D" uid="uid://be2y8p0rt8i2p" path="res://assets/brackeys-vfx/particles/alpha/light_01_a.png" id="3_oe0mu"]
-[ext_resource type="Script" path="res://objects/components/bounce_feedback.gd" id="4_feedback"]
+[ext_resource type="Script" uid="uid://cn82ijjduspdn" path="res://objects/components/bounce_feedback.gd" id="4_feedback"]
 [ext_resource type="PackedScene" path="res://vfx/particles/bounce-shockwave.tscn" id="5_shock"]
 [ext_resource type="AudioStream" uid="uid://cfrtpifefncgd" path="res://assets/sounds/boing.wav" id="6_boing"]
 
@@ -83,9 +83,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("3_oe0mu")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_2n2nd"]
 material = SubResource("StandardMaterial3D_flame")
@@ -128,12 +125,12 @@ visibility_aabb = AABB(-1, -0.6, -1, 2, 2.6, 2)
 process_material = SubResource("ParticleProcessMaterial_g64iq")
 draw_pass_1 = SubResource("QuadMesh_2n2nd")
 
-[node name="BounceShockwave" parent="." instance=ExtResource("5_shock")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+[node name="BounceShockwave" parent="." unique_id=155948089 instance=ExtResource("5_shock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="BounceSound" type="AudioStreamPlayer3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+[node name="BounceSound" type="AudioStreamPlayer3D" parent="." unique_id=264897990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 stream = ExtResource("6_boing")
 
-[node name="BounceFeedback" type="Node" parent="."]
+[node name="BounceFeedback" type="Node" parent="." unique_id=783243838]
 script = ExtResource("4_feedback")

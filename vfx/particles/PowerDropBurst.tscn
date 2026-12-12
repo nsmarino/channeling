@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cvlak1a3q3iv4"]
 
 [ext_resource type="Texture2D" uid="uid://bame5ny83ed8a" path="res://assets/brackeys-vfx/particles/alpha/flare_01_a.png" id="1_flare"]
 
@@ -37,20 +37,16 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_flare")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_burst"]
 material = SubResource("StandardMaterial3D_burst")
 size = Vector2(0.6, 0.6)
 
-[node name="PowerDropBurst" type="GPUParticles3D"]
+[node name="PowerDropBurst" type="GPUParticles3D" unique_id=641892621]
 emitting = false
 amount = 24
 lifetime = 0.6
 one_shot = true
 explosiveness = 1.0
-local_coords = false
 process_material = SubResource("ParticleProcessMaterial_burst")
 draw_pass_1 = SubResource("QuadMesh_burst")

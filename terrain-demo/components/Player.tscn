@@ -14,34 +14,34 @@ height = 1.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mox7b"]
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=2035276127]
 collision_layer = 2
 script = ExtResource("1_nm1yx")
 
-[node name="CameraManager" type="Node3D" parent="."]
+[node name="CameraManager" type="Node3D" parent="." unique_id=996405766]
 script = ExtResource("2_loos7")
 
-[node name="Arm" type="SpringArm3D" parent="CameraManager"]
+[node name="Arm" type="SpringArm3D" parent="CameraManager" unique_id=1604976850]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 2.32515, -0.0321627)
 shape = SubResource("SphereShape3D_smq6u")
 spring_length = 6.0
 margin = 0.5
 
-[node name="Camera3D" type="Camera3D" parent="CameraManager/Arm"]
+[node name="Camera3D" type="Camera3D" parent="CameraManager/Arm" unique_id=318887911]
 unique_name_in_owner = true
 near = 0.25
 far = 16384.0
 
-[node name="CollisionShapeBody" type="CollisionShape3D" parent="."]
+[node name="CollisionShapeBody" type="CollisionShape3D" parent="." unique_id=497883995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("CapsuleShape3D_lwhhq")
 
-[node name="CollisionShapeRay" type="CollisionShape3D" parent="."]
+[node name="CollisionShapeRay" type="CollisionShape3D" parent="." unique_id=306989102]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1, 0)
 shape = SubResource("SeparationRayShape3D_twc2s")
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1636737240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_lsqiy")
 surface_material_override/0 = SubResource("StandardMaterial3D_mox7b")

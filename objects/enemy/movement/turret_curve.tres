@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="CurveFollowMovement" format=3]
+[gd_resource type="Resource" script_class="CurveFollowMovement" format=3 uid="uid://bch5i8otxjitc"]
 
-[ext_resource type="Script" path="res://objects/enemy/movement/curve_follow_movement.gd" id="1"]
+[ext_resource type="Script" uid="uid://cturf0ll0w1mv" path="res://objects/enemy/movement/curve_follow_movement.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
-fallback_speed = 20.0

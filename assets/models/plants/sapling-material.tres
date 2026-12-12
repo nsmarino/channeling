@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xma7ntr4y5oo"]
 
 [resource]
 resource_name = "sapling"

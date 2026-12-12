@@ -44,9 +44,6 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_nvhsw")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_btiku"]
 material = SubResource("StandardMaterial3D_ikk56")
@@ -63,9 +60,6 @@ albedo_color = Color(0.99999994, 0.78478277, 0.47637922, 1)
 albedo_texture = ExtResource("2_nvhsw")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_xpn8a"]
 material = SubResource("StandardMaterial3D_btiku")

@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ciowr0nrge3qd"]
 
 [ext_resource type="Script" uid="uid://dvr1j11smdpou" path="res://objects/weapons/base/BaseProjectile.gd" id="1_base_projectile_script"]
 
@@ -15,13 +15,13 @@ height = 0.16
 [sub_resource type="SphereShape3D" id="SphereShape3D_projectile"]
 radius = 0.08
 
-[node name="BaseProjectile" type="Node3D"]
+[node name="BaseProjectile" type="Node3D" unique_id=566018069]
 script = ExtResource("1_base_projectile_script")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1065532755]
 mesh = SubResource("SphereMesh_projectile")
 
-[node name="Area3D" type="Area3D" parent="."]
+[node name="Area3D" type="Area3D" parent="." unique_id=2023931936]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2016300163]
 shape = SubResource("SphereShape3D_projectile")

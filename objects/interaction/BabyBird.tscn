@@ -86,7 +86,7 @@ flag = &"gave_ember_to_bird"
 [node name="BabyBird" parent="." unique_id=1643677072 instance=ExtResource("7_0m218")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41960055, 0)
 
-[node name="Skeleton3D" parent="BabyBird/rig" parent_id_path=PackedInt32Array(1643677072, 1374825605) index="0" unique_id=1450056567]
+[node name="Skeleton3D" parent="BabyBird/rig" parent_id_path=PackedInt32Array(1643677072, 1610622967) index="0" unique_id=272469082]
 bones/1/rotation = Quaternion(0.68837094, -0.1183127, 0.6342691, -0.33143675)
 bones/8/rotation = Quaternion(0.68837094, 0.1183127, -0.6342691, -0.33143675)
 bones/15/position = Vector3(4.2409996e-09, -0.20238848, 0.6549365)

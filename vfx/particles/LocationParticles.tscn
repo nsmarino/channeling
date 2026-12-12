@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bh4tblamnvbff"]
 
 [ext_resource type="Texture2D" uid="uid://be2y8p0rt8i2p" path="res://assets/brackeys-vfx/particles/alpha/light_01_a.png" id="1_light"]
 
@@ -34,7 +34,6 @@ turbulence_noise_strength = 1.2
 turbulence_noise_scale = 6.0
 turbulence_noise_speed_random = 0.3
 turbulence_influence_min = 0.04
-turbulence_influence_max = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_motes"]
 transparency = 1
@@ -44,15 +43,12 @@ vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_light")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_motes"]
 material = SubResource("StandardMaterial3D_motes")
 size = Vector2(0.075, 0.075)
 
-[node name="LocationParticles" type="GPUParticles3D"]
+[node name="LocationParticles" type="GPUParticles3D" unique_id=1779136352]
 editor_description = "Ambient motes over a whole location: they drift down slowly and wander on turbulence.
 
 Place it over the middle of the area. The box they spawn in is Process Material > Emission Shape > Box Extents (half-sizes, metres; default 40 x 12 x 40 m), centred on this node, so set the node's height to about the middle of the air you want filled. They fall about 4 m over their life.

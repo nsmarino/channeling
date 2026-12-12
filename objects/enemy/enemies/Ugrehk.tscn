@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://bv7kq4xnwm2rt"]
 
 [ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_base"]
-[ext_resource type="Script" uid="uid://dq9wt5xkmn3vb" path="res://objects/enemy/enemies/ugrehk.gd" id="2_ugrehk"]
+[ext_resource type="Script" uid="uid://drawt5xkmn3vb" path="res://objects/enemy/enemies/ugrehk.gd" id="2_ugrehk"]
 [ext_resource type="Script" uid="uid://dw3nk7xvmq8tr" path="res://objects/enemy/actions/suck_spit_action.gd" id="3_suck"]
 [ext_resource type="Script" uid="uid://cb6vh2xnwr4km" path="res://objects/enemy/actions/strike_action.gd" id="4_strike"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hit"]
 radius = 0.4
 height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_attack"]
+radius = 0.55
+height = 1.9
 
 [sub_resource type="StandardMaterial3D" id="mat_stalk"]
 albedo_color = Color(0.86, 0.82, 0.7, 1)
@@ -43,57 +47,57 @@ height = 0.3
 radial_segments = 12
 rings = 6
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_attack"]
-radius = 0.55
-height = 1.9
-
-[node name="Ugrehk" instance=ExtResource("1_base")]
+[node name="Ugrehk" unique_id=1645197276 instance=ExtResource("1_base")]
 script = ExtResource("2_ugrehk")
-max_hp = 60
+model_path = NodePath("Model")
+hitbox_path = NodePath("HitBox")
+hidden_depth = -1.55
+hidden_hitbox_y = 0.3
+revealed_hitbox_y = 1.2
+reveal_time = 0.35
 activation_mode = 1
+max_hp = 60
 
-[node name="HitBox" parent="." index="0"]
+[node name="HitBox" parent="." index="0" unique_id=220957451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 
-[node name="CollisionShape3D" parent="HitBox" index="0"]
+[node name="CollisionShape3D" parent="HitBox" index="0" unique_id=173155320]
 shape = SubResource("CapsuleShape3D_hit")
 
-[node name="EnemyBrain" parent="." index="4"]
+[node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
 combat_range = 12.0
 can_chase = false
 
-[node name="CollisionShape3D" parent="AttackBox" index="0"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.1, -0.85)
-shape = SubResource("CapsuleShape3D_attack")
-
-[node name="SuckSpit" type="Node3D" parent="Actions"]
+[node name="SuckSpit" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=22830034]
 script = ExtResource("3_suck")
-weight = 1.0
 max_range = 9.0
 cooldown = 5.0
 committed = true
 timeout = 12.0
 
-[node name="Slam" type="Node3D" parent="Actions"]
+[node name="Slam" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="1" unique_id=1581309946]
 script = ExtResource("4_strike")
-weight = 1.0
 max_range = 3.6
 cooldown = 1.5
 timeout = 6.0
 
-[node name="Model" type="Node3D" parent="." index="11"]
+[node name="CollisionShape3D" parent="AttackBox" parent_id_path=PackedInt32Array(47445579) index="0" unique_id=2134303665]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.1, -0.85)
+shape = SubResource("CapsuleShape3D_attack")
 
-[node name="Stalk" type="MeshInstance3D" parent="Model"]
+[node name="Model" type="Node3D" parent="." index="11" unique_id=30048672]
+
+[node name="Stalk" type="MeshInstance3D" parent="Model" index="0" unique_id=276153344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("mesh_stalk")
 
-[node name="Cap" type="MeshInstance3D" parent="Model"]
+[node name="Cap" type="MeshInstance3D" parent="Model" index="1" unique_id=327960158]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
 mesh = SubResource("mesh_cap")
 
-[node name="MouthMesh" type="MeshInstance3D" parent="Model"]
+[node name="MouthMesh" type="MeshInstance3D" parent="Model" index="2" unique_id=1393364981]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.2)
 mesh = SubResource("mesh_mouth")
 
-[node name="Mouth" type="Marker3D" parent="Model"]
+[node name="Mouth" type="Marker3D" parent="Model" index="3" unique_id=2039530776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.55)

@@ -122,8 +122,8 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_inter")
 one_shot = true
-start_on_enter = true
 camera_enter = 2
+start_on_enter = true
 letterbox = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=862527908]
@@ -137,9 +137,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4, 5)
 fov = 65.0
 
+[node name="LookAtTarget" type="Node" parent="CamA" unique_id=1685122112]
+script = ExtResource("3_look")
+target = NodePath("../../Focus")
+offset = Vector3(0, 0, 0)
+
 [node name="CamB" type="Camera3D" parent="." unique_id=465426945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.5, -6)
 fov = 55.0
+
+[node name="LookAtTarget" type="Node" parent="CamB" unique_id=1309882711]
+script = ExtResource("3_look")
+target = NodePath("../../Focus")
+offset = Vector3(0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=460505131]
 libraries/ = SubResource("AnimationLibrary_main")
@@ -148,13 +158,3 @@ libraries/ = SubResource("AnimationLibrary_main")
 script = ExtResource("2_timeline")
 animation_player = NodePath("../AnimationPlayer")
 animation = &"intro"
-
-[node name="LookAtTarget" type="Node" parent="CamA"]
-script = ExtResource("3_look")
-target = NodePath("../../Focus")
-offset = Vector3(0, 0, 0)
-
-[node name="LookAtTarget" type="Node" parent="CamB"]
-script = ExtResource("3_look")
-target = NodePath("../../Focus")
-offset = Vector3(0, 0, 0)

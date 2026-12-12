@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4mrh1s0xh4oo"]
 
-[ext_resource type="Script" path="res://objects/weapons/enemy/fse_turret_projectile.gd" id="1_proj"]
+[ext_resource type="Script" uid="uid://btrtpr0j7l1ne" path="res://objects/weapons/enemy/fse_turret_projectile.gd" id="1_proj"]
 [ext_resource type="Script" uid="uid://bfi6wh5e0kftv" path="res://objects/components/hit_box.gd" id="2_hitbox"]
 [ext_resource type="Script" uid="uid://ecnju1f3kpx2" path="res://objects/components/movement_component.gd" id="3_move"]
 [ext_resource type="Script" uid="uid://cqcoptt54qiwf" path="res://objects/components/contact_damage.gd" id="4_contact"]
@@ -32,52 +32,49 @@ initial_velocity_min = 4.0
 initial_velocity_max = 9.0
 gravity = Vector3(0, 0, 0)
 scale_min = 0.4
-scale_max = 1.0
 color = Color(1, 0.35, 0.7, 1)
 
 [sub_resource type="SphereMesh" id="death_draw"]
 radius = 0.1
 height = 0.2
 
-[node name="TurretBolt" type="CharacterBody3D" groups=["enemy"]]
+[node name="TurretBolt" type="CharacterBody3D" unique_id=1923825039 groups=["enemy"]]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_proj")
-max_hp = 1
 life_time = 5.0
+max_hp = 1
 
-[node name="Body" type="MeshInstance3D" parent="."]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1676135324]
 mesh = SubResource("mesh")
 
-[node name="HitBox" type="Area3D" parent="."]
+[node name="HitBox" type="Area3D" parent="." unique_id=439405226]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("2_hitbox")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1649181523]
 shape = SubResource("hit_shape")
 
-[node name="MovementComponent" type="Node" parent="."]
+[node name="MovementComponent" type="Node" parent="." unique_id=1282056864]
 script = ExtResource("3_move")
 pattern = ExtResource("5_curve")
 face_travel_direction = false
 
-[node name="ContactDamage" type="Area3D" parent="."]
+[node name="ContactDamage" type="Area3D" parent="." unique_id=598103827]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("4_contact")
 damage = 8
-hit_cooldown = 0.6
-damage_group = &"player"
 consume_on_hit = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactDamage"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ContactDamage" unique_id=1809493281]
 shape = SubResource("contact_shape")
 
-[node name="VfxEmitter" type="Node3D" parent="."]
+[node name="VfxEmitter" type="Node3D" parent="." unique_id=1767395376]
 script = ExtResource("6_vfx")
 
-[node name="death" type="GPUParticles3D" parent="VfxEmitter"]
+[node name="death" type="GPUParticles3D" parent="VfxEmitter" unique_id=1377252408]
 emitting = false
 amount = 20
 lifetime = 0.6

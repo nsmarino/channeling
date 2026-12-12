@@ -16,8 +16,8 @@ uniform float flash_modifier : hint_range(0.0, 1.0, 0.01) = 0.0;
 uniform float emissive_intensity : hint_range(0.0, 20.0, 0.1) = 3.0;
 
 void fragment() {
-    ALBEDO = flash_color.rgb;
-    EMISSION = flash_color.rgb * emissive_intensity * flash_modifier;
-    // Fade the whole overlay in/out by alpha, so at rest it shows nothing.
-    ALPHA = flash_modifier * flash_color.a;
+	ALBEDO = flash_color.rgb;
+	EMISSION = flash_color.rgb * emissive_intensity * flash_modifier;
+	// Fade the whole overlay in/out by alpha, so at rest it shows nothing.
+	ALPHA = flash_modifier * flash_color.a;
 }

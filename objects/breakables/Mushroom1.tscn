@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bn6wq3xkzp9mt"]
+[gd_scene format=3 uid="uid://bn6wq3xk0qamt"]
 
 [ext_resource type="PackedScene" uid="uid://c2hxq8vwmr4dn" path="res://objects/breakables/BaseBreakable.tscn" id="1_base"]
 
@@ -36,20 +36,20 @@ height = 0.14
 radial_segments = 8
 rings = 4
 
-[node name="Mushroom1" instance=ExtResource("1_base")]
+[node name="Mushroom1" unique_id=1389871135 instance=ExtResource("1_base")]
 
-[node name="Stem" type="MeshInstance3D" parent="." index="4"]
+[node name="Stem" type="MeshInstance3D" parent="." index="4" unique_id=1240099474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.275, 0)
 mesh = SubResource("mesh_stem")
 
-[node name="Cap" type="MeshInstance3D" parent="." index="5"]
+[node name="Cap" type="MeshInstance3D" parent="." index="5" unique_id=1675899995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 mesh = SubResource("mesh_cap")
 
-[node name="Spot1" type="MeshInstance3D" parent="." index="6"]
+[node name="Spot1" type="MeshInstance3D" parent="." index="6" unique_id=2145121850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.83, 0.1)
 mesh = SubResource("mesh_spot")
 
-[node name="Spot2" type="MeshInstance3D" parent="." index="7"]
+[node name="Spot2" type="MeshInstance3D" parent="." index="7" unique_id=1846486614]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19, 0.78, -0.08)
 mesh = SubResource("mesh_spot")

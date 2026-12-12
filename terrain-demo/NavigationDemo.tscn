@@ -37,26 +37,26 @@ world_background = 0
 auto_shader_enabled = true
 dual_scaling_enabled = true
 
-[node name="Demo" type="Node"]
+[node name="Demo" type="Node" unique_id=1462352442]
 script = ExtResource("1_po4vw")
 
-[node name="UI" parent="." instance=ExtResource("5_rc7e2")]
+[node name="UI" parent="." unique_id=1863723738 instance=ExtResource("5_rc7e2")]
 
-[node name="Environment" parent="." instance=ExtResource("2_i74wg")]
+[node name="Environment" parent="." unique_id=40132410 instance=ExtResource("2_i74wg")]
 
-[node name="Tunnel" parent="." instance=ExtResource("5_2lvlr")]
+[node name="Tunnel" parent="." unique_id=698588796 instance=ExtResource("5_2lvlr")]
 
-[node name="Player" parent="." instance=ExtResource("4_fk3ul")]
+[node name="Player" parent="." unique_id=851024836 instance=ExtResource("4_fk3ul")]
 transform = Transform3D(0.0774673, 0, -0.996995, 0, 1, 0, 0.996995, 0, 0.0774673, 229.418, 104.956, -1838.16)
 
-[node name="Enemy" parent="." node_paths=PackedStringArray("target") instance=ExtResource("12_b2xl8")]
+[node name="Enemy" parent="." unique_id=1885304983 node_paths=PackedStringArray("target") instance=ExtResource("12_b2xl8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192.727, 105.171, -1787.81)
 target = NodePath("../Player")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=969883639]
 navigation_mesh = ExtResource("8_6jfdr")
 
-[node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D"]
+[node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D" unique_id=454399818]
 data_directory = "res://demo/data"
 material = SubResource("Terrain3DMaterial_s5mq5")
 assets = ExtResource("10_qmhh8")

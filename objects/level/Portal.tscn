@@ -14,21 +14,21 @@ albedo_color = Color(0.55, 0.3, 1, 0.45)
 material = SubResource("StandardMaterial3D_portal")
 size = Vector3(2, 3, 0.1)
 
-[node name="Portal" type="Area3D"]
+[node name="Portal" type="Area3D" unique_id=12508371]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_portal")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1932203725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 shape = SubResource("BoxShape3D_portal")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=10492469]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_portal")
 
-[node name="Label3D" type="Label3D" parent="."]
+[node name="Label3D" type="Label3D" parent="." unique_id=1606110100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 billboard = 1
 text = "→ ?"

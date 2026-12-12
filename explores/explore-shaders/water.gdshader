@@ -144,7 +144,7 @@ void fragment() {
 	vec4 upos = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth, 1.0);
 	
 	vec3 pixel_position = upos.xyz / upos.w;
-    
+	
 	// Adjust the edge foam calculation to include edge_scale
 	if (VERTEX.z < pixel_position.z + 0.05 + edge_scale) {
   		ALBEDO = vec3(edge_color.rgb);

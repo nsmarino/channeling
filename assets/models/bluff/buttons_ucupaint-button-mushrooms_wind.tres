@@ -20,4 +20,5 @@ shader_parameter/flutter_scale = 0.6
 shader_parameter/lean = 0.1
 shader_parameter/strength_scale = 0.2000000095
 shader_parameter/turbulence_scale = 0.2000000095
+shader_parameter/size_response = 0.0
 shader_parameter/seed_from_position = true

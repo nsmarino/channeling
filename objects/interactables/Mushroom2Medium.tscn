@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dp4hs7xnkw2vq" path="res://objects/interactables/Mushroom2.tscn" id="1_base"]
 
-[node name="Mushroom2Medium" instance=ExtResource("1_base")]
+[node name="Mushroom2Medium" unique_id=651285930 instance=ExtResource("1_base")]
 
-[node name="BouncePad" parent="." index="3"]
+[node name="BouncePad" parent="." index="3" unique_id=2051088603]
 launch_speed = 11.0
