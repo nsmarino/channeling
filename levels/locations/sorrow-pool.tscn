@@ -90,7 +90,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
 [node name="Portal" parent="NavigationRegion3D/PlazaPortal/PortalGateToPlaza" index="1" unique_id=777238677]
 target_scene = "uid://cyiesrm1qu2pu"
 target_spawn = &"FromHub"
-label_text = "Prceed along the mountain path"
+label_text = "Proceed along the mountain path"
 
 [node name="FromPlaza" type="Marker3D" parent="NavigationRegion3D/PlazaPortal" unique_id=1861107696]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
