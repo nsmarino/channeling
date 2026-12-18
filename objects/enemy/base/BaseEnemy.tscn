@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://ct7wm2xkvnq5b" path="res://objects/components/floating_text_component.gd" id="14_floattext"]
 [ext_resource type="Script" uid="uid://jc7qgptvbkxg" path="res://objects/components/enemy_health_pips.gd" id="15_hppips"]
 [ext_resource type="Texture2D" uid="uid://b7xbog8cbgd5q" path="res://ui/hud/enemy-health-pip-full.png" id="17_ec57v"]
+[ext_resource type="Script" uid="uid://b6dufwgxijh37" path="res://objects/components/locomotion_animator.gd" id="18_locomotion"]
+[ext_resource type="Script" uid="uid://c2b1lscr5l8kc" path="res://objects/components/blob_shadow.gd" id="19_blobshadow"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
 radius = 1.2
@@ -98,3 +100,9 @@ draw_through_walls = false
 reveal_time = 0.5
 reveal_stagger = 0.1
 empty_scale = 0.65
+
+[node name="LocomotionAnimator" type="Node" parent="." unique_id=1500000032]
+script = ExtResource("18_locomotion")
+
+[node name="BlobShadow" type="Decal" parent="." unique_id=971003805]
+script = ExtResource("19_blobshadow")

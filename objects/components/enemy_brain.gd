@@ -61,14 +61,23 @@ enum State { WANDER, CHASE, COMBAT }
 ## AnimationPlayer for action clips. Empty = auto-find under the host.
 @export var animation_player_path: NodePath
 
-@export_group("Sound")
-## Played when the creature notices the player (leaves WANDER for CHASE or
-## COMBAT). Empty = silent.
-@export var alert_sound: AudioStream = preload("res://assets/sounds/mani-bark.wav")
+@export_group("Alert")
+## Clip played when the creature notices the player (leaves WANDER for CHASE or
+## COMBAT), on the same AnimationPlayer as the action clips. Empty = none.
+@export var alert_animation: StringName = &""
+## Crossfade into the alert clip, in seconds.
+@export_range(0.0, 1.0, 0.05) var alert_blend_time: float = 0.15
+## On = it stands still and turns to face the player until the alert clip ends,
+## then starts chasing or fighting. Off = the clip plays while it is already on
+## the move (an action clip may cut it short).
+@export var hold_during_alert: bool = true
+## Played when the creature notices the player. Empty = silent. Set per creature
+## (the Manicoppo barks).
+@export var alert_sound: AudioStream = null
 @export var alert_sound_volume_db: float = 0.0
 ## Random pitch spread (0.1 = ±10%).
 @export_range(0.0, 0.5, 0.01) var alert_pitch_variation: float = 0.1
-## Seconds before it can bark again, so losing and re-spotting the player at
+## Seconds before it can bark (and play the alert clip) again, so losing and re-spotting the player at
 ## the edge of its vision doesn't bark over and over.
 @export_range(0.0, 30.0, 0.5) var alert_sound_cooldown: float = 4.0
 
@@ -107,8 +116,10 @@ var _slot_held: bool = false
 ## this at its start and bails the moment the two disagree — this is what keeps an
 ## aborted combo from resuming halfway through, three states later.
 var _action_token: int = 0
-## Engine time (ms) of the last alert sound, for `alert_sound_cooldown`.
+## Engine time (ms) of the last alert, for `alert_sound_cooldown`.
 var _last_alert_ms: int = -1000000
+## Engine time (ms) until which the alert clip holds the creature in place.
+var _alert_until_ms: int = 0
 
 
 func _setup() -> void:
@@ -190,6 +201,7 @@ func on_activate() -> void:
 
 func on_deactivate() -> void:
 	set_physics_process(false)
+	_alert_until_ms = 0
 	_abort_actions()
 	_enter_state(State.WANDER)
 
@@ -246,6 +258,12 @@ func _physics_process(delta: float) -> void:
 		action.tick_cooldown(delta)
 	_watch_timeout(delta)
 	_update_state()
+
+	# Reacting to the player: stand, turn toward them and let the alert clip play.
+	if _is_holding_alert():
+		if is_instance_valid(_player):
+			_move.call("face_toward", _player.global_position)
+		return
 
 	match _state:
 		State.WANDER:
@@ -374,11 +392,16 @@ func _update_state() -> void:
 func _enter_state(next: State) -> void:
 	if next == _state:
 		return
-	if _state == State.WANDER:
-		_play_alert_sound()
+	var noticed: bool = _state == State.WANDER
+	if next == State.WANDER:
+		_alert_until_ms = 0
 	_state = next
 	# Leaving the mode invalidates whatever action was mid-flight.
 	_abort_actions()
+	# After the abort, which may reset the AnimationPlayer and would cut the
+	# alert clip off.
+	if noticed:
+		_on_alerted()
 
 	# Claim/drop a ring slot with the group so engaged enemies spread out.
 	if _coordinator:
@@ -397,12 +420,26 @@ func _enter_state(next: State) -> void:
 		print("[EnemyBrain] %s -> %s" % [String(host.name), get_state_name()])
 
 
-func _play_alert_sound() -> void:
+## Bark and play the alert clip, at most once per `alert_sound_cooldown`, so
+## losing and re-spotting the player at the edge of its vision doesn't repeat it.
+func _on_alerted() -> void:
 	var now: int = Time.get_ticks_msec()
 	if now - _last_alert_ms < int(alert_sound_cooldown * 1000.0):
 		return
 	_last_alert_ms = now
-	Sfx.play_on(_body, alert_sound, alert_sound_volume_db, alert_pitch_variation)
+	if alert_sound:
+		Sfx.play_on(_body, alert_sound, alert_sound_volume_db, alert_pitch_variation)
+	if alert_animation != &"" and _ap and _ap.has_animation(alert_animation):
+		_ap.play(alert_animation, alert_blend_time)
+		if hold_during_alert:
+			var length: float = _ap.get_animation(alert_animation).length
+			var rate: float = absf(_ap.speed_scale) if _ap.speed_scale != 0.0 else 1.0
+			_alert_until_ms = now + int(length / rate * 1000.0)
+
+
+## True while the alert clip is holding the creature in place.
+func _is_holding_alert() -> bool:
+	return _alert_until_ms > Time.get_ticks_msec()
 
 
 func _flat_distance_to_player() -> float:

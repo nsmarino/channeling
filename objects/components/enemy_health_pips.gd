@@ -86,8 +86,8 @@ func _ready() -> void:
 		_host.connect("hit", _on_host_hit)
 	if _host.has_signal("died"):
 		_host.connect("died", _on_host_died)
-	# The host's max_hp is final once its own _ready ran (Enemy reads it from
-	# enemy_data there), which is after this child's _ready — so build deferred.
+	# Read the host's max_hp only once its own _ready has run, which is after
+	# this child's _ready — so build deferred.
 	_build.call_deferred()
 
 

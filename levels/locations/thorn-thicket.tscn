@@ -466,12 +466,6 @@ bones/81/position = Vector3(-1.601807e-16, 1.7213898, -0.58319473)
 bones/81/rotation = Quaternion(0.70710677, 5.3385083e-08, 5.3385083e-08, 0.70710677)
 bones/88/position = Vector3(-8.7042096e-08, -0.5123129, 0.5764537)
 
-[node name="TwirlTrail" parent="NavigationRegion3D/Enemies/Man1/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(1726509542, 249640567) index="1"]
-custom_aabb = AABB(-0.9, -0.9, -0.9, 1.8, 1.8, 1.8)
-
-[node name="TwirlTrailTip" parent="NavigationRegion3D/Enemies/Man1/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(1726509542, 249640567) index="2"]
-custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
-
 [node name="BlobShadow" parent="NavigationRegion3D/Enemies/Man1" index="15" unique_id=971003805]
 visible = false
 texture_albedo = SubResource("GradientTexture2D_qs0uc")
@@ -575,12 +569,6 @@ bones/81/position = Vector3(-1.601807e-16, 1.7213898, -0.58319473)
 bones/81/rotation = Quaternion(0.70710677, 5.3385083e-08, 5.3385083e-08, 0.70710677)
 bones/88/position = Vector3(-8.7042096e-08, -0.5123129, 0.5764537)
 
-[node name="TwirlTrail" parent="NavigationRegion3D/Enemies/Man2/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(258208320, 249640567) index="1"]
-custom_aabb = AABB(-0.9, -0.9, -0.9, 1.8, 1.8, 1.8)
-
-[node name="TwirlTrailTip" parent="NavigationRegion3D/Enemies/Man2/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(258208320, 249640567) index="2"]
-custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
-
 [node name="BlobShadow" parent="NavigationRegion3D/Enemies/Man2" index="15" unique_id=971003805]
 visible = false
 texture_albedo = SubResource("GradientTexture2D_gmwek")
@@ -682,12 +670,6 @@ bones/80/rotation = Quaternion(-7.843099e-09, -1.1045495e-08, 0.10029082, 0.9949
 bones/81/position = Vector3(-1.601807e-16, 1.7213898, -0.58319473)
 bones/81/rotation = Quaternion(0.70710677, 5.3385083e-08, 5.3385083e-08, 0.70710677)
 bones/88/position = Vector3(-8.7042096e-08, -0.5123129, 0.5764537)
-
-[node name="TwirlTrail" parent="NavigationRegion3D/Enemies/Man3/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(1064062055, 249640567) index="1"]
-custom_aabb = AABB(-0.9, -0.9, -0.9, 1.8, 1.8, 1.8)
-
-[node name="TwirlTrailTip" parent="NavigationRegion3D/Enemies/Man3/manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene" parent_id_path=PackedInt32Array(1064062055, 249640567) index="2"]
-custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
 
 [node name="BlobShadow" parent="NavigationRegion3D/Enemies/Man3" index="15" unique_id=971003805]
 visible = false

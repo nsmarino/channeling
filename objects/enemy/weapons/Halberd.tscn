@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://bbkxthx1a2gux" path="res://assets/models/test/halberd.gltf" id="1_halberd"]
+
+[sub_resource type="Curve" id="Curve_twirl_width"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_twirl_blade"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0.75, 1, 0.6, 0.35, 0.45, 0.9, 0.15, 0.05, 0)
+
+[sub_resource type="Gradient" id="Gradient_twirl_tip"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.85, 1, 1, 0.45, 0.3, 0.7, 0.7, 0.05, 0.03, 0)
+
+[node name="Halberd" type="Node3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_halberd")]
+transform = Transform3D(0.00044535025, 0.0028242196, -0.0041018827, 0.0015357555, 0.0038396625, 0.0028104167, 0.0047374163, -0.001510222, -0.0005254633, -0.08, 0.051, -0.14)
+
+[node name="TwirlTrail" type="Trail3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 0, 0)
+cast_shadow = 0
+mesh_alignment = 0
+material_mode = 1
+emitting = false
+lifetime = 0.22
+min_section_length = 0.05
+width = 0.9
+width_curve = SubResource("Curve_twirl_width")
+color_gradient = SubResource("Gradient_twirl_blade")
+
+[node name="TwirlTrailTip" type="Trail3D" parent="Mesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 415, 0, 0)
+cast_shadow = 0
+mesh_alignment = 0
+material_mode = 1
+emitting = false
+lifetime = 0.32
+min_section_length = 0.05
+width = 0.1
+width_curve = SubResource("Curve_twirl_width")
+color_gradient = SubResource("Gradient_twirl_tip")

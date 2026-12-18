@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_7nm3q"]
 [ext_resource type="PackedScene" uid="uid://dhduxwhj7qg5f" path="res://assets/models/test/manicoppo-for-export.glb" id="2_e4ut0"]
 [ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="3_wander"]
-[ext_resource type="Script" uid="uid://b6dufwgxijh37" path="res://objects/components/locomotion_animator.gd" id="4_locomotion"]
+[ext_resource type="Resource" path="res://resources/creatures/manicoppo.tres" id="4_profile"]
+[ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="5_bark"]
 [ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="8_orbit"]
-[ext_resource type="PackedScene" uid="uid://bbkxthx1a2gux" path="res://assets/models/test/halberd.gltf" id="8_vx05k"]
+[ext_resource type="PackedScene" path="res://objects/enemy/weapons/Halberd.tscn" id="8_halberd"]
 [ext_resource type="Script" uid="uid://bk80pv5rtoawc" path="res://objects/enemy/actions/attack_combo_action.gd" id="9_combo"]
 [ext_resource type="Script" uid="uid://c3xmq7hjdw2vb" path="res://objects/enemy/actions/zigzag_twirl_action.gd" id="10_twirl"]
 [ext_resource type="Script" uid="uid://dr6ln8fys4kxe" path="res://objects/enemy/actions/retreat_action.gd" id="11_retreat"]
-[ext_resource type="Script" uid="uid://c2b1lscr5l8kc" path="res://objects/components/blob_shadow.gd" id="20_blobshadow"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e4ut0"]
 height = 1.5
@@ -25,20 +25,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
 
-[sub_resource type="Curve" id="Curve_twirl_width"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.35), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_twirl_blade"]
-offsets = PackedFloat32Array(0, 0.35, 1)
-colors = PackedColorArray(1, 0.95, 0.8, 0.75, 1, 0.6, 0.35, 0.45, 0.9, 0.15, 0.05, 0)
-
-[sub_resource type="Gradient" id="Gradient_twirl_tip"]
-offsets = PackedFloat32Array(0, 0.4, 1)
-colors = PackedColorArray(1, 0.95, 0.85, 1, 1, 0.45, 0.3, 0.7, 0.7, 0.05, 0.03, 0)
-
-[node name="Enemy" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
+[node name="Manicoppo" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
 max_hp = 5
+profile = ExtResource("4_profile")
 
 [node name="HitBox" parent="." index="0" unique_id=220957451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -49,6 +38,9 @@ shape = SubResource("CapsuleShape3D_e4ut0")
 
 [node name="MovementComponent" parent="." index="1" unique_id=1586329003]
 pattern = ExtResource("3_wander")
+
+[node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
+alert_sound = ExtResource("5_bark")
 
 [node name="Orbit" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=1474613559]
 script = ExtResource("8_orbit")
@@ -68,7 +60,7 @@ timeout = 20.0
 script = ExtResource("10_twirl")
 damage = 1
 speed = 6.0
-weapon_trails = [NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene/TwirlTrail"), NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene/TwirlTrailTip")]
+weapon_trails = [NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/Halberd/Mesh/TwirlTrail"), NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/Halberd/Mesh/TwirlTrailTip")]
 chance = 0.7
 
 [node name="Retreat" type="Node3D" parent="Actions/AttackCombo" index="1" unique_id=492881008]
@@ -173,38 +165,12 @@ bones/88/position = Vector3(-9.105638e-08, -0.5123129, 0.57645375)
 bone_name = "Hand.R"
 bone_idx = 23
 
-[node name="AuxScene" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" unique_id=249640567 instance=ExtResource("8_vx05k")]
-transform = Transform3D(0.00044535025, 0.0028242196, -0.0041018827, 0.0015357555, 0.0038396625, 0.0028104167, 0.0047374163, -0.001510222, -0.0005254633, -0.08, 0.051, -0.14)
-
-[node name="TwirlTrail" type="Trail3D" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 330, 0, 0)
-cast_shadow = 0
-mesh_alignment = 0
-material_mode = 1
-emitting = false
-lifetime = 0.22
-min_section_length = 0.05
-width = 0.9
-width_curve = SubResource("Curve_twirl_width")
-color_gradient = SubResource("Gradient_twirl_blade")
-
-[node name="TwirlTrailTip" type="Trail3D" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/AuxScene"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 415, 0, 0)
-cast_shadow = 0
-mesh_alignment = 0
-material_mode = 1
-emitting = false
-lifetime = 0.32
-min_section_length = 0.05
-width = 0.1
-width_curve = SubResource("Curve_twirl_width")
-color_gradient = SubResource("Gradient_twirl_tip")
+[node name="Halberd" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("8_halberd")]
 
 [node name="AnimationPlayer" parent="manicoppo-for-export" index="1" unique_id=18898988]
 autoplay = &"Idle1"
 
-[node name="LocomotionAnimator" type="Node" parent="." index="11" unique_id=1500000032]
-script = ExtResource("4_locomotion")
+[node name="LocomotionAnimator" parent="." unique_id=1500000032]
 move_animation = &"LeanForward"
 idle_animation = &"Idle1"
 
@@ -214,14 +180,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 [node name="HealthPips" parent="." index="14" unique_id=26479678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0461907, 0)
 
-[node name="BlobShadow" type="Decal" parent="." index="15" unique_id=971003805]
+[node name="BlobShadow" parent="." unique_id=971003805]
 size = Vector3(2.2, 2, 2.6)
 texture_albedo = SubResource("GradientTexture2D_wawy1")
 modulate = Color(0, 0, 0, 0.7)
 normal_fade = 0.5
 upper_fade = 0.0
 lower_fade = 0.0
-script = ExtResource("20_blobshadow")
 shadow_size = Vector2(2.2, 2.6)
 
 [editable path="manicoppo-for-export"]

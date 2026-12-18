@@ -6,8 +6,7 @@ class_name Enemy
 ##     (see `activation_mode`)
 ##   - Component setup that passes the resolved player reference to the
 ##     components that need one
-##   - Enemy-flavored log labels (uses enemy_data.display_name) and a death
-##     message that includes the score
+##   - Enemy-flavored log labels (uses profile.display_name)
 ##
 ## All HP/take_damage/death-VFX behavior lives in Destructible — this
 ## class only adds what is enemy-specific.
@@ -30,7 +29,9 @@ class_name Enemy
 ##              activate().
 enum Activation { DISTANCE, BUMP, MANUAL }
 
-@export var enemy_data: EnemyData
+## What kind of creature this is (`resources/creatures/`). Optional; only names
+## it for now.
+@export var profile: CreatureProfile
 @export var activation_mode: Activation = Activation.DISTANCE
 ## HORIZONTAL reach at which the player wakes this enemy. DISTANCE mode only.
 @export var activation_distance: float = 45.0
@@ -102,11 +103,6 @@ func _ready() -> void:
 	# Usually already resolved by the brain asking first; harmless either way.
 	get_coordinator()
 
-	# Read HP from the data resource (if present) so the base's hp = max_hp
-	# initialization picks up the right value when super._ready() runs.
-	if enemy_data:
-		max_hp = enemy_data.max_hp
-
 	# Enemies wait to activate; obstacles/projectiles use the default ACTIVE.
 	state = State.INACTIVE
 
@@ -175,10 +171,5 @@ func _report_damage(amount: int) -> void:
 
 
 func _label() -> String:
-	var dn: String = String(enemy_data.display_name) if enemy_data else String(name)
+	var dn: String = profile.display_name if profile and profile.display_name != "" else String(name)
 	return "Enemy:" + dn
-
-
-func _death_message() -> String:
-	var score: int = enemy_data.score if enemy_data else 0
-	return "Destroyed! (+%d score)" % score

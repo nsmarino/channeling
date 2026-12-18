@@ -41,7 +41,9 @@ func _setup() -> void:
 	else:
 		_ap = _find_animation_player(host)
 	_body = host as CharacterBody3D
-	if _ap == null:
+	# Silent when no clips are named: it sits on BaseEnemy, so creatures without
+	# an animated model (or that don't use it) carry it switched off.
+	if _ap == null and (move_animation != &"" or idle_animation != &""):
 		push_warning("[LocomotionAnimator] No AnimationPlayer found under %s." % String(host.name))
 	set_physics_process(false)
 

@@ -82,8 +82,8 @@ It covers the action system, the component map, testing practice and the traps.
 - **`ui/key_items/`** — `KeyItemsUI` (HUD thumbnails + inspect mode), its glow and
   vignette shaders; instanced in Main's HUD.
 - **`resources/`** — data resources (`.tres` + their scripts), one folder per kind:
-  `items/` (KeyItems), `spells/`. **New item/weapon/spell data goes here**, not
-  next to the scene that uses it.
+  `items/` (KeyItems), `spells/`, `creatures/` (CreatureProfiles). **New
+  item/weapon/spell data goes here**, not next to the scene that uses it.
 - **`vfx/`**, **`ui/`**, **`assets/`**, **`addons/`**, **`explores/`** — as named.
 
 ## Running & Tooling
@@ -322,10 +322,17 @@ Virtuals: `_report_damage()` (base is a no-op; `Enemy` emits the `Events` signal
 so a breakable prop doesn't drive the enemy HUD channel), `_label()`,
 `_death_message()`.
 
-**`Enemy`** (`base_enemy.gd`) — `enemy_data`, `activation_mode`
+**`Enemy`** (`base_enemy.gd`) — `profile`, `activation_mode`
 (`DISTANCE` / `BUMP` / `MANUAL`), public `activate()`, and the `_on_activated()`
 virtual for what waking up looks like. In `BUMP` mode the first hit wakes the
 creature (and still deals its damage) — that is what lets something disguise itself.
+
+**`CreatureProfile`** (`resources/creatures/creature_profile.gd`, one `.tres` per
+creature, e.g. `manicoppo.tres`) — what a kind of creature *is*, shareable across
+scenes (the Manicoppo variants). Holds only `display_name` for now (log labels).
+Add a field only once two creatures genuinely share it (a sound set, animation
+names — see the AnimationLibrary idea below), and never one that silently
+overrides a node's own export; HP, speeds and damage stay on their nodes.
 
 **`EnemyHealthPips`** (`objects/components/enemy_health_pips.gd`, `HealthPips` on
 `BaseEnemy.tscn`) — a billboarded row of the player's HP pip textures above the
@@ -343,8 +350,24 @@ getting enemies. Bump-destructible for free via its `hurtbox`-layer `HitBox`.
 ### Enemy AI
 
 `BaseEnemy.tscn` ships the whole stack — `PerceptionComponent`, `EnemyBrain`, an
-empty `Actions` container, `NavigationAgent3D`, `AttackBox`, `DropComponent` — so
-a new enemy inherits a working brain and only fills in its actions.
+empty `Actions` container, `NavigationAgent3D`, `AttackBox`, `DropComponent`,
+plus `LocomotionAnimator` (idle/move clips; does nothing until you name them) and
+a `BlobShadow` (set `shadow_size` per creature) — so a new enemy inherits a
+working brain and only fills in its actions, model and clips.
+
+**Alert:** when the brain leaves WANDER it plays `EnemyBrain`'s `alert_sound`
+(empty on the base; the Manicoppo barks) and `alert_animation`, at most once per
+`alert_sound_cooldown`. With `hold_during_alert` the creature stands and faces the
+player until the clip ends, then chases or fights.
+
+**Creature families** (the Manicoppo variants in
+`objects/enemy/enemies/manicoppo-variants/`) each inherit `BaseEnemy` directly —
+no BaseManicoppo, since mesh, weapon, actions, clips and sounds all differ and an
+inherited scene can't swap out an inherited model. Share through resources and
+small scenes instead: a `CreatureProfile`, weapon scenes in `objects/enemy/weapons/`
+(`Halberd.tscn` carries its mesh and twirl trails; attach one under a
+`BoneAttachment3D` on the hand), and later a shared AnimationLibrary of common
+clips, which works across models that keep the same armature.
 **`WeaponComponent` is deliberately NOT on the base**: ranged fire is one enemy's
 choice, not a property of enemies.
 
@@ -645,8 +668,8 @@ by the legacy `HomingProjectile`). The ribbon follows the node's movement;
 gradient and width-curve x = 0 is the head. Billboard alignment (default) ignores
 the owner's tumbling; Local is for blades: the ribbon's width runs along the
 node's **local X** and stays in metres even under a scaled model (tested in 4.8).
-The Manicoppo's `TwirlTrail` / `TwirlTrailTip`, children of its halberd, are the
-example — ZigzagTwirl's `weapon_trails` switches them. Built-in materials clamp colours to SDR,
+The `TwirlTrail` / `TwirlTrailTip` in `objects/enemy/weapons/Halberd.tscn` (the
+Manicoppo's halberd) are the example — ZigzagTwirl's `weapon_trails` switches them. Built-in materials clamp colours to SDR,
 so layer two additive trails (wide colour + thin hot core) for glow. To end one,
 set `emitting = false` and keep it alive for its `lifetime` — turning `emitting`
 back on clears it.
@@ -658,8 +681,8 @@ streaks on `play()`; visual only. Its owner must outlive `get_duration()`, or ti
 ### Blob shadows (`objects/components/blob_shadow.gd`)
 
 `BlobShadow` (a `Decal`) gives a body a soft oblong "you are here" shadow,
-independent of any light. Add it as a child of the body; the Player and the
-Manicoppo have one. Each physics frame it raycasts straight down (layer 1) and
+independent of any light. Add it as a child of the body; the Player has one
+and every enemy gets one from `BaseEnemy` (set its `shadow_size` per creature). Each physics frame it raycasts straight down (layer 1) and
 moves to the hit, so it wraps slopes and ledges and stays on the ground during a
 jump, fading and shrinking with height (`max_height`, `min_scale`,
 `fade_curve`). Shape: `shadow_size` (width × length, length along the facing),

@@ -59,7 +59,9 @@ Enemy (BaseEnemy.tscn)
 │       └── FollowUp       nested: only runs after its parent's main beat
 ├── AttackBox              MeleeHitbox — reach comes from ITS shape
 ├── NavigationAgent3D
-└── DropComponent
+├── DropComponent
+├── LocomotionAnimator     idle/move clips — inert until you name them
+└── BlobShadow             set shadow_size per creature
 ```
 
 `EnemyBrain` gathers the `Actions` children, filters by eligibility,
@@ -77,6 +79,15 @@ behaviour is dropping the same node under it.
 
 **An empty `Actions` container pins the brain in `WANDER`.** That's what lets the
 AI live on `BaseEnemy` without changing creatures that don't opt in.
+
+Leaving `WANDER` is the **alert**: `EnemyBrain` plays its `alert_sound` and
+`alert_animation` (both empty on the base), at most once per
+`alert_sound_cooldown`. With `hold_during_alert` the creature stands, faces the
+player and only starts chasing or acting once the clip ends. The clip is started
+after the actions are reset, so an action's `on_abort()` stopping the
+AnimationPlayer can't cut it off — but don't reuse an action's own clip as the
+alert clip: its `on_abort()` checks the clip name and will stop it on the next
+transition.
 
 ### Why actions are coroutines
 
@@ -211,7 +222,7 @@ slam epicentre — as children you drag in the viewport.
 
 `WeaponComponent` (removed from `BaseEnemy`; no current user), `TurretEmitter`,
 `AnimationDriver`, `ContactDamage`, `BobMovement`, `CurveFollowMovement`,
-`WeaveMovement`, `SwoopMovement`, `StrafeMovement`. Kept because the *concepts*
+`StrafeMovement`. Kept because the *concepts*
 are reusable; none is on a live creature.
 
 ### The ones with the most edge cases
