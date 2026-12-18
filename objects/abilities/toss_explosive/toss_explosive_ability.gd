@@ -31,6 +31,12 @@ class_name TossExplosiveAbility
 ## Off = throw where the MODEL faces (the spec). On = throw along the camera's
 ## flattened heading, like the Power Slam.
 @export var aim_with_camera: bool = false
+## Needs `aim_with_camera`. On = the camera's pitch tilts the throw too: look up
+## for a higher, steeper lob, down for a flat, fast throw at the ground. A level camera
+## throws exactly as with this off.
+@export var aim_vertical: bool = false
+## How much of the camera's pitch the throw takes (1 = all of it, 0.5 = half).
+@export_range(0.0, 1.5, 0.05) var vertical_aim_strength: float = 1.0
 ## Relative to the player's root.
 @export var model_node: NodePath = ^"Model"
 ## Relative to the player's root.
@@ -68,7 +74,12 @@ func _activate() -> void:
 
 	var carry: Vector3 = body.velocity
 	carry.y = 0.0
-	var impulse: Vector3 = forward * toss_forward + Vector3.UP * toss_up + carry * inherit_velocity
+	var lob: Vector3 = forward * toss_forward + Vector3.UP * toss_up
+	var pitch: float = _aim_pitch()
+	if pitch != 0.0:
+		# Tilt the whole lob about the sideways axis, so its shape is kept.
+		lob = lob.rotated(forward.cross(Vector3.UP).normalized(), pitch)
+	var impulse: Vector3 = lob + carry * inherit_velocity
 	if orb.has_method("launch"):
 		orb.call("launch", impulse)
 	Sfx.play_at(self, toss_sound, orb.global_position, toss_volume_db, toss_pitch_variation)
@@ -83,3 +94,12 @@ func _aim_forward() -> Vector3:
 		if forward.length_squared() > 0.0001:
 			return forward.normalized()
 	return Vector3.FORWARD
+
+
+## Camera pitch for the throw, in radians (positive = up), or 0 when the aim is flat.
+func _aim_pitch() -> float:
+	if not (aim_with_camera and aim_vertical and _camera):
+		return 0.0
+	var look: Vector3 = -_camera.global_transform.basis.z
+	var horizontal: float = Vector2(look.x, look.z).length()
+	return atan2(look.y, horizontal) * vertical_aim_strength
