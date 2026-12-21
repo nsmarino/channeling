@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://8nv8rrv8qf1a"]
+
+[ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_c3ksh"]
+[ext_resource type="PackedScene" uid="uid://76sv1cw3a5mn" path="res://assets/models/character/mani/M_spear.glb" id="2_gxuc1"]
+[ext_resource type="Resource" path="res://resources/creatures/manicoppo.tres" id="3_profile"]
+[ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="4_munw4"]
+[ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="4_wander"]
+[ext_resource type="AnimationLibrary" uid="uid://dop4bk3gxlqgt" path="res://assets/models/character/mani/manicoppo-anims.glb" id="5_anims"]
+[ext_resource type="Script" uid="uid://grcx30nf25j8" path="res://objects/enemy/actions/root_motion_attack_action.gd" id="6_lunge"]
+[ext_resource type="PackedScene" path="res://objects/enemy/weapons/Spear.tscn" id="7_spear"]
+
+[sub_resource type="Gradient" id="Gradient_gxuc1"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2061s"]
+gradient = SubResource("Gradient_gxuc1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[node name="SpearMani" unique_id=1726509542 instance=ExtResource("1_c3ksh")]
+profile = ExtResource("3_profile")
+max_hp = 5
+
+[node name="MovementComponent" parent="." index="1" unique_id=1586329003]
+pattern = ExtResource("4_wander")
+
+[node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
+animation_player_path = NodePath("../AnimationPlayer")
+
+[node name="OrbitAction" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=1289295547]
+script = ExtResource("4_munw4")
+arc_units = 4.0
+speed = 2.0
+metadata/_custom_type_script = "uid://dyw7kr3msfq1n"
+
+[node name="StabLunge" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="1" unique_id=986150111]
+script = ExtResource("6_lunge")
+max_range = 8.0
+cooldown = 1.0
+committed = true
+
+[node name="CollisionShape3D" parent="AttackBox" parent_id_path=PackedInt32Array(47445579) index="0" unique_id=2134303665]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.5, -1.4945517)
+
+[node name="LocomotionAnimator" parent="." index="13" unique_id=1500000032]
+animation_player_path = NodePath("../AnimationPlayer")
+move_animation = &"LeanForward"
+idle_animation = &"Idle1"
+
+[node name="BlobShadow" parent="." index="14" unique_id=971003805]
+size = Vector3(2, 2, 2.4)
+texture_albedo = SubResource("GradientTexture2D_2061s")
+modulate = Color(0, 0, 0, 0.7)
+normal_fade = 0.5
+upper_fade = 0.0
+lower_fade = 0.0
+
+[node name="M_spear" parent="." index="15" unique_id=677550591 instance=ExtResource("2_gxuc1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="16" unique_id=433817835]
+root_node = NodePath("../M_spear")
+root_motion_track = NodePath("CharacterArmature/Skeleton3D:Root")
+callback_mode_process = 0
+libraries/ = ExtResource("5_anims")
+autoplay = &"Idle1"
+playback_default_blend_time = 0.15
+
+[node name="SpearSocket" type="BoneAttachment3D" parent="." index="17" unique_id=1215228397]
+bone_name = "Socket.R"
+bone_idx = 33
+use_external_skeleton = true
+external_skeleton = NodePath("../M_spear/CharacterArmature/Skeleton3D")
+
+[node name="Spear" parent="SpearSocket" index="0" unique_id=53881227 instance=ExtResource("7_spear")]

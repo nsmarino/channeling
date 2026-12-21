@@ -73,7 +73,7 @@ func run(token: int) -> bool:
 	# Rolled NOW, at the moment of the decision — not re-evaluated per swing.
 	var swings: int = randi_range(min_swings, maxi(min_swings, max_swings))
 
-	if not await _approach(token):
+	if not await approach_player(token, attack_range, approach_speed, approach_timeout):
 		return false
 
 	var target: Node3D = get_player()
@@ -101,29 +101,6 @@ func run(token: int) -> bool:
 			return false
 
 	return still_running(token)
-
-
-## Close to `attack_range` through the navmesh, so walls and ledges are respected.
-## False = gave up (blocked, kited, or cancelled), which ends the action before any
-## swing happens.
-func _approach(token: int) -> bool:
-	var elapsed: float = 0.0
-	while elapsed < approach_timeout:
-		if not still_running(token):
-			return false
-		if flat_distance_to_player() <= attack_range:
-			return true
-		var target: Node3D = get_player()
-		if agent and is_instance_valid(target):
-			agent.target_position = target.global_position
-			var to_next: Vector3 = agent.get_next_path_position() - body.global_position
-			to_next.y = 0.0
-			if to_next.length_squared() > 0.0001:
-				drive(to_next.normalized() * approach_speed)
-				face_toward(target.global_position)
-		elapsed += get_physics_process_delta_time()
-		await get_tree().physics_frame
-	return false
 
 
 ## One swing: turn onto the aim during the first half of the clip, open the hitbox

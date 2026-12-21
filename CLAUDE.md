@@ -365,9 +365,33 @@ player until the clip ends, then chases or fights.
 no BaseManicoppo, since mesh, weapon, actions, clips and sounds all differ and an
 inherited scene can't swap out an inherited model. Share through resources and
 small scenes instead: a `CreatureProfile`, weapon scenes in `objects/enemy/weapons/`
-(`Halberd.tscn` carries its mesh and twirl trails; attach one under a
-`BoneAttachment3D` on the hand), and later a shared AnimationLibrary of common
-clips, which works across models that keep the same armature.
+(`Halberd.tscn` carries its mesh and twirl trails; `Spear.tscn` is the
+cleaner pattern), and a shared AnimationLibrary of clips, which works across
+models that keep the same armature.
+
+**Attaching a weapon:** model it in Blender in its socket bone's space (the
+Spear has an identity transform plus a Copy Transforms constraint to
+`Socket.R`), export it alone at the origin, and in the creature scene add a
+`BoneAttachment3D` as a direct child of the enemy with `use_external_skeleton`
+on, `external_skeleton` pointing at the model's Skeleton3D and `bone_name` set
+to the socket (SpearMani › `SpearSocket`). Leave Editable Children off on the
+model. **The weapon scene's Mesh needs a +90° X rotation**
+(`Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)`):
+the glTF export converts the mesh to Y-up but keeps the bone's own axes, so
+without it the weapon points along the bone's +Y turned 90° (the Spear pointed
+at the floor). With it, it lands exactly where Blender shows it.
+
+**Manicoppo models and clips** (`assets/models/character/mani/`) come from
+Blender as two exports: a mesh glb per variant (`M_spear.glb`, no animations)
+and one armature-only `manicoppo-anims.glb` holding every action, imported
+**as an Animation Library** (Import Rest as RESET on; loop modes for
+Idle1/LeanForward set in its import). New clip = new Blender action, re-export
+the anims glb. The variant scene owns its **own `AnimationPlayer`** (a child of
+the enemy, not the one inside a glb) with `root_node` on the model and that
+library as `""`; point `EnemyBrain` and `LocomotionAnimator` at it.
+`SpearMani.tscn` is the worked example, and also sets `root_motion_track` for
+root-motion attacks — see `docs/enemy-prototyping.md` › Root motion. (The
+original halberd `Manicoppo.tscn` still uses its own glb's embedded clips.)
 **`WeaponComponent` is deliberately NOT on the base**: ranged fire is one enemy's
 choice, not a property of enemies.
 

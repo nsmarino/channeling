@@ -133,6 +133,7 @@ Then drop it under `Actions` and set its knobs. The brain injects
 `brain / body / move / agent / hitbox / anim` automatically — **no wiring.**
 
 Base helpers: `drive()`, `face_toward()`, `set_facing()`, `hold_still()`,
+`approach_player()`, `drive_root_motion()`, `root_motion_step()`,
 `wait()`, `wait_still()`, `get_player()`, `flat_distance_to_player()`,
 `yaw_toward()`, `is_navigable()`, `navmesh_normal()`, `random_heading()`,
 `strong_turn()`, `open_hitbox()`, `close_hitbox()`, `combat_range()`.
@@ -179,11 +180,30 @@ without touching a script.
 | `GroundPoundAction` | leap, slam, radial blast, flings a bomb up | Gevi-Dava |
 | `SuckSpitAction` | inhale → swallow → spit the player out | Ugrehk |
 | `StrikeAction` | **generic**: windup → hit window → punishable recovery | Ugrehk, Essurou ×2 |
+| `RootMotionAttackAction` | **generic**: approach → one root-motion clip (track, then lock aim) → recovery | SpearMani (`StabLunge`) |
 
 Two of these were extractions, not new work: `ErraticRunAction` is the Manicoppo's
 twirl movement pulled out (a panicking bird and a whirling Manicoppo are the same
 *path* in different costumes), and `StrikeAction` was written for one creature and
 reused unchanged by the next. **Look for this before writing a new action.**
+
+### Root motion
+
+A clip can move the creature by animating its root bone (on the Manicoppo rig,
+`Root`: travel along the floor only, starting at the origin, not returning).
+Set the AnimationPlayer's `root_motion_track` to it — SpearMani uses
+`CharacterArmature/Skeleton3D:Root`, with `callback_mode_process` = Physics.
+The player then leaves the bone in place, so the model stays centred, and
+reports each frame's travel.
+
+In an action, call `drive_root_motion(yaw)` once per physics frame while the
+clip plays. It converts the step to world space through the skeleton (which
+carries the model's 180° turn and the body's yaw), passes it to `drive()`,
+holds `yaw` with `set_facing()` (otherwise a step back would spin the creature
+round) and drops any step that would leave the navmesh. Root motion is per
+frame and not stored, and clips with `Root` at rest report nothing, so the
+track can stay set for idles and walks. `RootMotionAttackAction` is the worked
+example; root *rotation* is not used — facing stays with the action.
 
 `EnemyAction extends Node3D` so an action can own spatial markers — a muzzle, a
 slam epicentre — as children you drag in the viewport.
@@ -406,6 +426,11 @@ change (the Ugrehk's eruption), not because of its combat.
   obstacle and carves a permanent hole around its spawn point, so it starts
   "off-mesh" and its actions bail. Enemies don't need to sit under the region to
   path on it.
+- **The `set_active()` broadcast skips AnimationPlayers.** `Destructible` calls
+  `set_active(bool)` on every direct child; AnimationMixer has its own
+  `set_active` meaning "stop animating", so an AnimationPlayer placed directly
+  on the creature (SpearMani's) would freeze while it slept. The broadcast now
+  skips `AnimationMixer`s — keep it that way.
 - **Moving a property to a parent class is safe for existing scenes.** A scene
   override on an inherited property still applies, as long as the parent's default
   matches what the child had.

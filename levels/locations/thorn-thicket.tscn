@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d1rwvufrvap8y" path="res://assets/models/plants/graswold.glb" id="3_x1fk1"]
 [ext_resource type="Material" uid="uid://dcsrbeibgij1p" path="res://assets/models/plants/graswold_wind.tres" id="4_447t1"]
 [ext_resource type="PackedScene" uid="uid://diyepnp2bueup" path="res://assets/models/household/steamer-pot.glb" id="5_447t1"]
+[ext_resource type="PackedScene" uid="uid://8nv8rrv8qf1a" path="res://objects/enemy/enemies/manicoppo-variants/SpearMani.tscn" id="5_xqsl8"]
 [ext_resource type="PackedScene" uid="uid://bixw8clabcxm5" path="res://assets/models/household/cross-shrine.glb" id="6_fkqkp"]
 [ext_resource type="PackedScene" uid="uid://cyamm3b4io1tm" path="res://assets/models/decor/debris.glb" id="7_l71ye"]
 [ext_resource type="PackedScene" uid="uid://dug44eagj2hl" path="res://assets/models/household/nook-floor.glb" id="8_fkqkp"]
@@ -318,35 +319,35 @@ shader_parameter/debug_channel = 0
 shader_parameter/albedo_texture = ExtResource("20_0t4yo")
 shader_parameter/roughness_value = 1.0
 
-[sub_resource type="Curve3D" id="Curve3D_ichg8"]
+[sub_resource type="Curve3D" id="Curve3D_kt3cs"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0.33333334, 1.3333334, 0, 0, 0, 0, 0.31266668, -1, -0.0076666665, -0.31266668, 0.99999976, 0.0076666665, 0.354, 3.6666667, 0.0076666665, 0.5988457, 0.1666727, -0.009153286, -0.5988457, -0.16667223, 0.009153292, -1.5161791, 5.166661, 0.039819952, 0.23902488, 1.0000119, -0.0029732399, 0, 0, 0, -2.5930748, 2.999965, 0.05491972),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_xqsl8"]
+[sub_resource type="Curve3D" id="Curve3D_sejxo"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.16666669, -1.3333333, 0, -0.16666666, 1.3333335, 0, 0.5, 4.6666665, 0, 0.5833334, 0, 0, -0.5833333, 0, 0, -0.9166667, 7, 0, 0.5, 1, 0, 0, 0, 0, -2.5, 5, 0),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
 
-[sub_resource type="Curve3D" id="Curve3D_kt3cs"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.5099325, -1.3333313, -0.0114007, -0.5099325, 1.3333316, 0.0114007, 0.15673415, 4.6666646, 0.0114007, 1.0391799, -3.8146973e-06, 0.0022991486, -1.0391798, 3.8146973e-06, -0.0022991523, -2.7455766, 6.999996, 0.04330365, 0.7251611, 0.99998856, 0.0273997, 0, 0, 0, -5.235079, 5.000023, -0.013794899),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
-
-[sub_resource type="Curve3D" id="Curve3D_sejxo"]
-_data = {
-"points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.5099325, -1.3333313, -0.0114007, -0.5099325, 1.3333316, 0.0114007, 0.15673415, 4.6666646, 0.0114007, 1.0391799, -3.8146973e-06, 0.0022991486, -1.0391798, 3.8146973e-06, -0.0022991523, -2.7455766, 6.999996, 0.04330365, 0.7251611, 0.99998856, 0.0273997, 0, 0, 0, -5.235079, 5.000023, -0.013794899),
-"tilts": PackedFloat32Array(0, 0, 0, 0)
-}
-point_count = 4
-
 [sub_resource type="Curve3D" id="Curve3D_jru10"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.5099325, -1.3333313, -0.0114007, -0.5099325, 1.3333316, 0.0114007, 0.15673415, 4.6666646, 0.0114007, 1.0391799, -3.8146973e-06, 0.0022991486, -1.0391798, 3.8146973e-06, -0.0022991523, -2.7455766, 6.999996, 0.04330365, 0.7251611, 0.99998856, 0.0273997, 0, 0, 0, -5.235079, 5.000023, -0.013794899),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_7x5nb"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.5099325, -1.3333313, -0.0114007, -0.5099325, 1.3333316, 0.0114007, 0.15673415, 4.6666646, 0.0114007, 1.0391799, -3.8146973e-06, 0.0022991486, -1.0391798, 3.8146973e-06, -0.0022991523, -2.7455766, 6.999996, 0.04330365, 0.7251611, 0.99998856, 0.0273997, 0, 0, 0, -5.235079, 5.000023, -0.013794899),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="Curve3D" id="Curve3D_nbrkf"]
 _data = {
 "points": PackedVector3Array(0, 0, 0, 0.33333334, 1.6666666, 0, 0, 0, 0, 0.5099325, -1.3333313, -0.0114007, -0.5099325, 1.3333316, 0.0114007, 0.15673415, 4.6666646, 0.0114007, 1.0391799, -3.8146973e-06, 0.0022991486, -1.0391798, 3.8146973e-06, -0.0022991523, -2.7455766, 6.999996, 0.04330365, 0.7251611, 0.99998856, 0.0273997, 0, 0, 0, -5.235079, 5.000023, -0.013794899),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
@@ -674,6 +675,10 @@ bones/88/position = Vector3(-8.7042096e-08, -0.5123129, 0.5764537)
 [node name="BlobShadow" parent="NavigationRegion3D/Enemies/Man3" index="15" unique_id=971003805]
 visible = false
 texture_albedo = SubResource("GradientTexture2D_ichg8")
+
+[node name="SpearMani" parent="NavigationRegion3D/Enemies" unique_id=1928556776 instance=ExtResource("5_xqsl8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0703735, 0, -3.288208)
+coordinator_path = NodePath("../../../EnemyCoordinator")
 
 [node name="Props" type="Node3D" parent="NavigationRegion3D" unique_id=157269159]
 
@@ -1156,7 +1161,7 @@ path_node = NodePath("../NurbsPath3D")
 
 [node name="NurbsPath3D" type="Path3D" parent="NavigationRegion3D/bird-corner/Mushroom2Large" unique_id=1068253798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5245711, 0)
-curve = SubResource("Curve3D_ichg8")
+curve = SubResource("Curve3D_kt3cs")
 script = ExtResource("17_ymiko")
 control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 4, 0), Vector3(-1.876, 6, 0.046), Vector3(-2.5930748, 2.9999652, 0.05491972)])
 metadata/_custom_type_script = "uid://cn8rbspth3d0a"
@@ -1465,7 +1470,7 @@ path_node = NodePath("../NurbsPath3D")
 
 [node name="NurbsPath3D" type="Path3D" parent="NavigationRegion3D/seedy-bluff/Mushroom2Large" unique_id=996799704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5245711, 0)
-curve = SubResource("Curve3D_xqsl8")
+curve = SubResource("Curve3D_sejxo")
 script = ExtResource("17_ymiko")
 control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 5, 0), Vector3(-1, 8, 0), Vector3(-2.5, 5, 0)])
 metadata/_custom_type_script = "uid://cn8rbspth3d0a"
@@ -1484,7 +1489,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19346046, 1.1103653, -0.07
 
 [node name="NurbsPath3D" type="Path3D" parent="NavigationRegion3D/seedy-bluff/Mushroom2Large2" unique_id=1160162413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5245711, 0)
-curve = SubResource("Curve3D_kt3cs")
+curve = SubResource("Curve3D_jru10")
 script = ExtResource("17_ymiko")
 control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 5, 0), Vector3(-3.059595, 7.999988, 0.0684042), Vector3(-5.235079, 5.000023, -0.013794899)])
 metadata/_custom_type_script = "uid://cn8rbspth3d0a"
@@ -1503,7 +1508,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19346046, 1.1103653, -0.07
 
 [node name="NurbsPath3D" type="Path3D" parent="NavigationRegion3D/seedy-bluff/Mushroom2Large4" unique_id=1110918349]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5245711, 0)
-curve = SubResource("Curve3D_sejxo")
+curve = SubResource("Curve3D_7x5nb")
 script = ExtResource("17_ymiko")
 control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 5, 0), Vector3(-3.059595, 7.999988, 0.0684042), Vector3(-5.235079, 5.000023, -0.013794899)])
 metadata/_custom_type_script = "uid://cn8rbspth3d0a"
@@ -1522,7 +1527,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19346046, 1.1103653, -0.07
 
 [node name="NurbsPath3D" type="Path3D" parent="NavigationRegion3D/seedy-bluff/Mushroom2Large3" unique_id=1509437435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5245711, 0)
-curve = SubResource("Curve3D_jru10")
+curve = SubResource("Curve3D_nbrkf")
 script = ExtResource("17_ymiko")
 control_points = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 5, 0), Vector3(-3.059595, 7.999988, 0.0684042), Vector3(-5.235079, 5.000023, -0.013794899)])
 metadata/_custom_type_script = "uid://cn8rbspth3d0a"

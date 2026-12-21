@@ -278,6 +278,77 @@ func hold_facing() -> void:
 	drive(Vector3.ZERO)
 
 
+## Close to `within` metres of the player along the navmesh path, facing them.
+## True = in range; false = gave up after `timeout` (blocked, kited) or cancelled.
+func approach_player(token: int, within: float, speed: float, timeout: float) -> bool:
+	var elapsed: float = 0.0
+	while elapsed < timeout:
+		if not still_running(token):
+			return false
+		if flat_distance_to_player() <= within:
+			return true
+		var target: Node3D = get_player()
+		if agent and is_instance_valid(target):
+			agent.target_position = target.global_position
+			var to_next: Vector3 = agent.get_next_path_position() - body.global_position
+			to_next.y = 0.0
+			if to_next.length_squared() > 0.0001:
+				drive(to_next.normalized() * speed)
+				face_toward(target.global_position)
+		elapsed += get_physics_process_delta_time()
+		await get_tree().physics_frame
+	return false
+
+
+# --- Root motion -------------------------------------------------------------
+#
+# A clip authored with travel on its root bone (the Manicoppo rig's `Root`) can
+# move the creature: set the AnimationPlayer's `root_motion_track` to that bone
+# (SpearMani: "CharacterArmature/Skeleton3D:Root"). The player then leaves the
+# bone where it is — the model stays centred on the body — and reports how far
+# it would have moved; drive_root_motion() turns that into a drive().
+#
+# Root motion is per frame and not stored: a frame nobody reads is lost. Clips
+# with Root at rest (idles, walk loops) report nothing, so the track can stay set.
+
+var _root_motion_space: Node3D = null
+
+
+## Move the body by this frame's root motion and hold `yaw`. Call once per physics
+## frame while a root-motion clip plays. Returns the world-space step taken.
+##
+## Facing is set every frame because drive() otherwise turns the body along its
+## travel — a clip that steps back before lunging would spin the creature round.
+## A step that would leave the navmesh is dropped (the clip plays on in place),
+## since drive() itself never stops at edges.
+func drive_root_motion(yaw: float, motion_scale: float = 1.0) -> Vector3:
+	var step: Vector3 = root_motion_step() * motion_scale
+	step.y = 0.0  # height belongs to the navmesh follow
+	if step.length_squared() > 0.0 and body and not is_navigable(body.global_position + step):
+		step = Vector3.ZERO
+	var delta: float = get_physics_process_delta_time()
+	drive(step / delta if delta > 0.0 else Vector3.ZERO)
+	set_facing(yaw)
+	return step
+
+
+## This frame's root motion in world space (zero without a root_motion_track).
+## The player reports it in the space of the track's node — the Skeleton3D — so
+## that node's global basis carries it through the model's 180° turn and the
+## body's yaw.
+func root_motion_step() -> Vector3:
+	if anim == null or anim.root_motion_track == NodePath():
+		return Vector3.ZERO
+	if not is_instance_valid(_root_motion_space):
+		var root: Node = anim.get_node_or_null(anim.root_node)
+		var track: NodePath = anim.root_motion_track
+		var node_path := NodePath(String(track).get_slice(":", 0))
+		_root_motion_space = root.get_node_or_null(node_path) as Node3D if root else null
+		if _root_motion_space == null:
+			return Vector3.ZERO
+	return _root_motion_space.global_basis * anim.get_root_motion_position()
+
+
 # --- Waits -------------------------------------------------------------------
 
 ## Hold position for `seconds`, facing the player. False = cancelled.

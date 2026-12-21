@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c0xfs8evymqlv"]
+
+[ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_1n012"]
+[ext_resource type="PackedScene" uid="uid://hi8f07uiinlp" path="res://assets/models/character/mani/M_crossbow.glb" id="2_1hxug"]
+
+[sub_resource type="Gradient" id="Gradient_1hxug"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5qyqt"]
+gradient = SubResource("Gradient_1hxug")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[node name="Enemy" unique_id=1726509542 instance=ExtResource("1_1n012")]
+
+[node name="BlobShadow" parent="." index="14" unique_id=971003805]
+size = Vector3(2, 2, 2.4)
+texture_albedo = SubResource("GradientTexture2D_5qyqt")
+modulate = Color(0, 0, 0, 0.7)
+normal_fade = 0.5
+upper_fade = 0.0
+lower_fade = 0.0
+
+[node name="M_crossbow" parent="." index="15" unique_id=763199802 instance=ExtResource("2_1hxug")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

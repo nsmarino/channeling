@@ -123,8 +123,15 @@ func _hide_meshes(node: Node) -> void:
 ## Iterate component children with a `set_active(bool)` method and call them.
 ## This is the single lifecycle hook the base broadcasts; new drivers
 ## (AnimationDriver, ContactDamage, etc.) plug in just by exposing the method.
+##
+## AnimationMixers (AnimationPlayer, AnimationTree) are skipped: their own
+## set_active() means "stop processing animation", so an AnimationPlayer placed
+## directly on the creature would freeze while it sleeps (MANUAL / BUMP
+## activation, cutscene puppeting) instead of idling.
 func _dispatch_active(active: bool) -> void:
 	for child in get_children():
+		if child is AnimationMixer:
+			continue
 		if child.has_method("set_active"):
 			child.call("set_active", active)
 
