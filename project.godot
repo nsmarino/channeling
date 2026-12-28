@@ -971,6 +971,7 @@ ability_2={
 3d_physics/layer_4="player_projectile"
 3d_physics/layer_5="enemy_projectile"
 3d_physics/layer_6="pickup"
+3d_physics/layer_7="set_dressing"
 
 [navigation]
 

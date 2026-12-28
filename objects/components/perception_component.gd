@@ -37,8 +37,8 @@ signal player_lost
 @export var eye_height: float = 1.0
 ## Height on the player the sight ray aims at.
 @export var target_height: float = 1.0
-## Layers that block sight. Defaults to `environment` (layer 1).
-@export_flags_3d_physics var sight_blockers: int = 1
+## Layers that block sight. Defaults to `environment` (1) and `set_dressing` (7).
+@export_flags_3d_physics var sight_blockers: int = 1 | 1 << 6
 ## Being hit alerts it, even from outside the vision cone.
 @export var alert_on_hit: bool = true
 @export var debug_log: bool = false
