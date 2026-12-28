@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dnmgvlm00uxl2"]
 
-[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://environs-material.tres" id="1_ursvk"]
+[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://placeholder/environs-material.tres" id="1_ursvk"]
 
 [node name="Node3D" type="Node3D" unique_id=308967586]
 

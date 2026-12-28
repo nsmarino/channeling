@@ -3,9 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="1_ueccf"]
 [ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="2_3sbwu"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="2_7rvny"]
-[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://environs-material.tres" id="2_he67f"]
-[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://terrain-material.tres" id="4_c5cpi"]
-[ext_resource type="Material" uid="uid://bhyhxldh85j1q" path="res://water-material.tres" id="5_l21wu"]
+[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://placeholder/environs-material.tres" id="2_he67f"]
+[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://placeholder/terrain-material.tres" id="4_c5cpi"]
+[ext_resource type="Material" uid="uid://bhyhxldh85j1q" path="res://placeholder/water-material.tres" id="5_l21wu"]
 [ext_resource type="PackedScene" uid="uid://diyepnp2bueup" path="res://assets/models/household/steamer-pot.glb" id="5_rw2fw"]
 [ext_resource type="PackedScene" uid="uid://bbkfva1pg2hrx" path="res://objects/interaction/ExampleNPC.tscn" id="8_l21wu"]
 

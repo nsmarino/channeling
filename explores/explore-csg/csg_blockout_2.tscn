@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://sctfyoarqh4y"]
 
-[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://terrain-material.tres" id="1_bcxva"]
-[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://environs-material.tres" id="2_elqfu"]
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="3_ejnd6"]
+[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://placeholder/terrain-material.tres" id="1_bcxva"]
+[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://placeholder/environs-material.tres" id="2_elqfu"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="3_ejnd6"]
 [ext_resource type="PackedScene" uid="uid://dnmgvlm00uxl2" path="res://explores/explore-csg/speed-csg.tscn" id="4_uwiv5"]
 [ext_resource type="PackedScene" uid="uid://cy841ukekap8a" path="res://assets/models/test/ground.glb" id="5_elqfu"]
 [ext_resource type="PackedScene" uid="uid://bmiiuoex2kcs0" path="res://assets/models/test/rockwall.glb" id="6_ejnd6"]

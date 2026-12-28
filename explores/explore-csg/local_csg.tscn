@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8my4p5qmxobn"]
 
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="1_gu1qd"]
-[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://terrain-material.tres" id="2_068y7"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="1_gu1qd"]
+[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://placeholder/terrain-material.tres" id="2_068y7"]
 [ext_resource type="ArrayMesh" uid="uid://cqimmtsmos33i" path="res://assets/models/csg-hill.glb" id="3_knrrl"]
 [ext_resource type="PackedScene" uid="uid://70vipg7hvn2m" path="res://placeholder/bridge-station.tscn" id="4_4l8u5"]
 

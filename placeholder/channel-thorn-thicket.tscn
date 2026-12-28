@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djiw4peoiyk5o"]
 
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="1_8504u"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="1_8504u"]
 [ext_resource type="PackedScene" uid="uid://cmpkllofau3bi" path="res://placeholder/ugrehk.tscn" id="2_b0m56"]
 
 [node name="ThornThicket" type="Node3D" unique_id=1286918616]

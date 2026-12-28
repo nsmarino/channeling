@@ -37,10 +37,10 @@
 [ext_resource type="PackedScene" uid="uid://dg5h4lpiov8fq" path="res://assets/models/gavi-nest.glb" id="27_3kr06"]
 [ext_resource type="PackedScene" uid="uid://c2s6gucjs5f1o" path="res://objects/interaction/DeceasedSoldier.tscn" id="33_hh85b"]
 [ext_resource type="PackedScene" uid="uid://dxdl3e55dkcxw" path="res://objects/interaction/key-items/GreenSpore.tscn" id="34_ho7m0"]
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="37_so0kp"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="37_so0kp"]
 [ext_resource type="PackedScene" uid="uid://bh4tblamnvbff" path="res://vfx/particles/LocationParticles.tscn" id="38_4xscg"]
-[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://terrain-material.tres" id="38_ichg8"]
-[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://PortalGate.tscn" id="39_ichg8"]
+[ext_resource type="Material" uid="uid://dxanrmok2oxe6" path="res://placeholder/terrain-material.tres" id="38_ichg8"]
+[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/PortalGate.tscn" id="39_ichg8"]
 [ext_resource type="PackedScene" uid="uid://nwos7bik6vlf" path="res://assets/models/cliff-route-pass1.glb" id="41_ichg8"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]

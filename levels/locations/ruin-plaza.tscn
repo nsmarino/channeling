@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://3a5vsm8dbex" path="res://assets/models/bluff/triangle-rock.glb" id="3_imy7w"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_isso1"]
 [ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="4_4qowd"]
-[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://PortalGate.tscn" id="4_aqr5a"]
+[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/PortalGate.tscn" id="4_aqr5a"]
 [ext_resource type="PackedScene" uid="uid://e60y3qfbx7rv" path="res://objects/interaction/WaystoneLeft.tscn" id="5_bn6fm"]
 [ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="5_lfi08"]
 [ext_resource type="PackedScene" uid="uid://cf2w5fgafxgr" path="res://objects/interaction/WaystoneRight.tscn" id="6_57wx6"]

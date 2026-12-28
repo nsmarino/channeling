@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://dmc6ruhm3jp5w"]
 
 [ext_resource type="PackedScene" uid="uid://hu0tp0kc3upr" path="res://objects/cutscene/ExampleCutscene.tscn" id="1_bpuqs"]
-[ext_resource type="PackedScene" path="res://objects/cutscene/IntroCutscene.tscn" id="1_intro"]
+[ext_resource type="PackedScene" uid="uid://dan42ahu8lq6" path="res://objects/cutscene/IntroCutscene.tscn" id="1_intro"]
 [ext_resource type="PackedScene" uid="uid://bt3wlaxnvq7ph" path="res://objects/interactables/Mushroom2Small.tscn" id="2_xf77y"]
 [ext_resource type="PackedScene" uid="uid://cyamm3b4io1tm" path="res://assets/models/decor/debris.glb" id="3_2fhtf"]
-[ext_resource type="PackedScene" uid="uid://bf8bda2m7itg6" path="res://blockout_3_use_smaller_chunks.tscn" id="4_38ma7"]
+[ext_resource type="PackedScene" uid="uid://bf8bda2m7itg6" path="res://placeholder/blockout_3_use_smaller_chunks.tscn" id="4_38ma7"]
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="5_ankdl"]
 [ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="6_iwrno"]
 [ext_resource type="PackedScene" uid="uid://cwb01q3dpylpp" path="res://placeholder/gevi-dava.tscn" id="7_xdjfy"]
@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://66t72swx0wq3" path="res://assets/models/ground/ground-large-1.glb" id="12_7bt3t"]
 [ext_resource type="PackedScene" uid="uid://bqj3qar5fynmx" path="res://assets/models/buildings/support-with-arches.glb" id="13_qiidb"]
 [ext_resource type="Texture2D" uid="uid://cwpq7dermtesx" path="res://assets/models/buildings/support-with-arches_Ucu_SupportWithArches Color.png" id="14_b57ed"]
-[ext_resource type="LightmapGIData" uid="uid://cxuc22aoci6bk" path="res://main.lmbake" id="15_32o0m"]
+[ext_resource type="LightmapGIData" uid="uid://cxuc22aoci6bk" path="res://levels/explore/main.lmbake" id="15_32o0m"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="16_5tslm"]
 [ext_resource type="PackedScene" uid="uid://c6f4i3doc8guw" path="res://objects/level/Portal.tscn" id="17_xf77y"]
 

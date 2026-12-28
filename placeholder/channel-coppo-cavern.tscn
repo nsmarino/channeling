@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://u7wel57v610e"]
 
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="1_bg4qn"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="1_bg4qn"]
 [ext_resource type="PackedScene" uid="uid://cwb01q3dpylpp" path="res://placeholder/gevi-dava.tscn" id="2_bg4qn"]
 [ext_resource type="PackedScene" uid="uid://cr7ceo5uuso0v" path="res://placeholder/manicoppo.tscn" id="3_m3a6w"]
 

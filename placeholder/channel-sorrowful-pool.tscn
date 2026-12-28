@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://biiwjwehrot7f"]
 
-[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://environs-material.tres" id="1_4ywm6"]
+[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://placeholder/environs-material.tres" id="1_4ywm6"]
 [ext_resource type="PackedScene" uid="uid://cr7ceo5uuso0v" path="res://placeholder/manicoppo.tscn" id="2_4ywm6"]
 
 [node name="CoppoCavern" type="Node3D" unique_id=1286918616]

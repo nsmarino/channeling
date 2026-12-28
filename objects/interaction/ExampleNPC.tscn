@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_inter"]
 [ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_say"]
 [ext_resource type="Script" uid="uid://clr0waok1sbkk" path="res://objects/interaction/steps/camera_step.gd" id="3_cam"]
-[ext_resource type="Texture2D" uid="uid://crjkej3k78xwh" path="res://monkee.jpg" id="3_qqo8y"]
+[ext_resource type="Texture2D" uid="uid://crjkej3k78xwh" path="res://placeholder/monkee.jpg" id="3_qqo8y"]
 [ext_resource type="Script" uid="uid://cjfvsukiog71t" path="res://objects/interaction/steps/wait_step.gd" id="4_wait"]
 [ext_resource type="Script" uid="uid://cji7vgtoeo8sh" path="res://objects/interaction/steps/event_step.gd" id="5_event"]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://70vipg7hvn2m"]
 
-[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="1_i70w0"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://placeholder/floor-material.tres" id="1_i70w0"]
 
 [node name="Node3D" type="Node3D" unique_id=1286918616]
 

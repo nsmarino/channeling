@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bybfdcsoahonk" path="res://objects/interaction/steps/use_key_item_step.gd" id="4_ltpjt"]
 [ext_resource type="Resource" uid="uid://2jr8v8757sgo" path="res://resources/items/green_spore.tres" id="5_s7afe"]
 [ext_resource type="Script" uid="uid://caki6d3is5hve" path="res://objects/level/flag_spawner.gd" id="6_s7afe"]
-[ext_resource type="PackedScene" uid="uid://585x6trs8dp" path="res://BounceMushroom.tscn" id="7_movrm"]
+[ext_resource type="PackedScene" uid="uid://585x6trs8dp" path="res://objects/BounceMushroom.tscn" id="7_movrm"]
 [ext_resource type="Script" uid="uid://vdbnvfpjqf5s" path="res://objects/level/flag_disable_collision.gd" id="8_flagcoll"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_2n3eq"]
