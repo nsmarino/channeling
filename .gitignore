@@ -7,3 +7,6 @@
 
 # Claude Code internals
 .claude/worktrees/
+
+# macOS Finder
+.DS_Store
