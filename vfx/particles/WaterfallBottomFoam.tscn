@@ -1,0 +1,205 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://f7w27ji8gk15" path="res://assets/brackeys-vfx/particles/alpha/smoke_07_a.png" id="1_smoke"]
+[ext_resource type="Texture2D" uid="uid://be2y8p0rt8i2p" path="res://assets/brackeys-vfx/particles/alpha/light_01_a.png" id="2_light"]
+
+[sub_resource type="Gradient" id="Gradient_foam"]
+offsets = PackedFloat32Array(0, 0.15, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.4, 1, 1, 1, 0.30000000000000004, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_foam"]
+gradient = SubResource("Gradient_foam")
+
+[sub_resource type="Gradient" id="Tint_foam"]
+colors = PackedColorArray(0.42, 0.66, 0.64, 1, 0.86, 0.97, 0.93, 1)
+
+[sub_resource type="GradientTexture1D" id="TintTexture_foam"]
+gradient = SubResource("Tint_foam")
+
+[sub_resource type="Curve" id="Curve_foam"]
+_data = [Vector2(0, 0.5), 0.0, 1.0, 0, 1, Vector2(1, 1.5), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_foam"]
+curve = SubResource("Curve_foam")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_foam"]
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.08, 2.6)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(1, 0.2, 0)
+spread = 45.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.9
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+gravity = Vector3(0.3, -0.35, 0)
+damping_min = 0.4
+damping_max = 0.4
+scale_min = 0.6
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_foam")
+color_ramp = SubResource("GradientTexture1D_foam")
+color_initial_ramp = SubResource("TintTexture_foam")
+
+[sub_resource type="StandardMaterial3D" id="Material_foam"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_smoke")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
+
+[sub_resource type="QuadMesh" id="Quad_foam"]
+material = SubResource("Material_foam")
+size = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_mist"]
+offsets = PackedFloat32Array(0, 0.15, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.1, 1, 1, 1, 0.07500000000000001, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mist"]
+gradient = SubResource("Gradient_mist")
+
+[sub_resource type="Gradient" id="Tint_mist"]
+colors = PackedColorArray(0.36, 0.52, 0.5, 1, 0.5, 0.64, 0.62, 1)
+
+[sub_resource type="GradientTexture1D" id="TintTexture_mist"]
+gradient = SubResource("Tint_mist")
+
+[sub_resource type="Curve" id="Curve_mist"]
+_data = [Vector2(0, 0.5), 0.0, 0.7, 0, 1, Vector2(1, 1.2), 0.7, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mist"]
+curve = SubResource("Curve_mist")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_mist"]
+emission_shape = 3
+emission_box_extents = Vector3(0.8, 0.3, 2.8)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0.6, 1, 0)
+spread = 35.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.0
+angular_velocity_min = -0.0
+angular_velocity_max = 0.0
+gravity = Vector3(0.1, 0.05, 0)
+damping_min = 0.1
+damping_max = 0.1
+scale_min = 4.0
+scale_max = 7.0
+scale_curve = SubResource("CurveTexture_mist")
+color_ramp = SubResource("GradientTexture1D_mist")
+color_initial_ramp = SubResource("TintTexture_mist")
+
+[sub_resource type="StandardMaterial3D" id="Material_mist"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_light")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 1.5
+
+[sub_resource type="QuadMesh" id="Quad_mist"]
+material = SubResource("Material_mist")
+size = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_spray"]
+offsets = PackedFloat32Array(0, 0.08, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_spray"]
+gradient = SubResource("Gradient_spray")
+
+[sub_resource type="Gradient" id="Tint_spray"]
+colors = PackedColorArray(0.75, 0.92, 0.88, 1, 0.95, 1, 0.98, 1)
+
+[sub_resource type="GradientTexture1D" id="TintTexture_spray"]
+gradient = SubResource("Tint_spray")
+
+[sub_resource type="Curve" id="Curve_spray"]
+_data = [Vector2(0, 1), 0.0, -0.5, 0, 1, Vector2(1, 0.5), -0.5, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_spray"]
+curve = SubResource("Curve_spray")
+
+[sub_resource type="ParticleProcessMaterial" id="Process_spray"]
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0.05, 2.6)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0.45, 1, 0)
+spread = 35.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+angular_velocity_min = -0.0
+angular_velocity_max = 0.0
+gravity = Vector3(0, -9, 0)
+damping_min = 0.0
+damping_max = 0.0
+scale_min = 0.08
+scale_max = 0.22
+scale_curve = SubResource("CurveTexture_spray")
+color_ramp = SubResource("GradientTexture1D_spray")
+color_initial_ramp = SubResource("TintTexture_spray")
+
+[sub_resource type="StandardMaterial3D" id="Material_spray"]
+render_priority = 1
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_light")
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = false
+proximity_fade_distance = 1.0
+
+[sub_resource type="QuadMesh" id="Quad_spray"]
+material = SubResource("Material_spray")
+size = Vector2(1, 1)
+
+[node name="WaterfallBottomFoam" type="Node3D"]
+editor_description = "Churn, mist and spray where a waterfall lands. Place it at the waterline in the middle of the fall; +X is the way the water flows off, Z runs along the fall's width. Width: each layer's Process Material > Emission Shape > Box Extents Z (half-size, metres; made for a 5 m wide fall). Density: Amount. Softness: the colour ramp's alpha."
+
+[node name="Foam" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.15, 0)
+cast_shadow = 0
+amount = 120
+lifetime = 2.2
+preprocess = 2.2
+randomness = 0.5
+visibility_aabb = AABB(-4, -3, -7, 12, 8, 14)
+process_material = SubResource("Process_foam")
+draw_pass_1 = SubResource("Quad_foam")
+
+[node name="Mist" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.6, 0)
+cast_shadow = 0
+amount = 26
+lifetime = 4.0
+preprocess = 4.0
+randomness = 0.5
+visibility_aabb = AABB(-7, -5, -10, 18, 15, 20)
+process_material = SubResource("Process_mist")
+draw_pass_1 = SubResource("Quad_mist")
+
+[node name="Spray" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.1, 0)
+cast_shadow = 0
+amount = 140
+lifetime = 1.1
+preprocess = 1.1
+randomness = 0.5
+visibility_aabb = AABB(-6, -7, -8, 14, 12, 16)
+process_material = SubResource("Process_spray")
+draw_pass_1 = SubResource("Quad_spray")

@@ -79,7 +79,7 @@ uniform float specular : hint_range(0.0, 1.0) = 0.5;
 
 group_uniforms Reveal;
 /** 1 = whole, 0 = gone; between, only patches of the water show. Per instance,
-    so one waterway can flicker on without touching others on this material. */
+	so one waterway can flicker on without touching others on this material. */
 instance uniform float reveal : hint_range(0.0, 1.0) = 1.0;
 /** Size of the patches: noise repeats per metre (samples overlay_tex). */
 uniform float reveal_noise_scale = 0.15;
