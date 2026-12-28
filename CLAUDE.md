@@ -214,8 +214,8 @@ swap; a spawn name that doesn't exist warns and falls back to `PlayerSpawn`.
 navigation map, which every NavigationRegion3D publishes into — an enemy does
 *not* need to be under a region to path on its navmesh (IntroCutscene's
 Manicoppo lives under `Cutscenes`). A region's children only matter as **bake
-input**. Bake from **Static Colliders on layer 1** (`geometry_parsed_geometry_type
-= 1`, `geometry_collision_mask = 1`; the template ships this way): the default,
+input**. Bake from **Static Colliders on layers 1 and 7** (`geometry_parsed_geometry_type
+= 1`, `geometry_collision_mask = 65`; the template ships this way): the default,
 "Mesh Instances", treats every visible mesh under the region as an obstacle, so an
 enemy, prop or pickup placed there carves a permanent hole around its spawn
 point. With static colliders the navmesh is exactly what the player can stand on.
@@ -452,7 +452,7 @@ Steps (`steps/`): `SayStep` (speaker, portrait, `lines` array — the DialogueBo
 types each out; press to reveal, press again to advance; tick `narration` for
 the narrator: light card, no speaker name, the previous portrait kept but dimmed), `CameraStep` (blend to a
 Camera3D in the level, optional `look_at_target`), `SoundStep`, `AnimationStep`,
-`WaitStep`, `EventStep` (sets a GameManager flag and emits `fired` — connect it in
+`WaitStep`, `ReceiveKeyItemStep` (an NPC hands over a KeyItem), `EventStep` (sets a GameManager flag and emits `fired` — connect it in
 the editor for any state change), `PickupStep` (takes a KeyItem; see Key items),
 `UseKeyItemStep` (offers a held KeyItem with a Give/Keep choice; see Key items),
 `TimelineStep` (plays an AnimationPlayer clip
@@ -571,7 +571,12 @@ per-instance `reveal`). Its counterpart
 **`FlagDisableCollision`** (`objects/level/flag_disable_collision.gd`) turns
 collision off while a flag is set — its `targets` (shapes or bodies), else its
 parent's shapes. Pair it with the Interaction's `unless_flag` to retire an NPC:
-`objects/interaction/DeceasedSoldier.tscn` does both on `fed_spore_to_soldier`.
+`objects/interaction/locations/thicket/DeceasedSoldier.tscn` does both on `fed_spore_to_soldier`.
+**`FlagAnimation`** (`objects/level/flag_animation.gd`) plays a clip when a flag is
+set, or jumps to its end if the flag was already set on load.
+`objects/interaction/locations/fortress/UpperGate.tscn` uses both nodes: a
+`UseKeyItemStep` takes the key and sets `opened_upper_gate`, the door sinks and its
+collision goes.
 
 Details that matter: only one interaction holds the prompt at a time (static
 arbitration, first in range wins); the press that ends a conversation must be
@@ -613,11 +618,18 @@ the Interaction's parent. It plays `sound` on pickup (default
 interaction or cutscene holds the player. The player keeps moving; it won't open while
 control is locked and closes on `interaction_started` / `cutscene_started`.
 
+**Receiving items from an NPC:** `ReceiveKeyItemStep` adds its `item`, sets
+`got_<id>` and plays the sound, touching nothing in the world; it does nothing if
+the flag is already set. `PickupStep` extends it to also remove the item's scene,
+so never put a PickupStep on an NPC. Gate the first conversation with
+`unless_flag got_<id>` and a follow-up with `required_flag got_<id>`:
+`objects/interaction/locations/fortress/Wardress.tscn`.
+
 **Giving items:** `UseKeyItemStep` offers its `item` if the player holds it
 ("Give the {item}?", Give / Keep, the item's icon as portrait). Give removes it,
 sets `given_flag` and emits `given`, and the next steps run. Keep, or not holding
 it, ends the interaction (`continue_if_declined` / `continue_if_missing` to go
-on instead). `objects/interaction/BabyBird.tscn` is the worked example:
+on instead). `objects/interaction/locations/thicket/BabyBird.tscn` is the worked example:
 - `Interaction` (`unless_flag gave_ember_to_bird`): describe → offer → thank.
 - `InteractionWarm` (`required_flag gave_ember_to_bird`): the follow-up.
 - `WhereEmberShouldGo` is a FlagSpawner showing `objects/ember.tscn` once given.
@@ -647,9 +659,9 @@ player. The brain collects regions from the actions that reference them.
 ### Input map (`project.godot`)
 
 Keyboard + gamepad throughout. `move_*` (WASD **and** IJKL), `jump`, `look_*`,
-`lock_on` (O / R3), `attack` (LMB / R2), `dash` (H / LB), `heal` (P),
+`lock_on` (R3), `attack` (LMB / R2), `dash` (H / LB), `heal` (P),
 `ability_1` (`[` / X), `ability_2` (`'`; no pad button yet), `interact`
-(E / Y), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
+(O / E / Y; prompts are written `[O]`), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
 `key_item_prev` / `key_item_next` (← → / d-pad left, right).
 
 ### Collision layers
@@ -662,6 +674,13 @@ Keyboard + gamepad throughout. `move_*` (WASD **and** IJKL), `jump`, `look_*`,
 | 4 | `player_projectile` | player projectile areas |
 | 5 | `enemy_projectile` | enemy projectile areas |
 | 6 | `pickup` | PowerDrops |
+| 7 | `set_dressing` | large props the **camera arm ignores** (`spine-pillar.glb`) |
+
+Layer 7 behaves like `environment` for the player, navmesh bakes and enemy sight,
+but the SpringArm3D's mask leaves it out, so props don't shove the camera in. Blob
+shadows ignore it too. Set it on the .glb: Import dock › Use Name Suffixes **off**
+(a `-convcol` name would add a second collider on layer 1), then Advanced Import
+Settings › the mesh › Physics on, Simple Convex, Layer 7.
 
 Layer 3 is `hurtbox`, not `enemy` — breakables and props need it too. Enemy
 *bodies* are `collision_layer = 0` (the player runs through them, which is what

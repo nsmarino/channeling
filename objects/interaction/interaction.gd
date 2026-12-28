@@ -4,7 +4,7 @@ class_name Interaction
 ## Something the player can walk up to and interact with: talk to an NPC, read a
 ## sign, pull a lever. Ported and extended from Nightbloom v1's DialogueTrigger.
 ##
-## While the player stands inside this volume a prompt shows ("[E] Talk").
+## While the player stands inside this volume a prompt shows ("[O] Talk").
 ## Pressing `interact_action` locks player control (Events.interaction_started —
 ## the same freeze a cutscene uses) and runs this node's InteractionStep children
 ## top to bottom — lines of dialogue, camera moves, sounds, flags — then closes
@@ -39,7 +39,7 @@ class_name Interaction
 signal finished
 
 ## Prompt shown while the player is in range.
-@export var prompt_text: String = "[E] Talk"
+@export var prompt_text: String = "[O] Talk"
 ## Input that starts the interaction.
 @export var interact_action: StringName = &"interact"
 ## Run at most once per load of this location (resets on restart). For once per

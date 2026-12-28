@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="KeyItem" format=3]
+
+[ext_resource type="Script" uid="uid://duqv7shxajt42" path="res://resources/items/key_item.gd" id="1_keyitem"]
+
+[resource]
+script = ExtResource("1_keyitem")
+id = &"upper_gate_key"
+display_name = "Upper Gate Key"
+description = "Opens the Upper Gate. Given to you by the wardress."
+metadata/_custom_type_script = "uid://duqv7shxajt42"

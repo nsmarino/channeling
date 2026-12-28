@@ -4,11 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="2_pro73"]
 [ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="3_dm0ws"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_r0q7s"]
-[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/PortalGate.tscn" id="4_pro73"]
+[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/level/PortalGate.tscn" id="4_pro73"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1
-geometry_collision_mask = 1
+geometry_collision_mask = 65
 agent_max_climb = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]

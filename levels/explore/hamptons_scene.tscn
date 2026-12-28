@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://tjiqediqpe6e" path="res://objects/interaction/steps/timeline_step.gd" id="4_jm37u"]
 [ext_resource type="Script" uid="uid://ckm7ovbdbhek" path="res://objects/cutscene/look_at_target.gd" id="5_iat04"]
 [ext_resource type="Script" uid="uid://bsyino8m8mr5r" path="res://objects/level/portal.gd" id="12_jlep4"]
-[ext_resource type="PackedScene" uid="uid://kqqp25st4qnj" path="res://objects/interaction/BabyBird.tscn" id="14_x0y2t"]
+[ext_resource type="PackedScene" uid="uid://kqqp25st4qnj" path="res://objects/interaction/locations/thicket/BabyBird.tscn" id="14_x0y2t"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1

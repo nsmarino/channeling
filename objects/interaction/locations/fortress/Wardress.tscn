@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b4fuuilolhhx2"]
+
+[ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_gpqib"]
+[ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_2impy"]
+[ext_resource type="Script" uid="uid://b81gh6x6njbr0" path="res://objects/interaction/steps/receive_key_item_step.gd" id="3_receive"]
+[ext_resource type="Resource" path="res://resources/items/upper_gate_key.tres" id="4_gatekey"]
+[ext_resource type="PackedScene" uid="uid://bdebutmxw4q7k" path="res://assets/models/character/npc/wardress.glb" id="7_irmho"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_talk"]
+height = 2.5
+radius = 2.0
+
+[node name="Wardress" type="StaticBody3D" unique_id=1957278544]
+
+[node name="body" parent="." unique_id=264471737 instance=ExtResource("7_irmho")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1315073798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Interaction1" type="Area3D" parent="." unique_id=1325949889]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gpqib")
+prompt_text = "[O] Talk"
+unless_flag = &"got_upper_gate_key"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction1" unique_id=2140612266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_talk")
+
+[node name="SayStep" type="Node" parent="Interaction1" unique_id=368137994]
+script = ExtResource("2_2impy")
+speaker = "Wardress"
+lines = Array[String](["Hi here is the key to the Upper Gate."])
+metadata/_custom_type_script = "uid://bfi0epqsf3rut"
+
+[node name="ReceiveKeyItemStep" type="Node" parent="Interaction1" unique_id=1475974405]
+script = ExtResource("3_receive")
+item = ExtResource("4_gatekey")
+
+[node name="Interaction2" type="Area3D" parent="." unique_id=907678402]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gpqib")
+prompt_text = "[O] Talk"
+required_flag = &"got_upper_gate_key"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction2" unique_id=526427713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_talk")
+
+[node name="SayStep" type="Node" parent="Interaction2" unique_id=693429248]
+script = ExtResource("2_2impy")
+speaker = "Wardress"
+lines = Array[String](["You have the key. The Upper Gate is waiting."])

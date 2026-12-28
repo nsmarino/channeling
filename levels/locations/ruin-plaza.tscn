@@ -4,10 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://3a5vsm8dbex" path="res://assets/models/bluff/triangle-rock.glb" id="3_imy7w"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_isso1"]
 [ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="4_4qowd"]
-[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/PortalGate.tscn" id="4_aqr5a"]
-[ext_resource type="PackedScene" uid="uid://e60y3qfbx7rv" path="res://objects/interaction/WaystoneLeft.tscn" id="5_bn6fm"]
+[ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://objects/level/PortalGate.tscn" id="4_aqr5a"]
+[ext_resource type="PackedScene" uid="uid://e60y3qfbx7rv" path="res://objects/interaction/locations/plaza/WaystoneLeft.tscn" id="5_bn6fm"]
 [ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="5_lfi08"]
-[ext_resource type="PackedScene" uid="uid://cf2w5fgafxgr" path="res://objects/interaction/WaystoneRight.tscn" id="6_57wx6"]
+[ext_resource type="PackedScene" uid="uid://cf2w5fgafxgr" path="res://objects/interaction/locations/plaza/WaystoneRight.tscn" id="6_57wx6"]
 [ext_resource type="PackedScene" uid="uid://c2h58r4d7yba0" path="res://assets/models/architecture/rubbleCornerRepaint.glb" id="6_eou6u"]
 [ext_resource type="PackedScene" uid="uid://5hc5ryckpa83" path="res://objects/interaction/key-items/RedSap.tscn" id="7_a0t5h"]
 [ext_resource type="PackedScene" uid="uid://swn0ih2hmidy" path="res://assets/models/bluff/bluff-wall.glb" id="7_bn6fm"]
@@ -25,7 +25,7 @@
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1
-geometry_collision_mask = 1
+geometry_collision_mask = 65
 agent_max_climb = 0.5
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4yatd"]
@@ -103,10 +103,12 @@ script = ExtResource("9_flagspawn")
 scene = ExtResource("10_waterway")
 flags = Array[StringName]([&"waterway_flowing"])
 
-[node name="WaterwayCutscene" type="Area3D" parent="NavigationRegion3D/Waterway"]
+[node name="WaterwayCutscene" type="Area3D" parent="NavigationRegion3D/Waterway" unique_id=2142041728]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("11_inter")
+prompt_text = "_"
+interact_action = &"_"
 required_flag = &"waterway_restored"
 unless_flag = &"waterway_flowing"
 camera_enter_blend = 1.4
@@ -114,32 +116,32 @@ camera_return_blend = 1.0
 start_when_available = true
 letterbox = true
 
-[node name="Focus" type="Marker3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="Focus" type="Marker3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=577333784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
 
-[node name="Camera" type="Camera3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="Camera" type="Camera3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=1984304632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 5)
 fov = 60.0
 
-[node name="LookAtRavine" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="LookAtRavine" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=1321214005]
 script = ExtResource("12_camera")
 camera = NodePath("../Camera")
 look_at_target = NodePath("../Focus")
 
-[node name="Beat" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="Beat" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=1117850120]
 script = ExtResource("13_wait")
 seconds = 0.6
 
-[node name="Surge" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="Surge" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=637370412]
 script = ExtResource("14_sound")
 stream = ExtResource("16_splash")
 volume_db = -6.0
 
-[node name="WaterFlows" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="WaterFlows" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=1179464681]
 script = ExtResource("15_event")
 set_flag = &"waterway_flowing"
 
-[node name="HoldOnWater" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+[node name="HoldOnWater" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene" unique_id=1394480175]
 script = ExtResource("13_wait")
 seconds = 3.4
 
@@ -214,6 +216,10 @@ transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.996
 
 [node name="household2" parent="NavigationRegion3D/TutorialPool" unique_id=30517238 instance=ExtResource("7_bn6fm")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -1.0999994, -1, 2.300003)
+
+[node name="TutorialPoolCutscene" type="Area3D" parent="NavigationRegion3D/TutorialPool" unique_id=1379407186]
+script = ExtResource("11_inter")
+metadata/_custom_type_script = "uid://cihcinvebp1hl"
 
 [node name="ArchwayBetween" type="Marker3D" parent="NavigationRegion3D" unique_id=1234637642]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 29)

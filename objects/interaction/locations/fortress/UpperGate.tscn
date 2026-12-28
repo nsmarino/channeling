@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://btnl7fq6331gu"]
+
+[ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_inter"]
+[ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_say"]
+[ext_resource type="Script" uid="uid://bybfdcsoahonk" path="res://objects/interaction/steps/use_key_item_step.gd" id="3_usekey"]
+[ext_resource type="Resource" path="res://resources/items/upper_gate_key.tres" id="4_gatekey"]
+[ext_resource type="Script" uid="uid://cjfvsukiog71t" path="res://objects/interaction/steps/wait_step.gd" id="5_wait"]
+[ext_resource type="Script" uid="uid://vdbnvfpjqf5s" path="res://objects/level/flag_disable_collision.gd" id="6_flagcoll"]
+[ext_resource type="Script" uid="uid://due1pjknoe138" path="res://objects/level/flag_animation.gd" id="7_flaganim"]
+[ext_resource type="Script" uid="uid://clr0waok1sbkk" path="res://objects/interaction/steps/camera_step.gd" id="8_camera"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_door"]
+albedo_color = Color(0.32, 0.2, 0.13, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_door"]
+material = SubResource("StandardMaterial3D_door")
+size = Vector3(10.5, 11, 0.6)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_doortop"]
+material = SubResource("StandardMaterial3D_door")
+top_radius = 5.0
+bottom_radius = 5.0
+height = 0.58
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(10.8, 16, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_reach"]
+size = Vector3(8, 3, 5)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.1, 5.5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Door:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_open"]
+resource_name = "door_opens"
+length = 4.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Door:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9, 1.4, 3.9),
+"transitions": PackedFloat32Array(1, 1, 1.6, 1),
+"update": 0,
+"values": [Vector3(0.1, 5.5, 0), Vector3(0.1, 5.3, 0), Vector3(0.1, 5.3, 0), Vector3(0.1, -10.8, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Door:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"door_opens": SubResource("Animation_open")
+}
+
+[node name="UpperGate" type="StaticBody3D" unique_id=1957278544]
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 5.5, 0)
+mesh = SubResource("BoxMesh_door")
+
+[node name="RoundTop" type="MeshInstance3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 5.4, 0)
+mesh = SubResource("CylinderMesh_doortop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1315073798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 8, 0)
+shape = SubResource("BoxShape3D_door")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_main")
+
+[node name="FlagAnimation" type="Node" parent="."]
+script = ExtResource("7_flaganim")
+flag = &"opened_upper_gate"
+animation_player = NodePath("../AnimationPlayer")
+animation = &"door_opens"
+
+[node name="FlagDisableCollision" type="Node" parent="."]
+script = ExtResource("6_flagcoll")
+flag = &"opened_upper_gate"
+
+[node name="Interaction" type="Area3D" parent="." unique_id=1325949889]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_inter")
+prompt_text = "[O] Examine"
+unless_flag = &"opened_upper_gate"
+camera_enter_blend = 0.9
+camera_return_blend = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction" unique_id=2140612266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.5, 0)
+shape = SubResource("BoxShape3D_reach")
+
+[node name="SayStep" type="Node" parent="Interaction"]
+script = ExtResource("2_say")
+lines = Array[String](["The Upper Gate. It is locked."])
+
+[node name="UseKeyItemStep" type="Node" parent="Interaction"]
+script = ExtResource("3_usekey")
+item = ExtResource("4_gatekey")
+question = "Use the {item}?"
+accept_label = "Use"
+decline_label = "Not yet"
+given_flag = &"opened_upper_gate"
+
+[node name="GateCamera" type="Camera3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 5, -17)
+fov = 60.0
+
+[node name="LookTarget" type="Marker3D" parent="Interaction"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 6, 0)
+
+[node name="PullBack" type="Node" parent="Interaction"]
+script = ExtResource("8_camera")
+camera = NodePath("../GateCamera")
+blend_time = 0.9
+look_at_target = NodePath("../LookTarget")
+
+[node name="WatchDoorOpen" type="Node" parent="Interaction"]
+script = ExtResource("5_wait")
+seconds = 3.0

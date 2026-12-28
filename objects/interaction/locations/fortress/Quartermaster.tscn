@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://clb8lwiv62hr"]
+
+[ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_5nbut"]
+[ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_v5kli"]
+[ext_resource type="Texture2D" uid="uid://crjkej3k78xwh" path="res://placeholder/monkee.jpg" id="3_htlba"]
+[ext_resource type="Script" uid="uid://clr0waok1sbkk" path="res://objects/interaction/steps/camera_step.gd" id="4_3b2rc"]
+[ext_resource type="Script" uid="uid://cjfvsukiog71t" path="res://objects/interaction/steps/wait_step.gd" id="5_tl4jn"]
+[ext_resource type="Script" uid="uid://cji7vgtoeo8sh" path="res://objects/interaction/steps/event_step.gd" id="6_7ttr6"]
+[ext_resource type="PackedScene" uid="uid://u5eivaqsiyor" path="res://assets/models/character/npc/quartermaster.glb" id="7_ndikc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.35
+height = 1.7
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_talk"]
+height = 2.5
+radius = 2.0
+
+[node name="ExampleNPC" type="StaticBody3D" unique_id=1957278544]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1315073798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Interaction" type="Area3D" parent="." unique_id=1325949889]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_5nbut")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction" unique_id=2140612266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_talk")
+
+[node name="TalkCamera" type="Camera3D" parent="Interaction" unique_id=1255524298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2, -3.8)
+fov = 45.0
+
+[node name="Greeting" type="Node" parent="Interaction" unique_id=158201427]
+script = ExtResource("2_v5kli")
+speaker = "Stranger"
+portrait = ExtResource("3_htlba")
+lines = Array[String](["Oh — a visitor. Few come this far in.", "Mind the creatures by the arches. They wake if you bump them."])
+
+[node name="CloseUp" type="Node" parent="Interaction" unique_id=143086718]
+script = ExtResource("4_3b2rc")
+camera = NodePath("../TalkCamera")
+
+[node name="Beat" type="Node" parent="Interaction" unique_id=1703005547]
+script = ExtResource("5_tl4jn")
+seconds = 0.3
+
+[node name="Advice" type="Node" parent="Interaction" unique_id=1975350246]
+script = ExtResource("2_v5kli")
+speaker = "Stranger"
+lines = Array[String](["Run straight through them. That's the only way anything here gets hurt."])
+
+[node name="Remember" type="Node" parent="Interaction" unique_id=2900697]
+script = ExtResource("6_7ttr6")
+set_flag = &"met_stranger"
+
+[node name="enemy" parent="." unique_id=2060778172 instance=ExtResource("7_ndikc")]
