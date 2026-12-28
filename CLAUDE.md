@@ -82,7 +82,7 @@ It covers the action system, the component map, testing practice and the traps.
 - **`ui/key_items/`** — `KeyItemsUI` (HUD thumbnails + inspect mode), its glow and
   vignette shaders; instanced in Main's HUD.
 - **`resources/`** — data resources (`.tres` + their scripts), one folder per kind:
-  `items/` (KeyItems), `spells/`, `creatures/` (CreatureProfiles). **New
+  `items/` (KeyItems), `flags/` (derived-flag rules), `spells/`, `creatures/` (CreatureProfiles). **New
   item/weapon/spell data goes here**, not next to the scene that uses it.
 - **`vfx/`**, **`ui/`**, **`assets/`**, **`addons/`**, **`explores/`** — as named.
 
@@ -478,6 +478,15 @@ camera cuts keyed on `current`, FOV pulls, audio tracks. The clip needs no
 in the timeline; anything that waits on the player (dialogue) goes in steps
 around it. See `objects/cutscene/ExampleCutscene.tscn`.
 
+**Cutscenes started by story state:** `start_when_available` starts an Interaction
+as soon as its flags allow, wherever the player is (no collision shape needed; the
+editor's missing-shape warning is harmless), after any running conversation ends.
+ruin-plaza's `WaterwayCutscene` is the example: `required_flag waterway_restored`,
+`unless_flag waterway_flowing`, and an EventStep sets `waterway_flowing` mid-shot,
+which the FlagSpawner watches. So an interrupted reveal plays on the next load, and
+a finished one never repeats. One shot and one event = plain steps; use a
+TimelineStep when cuts or zooms need exact timing.
+
 Camera transitions (Interaction › Camera) come in both directions, each `BLEND`
 (sweep around the player), `FADE` (to black, switch while dark, fade back in) or
 `CUT`, with their own blend / fade / hold times:
@@ -544,10 +553,21 @@ interaction decides (a given item), so declining leaves it repeatable.
 `one_shot` only lasts until the location reloads. `GameManager.set_flag` emits
 `Events.flag_changed` when a value changes.
 
+**Derived flags** — a flag computed from others. Each is a `FlagRule` (`result`,
+`requires`: true while all of them are) in the one list
+`resources/flags/flag_rules.tres`, which GameManager re-checks on every flag
+change. `waterway_restored` (both ruin-plaza waystones repaired) is the example.
+Use one when several things care about the same combination; they all read the
+result as an ordinary flag. Never set a `result` by hand, and don't make rules
+circular.
+
 **`FlagSpawner`** (`objects/level/flag_spawner.gd`, Node3D) instances its `scene`
-as a child while its `flag` is true: checked on load and on `flag_changed`, so
+as a child while every one of its `flags` is true: checked on load and on `flag_changed`, so
 world changes driven by story state survive restarts. Prefer it over spawning
-from an `EventStep`'s `fired`, which is forgotten on reload. Its counterpart
+from an `EventStep`'s `fired`, which is forgotten on reload. A spawned scene whose
+root has `play_appear()` gets it called when it appears during play, not on load
+(`objects/spawn-ins/Waterway.tscn` flickers on by animating the water shader's
+per-instance `reveal`). Its counterpart
 **`FlagDisableCollision`** (`objects/level/flag_disable_collision.gd`) turns
 collision off while a flag is set — its `targets` (shapes or bodies), else its
 parent's shapes. Pair it with the Interaction's `unless_flag` to retire an NPC:

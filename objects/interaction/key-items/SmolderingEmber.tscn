@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_xi57s"]
 [ext_resource type="Texture2D" uid="uid://ix7g7uscg6d3" path="res://assets/brackeys-vfx/particles/opague/spark_04.png" id="4_u4by1"]
 [ext_resource type="Script" uid="uid://b1robw8wqd4kt" path="res://objects/interaction/steps/pickup_step.gd" id="6_pickup"]
-[ext_resource type="PackedScene" uid="uid://dxp3e6puqojrj" path="res://objects/ember.tscn" id="6_u4by1"]
+[ext_resource type="PackedScene" uid="uid://dxp3e6puqojrj" path="res://objects/spawn-ins/ember.tscn" id="6_u4by1"]
 [ext_resource type="PackedScene" uid="uid://bn61smkgiqtjy" path="res://assets/models/household/brazier.glb" id="7_0fg5y"]
 [ext_resource type="Resource" uid="uid://b32e4wns2c2tm" path="res://resources/items/smoldering_ember.tres" id="7_item"]
 

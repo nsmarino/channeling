@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bov7h14drldph"]
+
+[ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="1_ydfsf"]
+[ext_resource type="Script" uid="uid://cvw1vnnfrwqo" path="res://objects/spawn-ins/waterway.gd" id="2_waterway"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dp2tx"]
+material = ExtResource("1_ydfsf")
+size = Vector2(6, 26)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_efd6t"]
+points = PackedVector3Array(3, 0, 12.999998, -3, 0, 12.999998, 3, 0, -13, -3, 0, -13)
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Waterway/WaterwayPlane:instance_shader_parameters/reveal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_appear"]
+resource_name = "appear"
+length = 2.4
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Waterway/WaterwayPlane:instance_shader_parameters/reveal")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.35, 0.5, 0.6, 0.8, 0.95, 1.05, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.45, 0.0, 0.0, 0.55, 0.15, 0.15, 0.6, 0.3, 0.4, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_main"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"appear": SubResource("Animation_appear")
+}
+
+[node name="Waterway" type="Node3D" unique_id=1050835501]
+script = ExtResource("2_waterway")
+
+[node name="Waterway" type="Marker3D" parent="." unique_id=1711123573]
+
+[node name="WaterwayPlane" type="MeshInstance3D" parent="Waterway" unique_id=460694487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -13)
+instance_shader_parameters/reveal = 1.0
+mesh = SubResource("PlaneMesh_dp2tx")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Waterway/WaterwayPlane" unique_id=1105052215]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Waterway/WaterwayPlane/StaticBody3D" unique_id=1314962975]
+shape = SubResource("ConvexPolygonShape3D_efd6t")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("AnimationLibrary_main")

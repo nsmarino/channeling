@@ -12,6 +12,9 @@ extends Node
 ## here on startup, so a normal run is never affected by a stale file.
 const PLAY_FROM_HERE_FILE: String = "user://play_from_here.cfg"
 
+## Flags computed from other flags (see FlagRule). Edit the .tres to add one.
+const FLAG_RULES: FlagRules = preload("res://resources/flags/flag_rules.tres")
+
 ## Restart the current scene when the registered navigator drops below this Y.
 @export var fall_limit_y: float = -50.0
 ## Disable to opt out of the fall-off-map check (e.g. for a flying player).
@@ -124,6 +127,15 @@ func set_flag(flag: StringName, value: bool = true) -> void:
 	flags[flag] = value
 	if changed:
 		Events.flag_changed.emit(flag, value)
+		_update_derived_flags(flag)
+
+
+# Re-check the rules that depend on `changed`. Goes through set_flag, so a derived
+# flag announces itself like any other and can feed further rules.
+func _update_derived_flags(changed: StringName) -> void:
+	for rule: FlagRule in FLAG_RULES.rules:
+		if changed in rule.requires:
+			set_flag(rule.result, rule.requires.all(has_flag))
 
 
 func has_flag(flag: StringName) -> bool:

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cf2w5fgafxgr"]
+
+[ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_6lnlr"]
+[ext_resource type="Script" uid="uid://bfi0epqsf3rut" path="res://objects/interaction/steps/say_step.gd" id="2_21esj"]
+[ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="2_wh8cb"]
+[ext_resource type="Script" uid="uid://bybfdcsoahonk" path="res://objects/interaction/steps/use_key_item_step.gd" id="3_qpl5t"]
+[ext_resource type="Resource" uid="uid://bysbomsy1j046" path="res://resources/items/red_sap.tres" id="4_21esj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dsqib"]
+height = 2.5
+radius = 2.0
+
+[node name="WaystoneRight" type="StaticBody3D" unique_id=1509675244]
+
+[node name="Interaction" type="Area3D" parent="." unique_id=2021401435]
+script = ExtResource("1_6lnlr")
+unless_flag = &"placed_red_sap"
+metadata/_custom_type_script = "uid://cihcinvebp1hl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction" unique_id=1166638689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_dsqib")
+
+[node name="SayStep" type="Node" parent="Interaction" unique_id=875484271]
+script = ExtResource("2_21esj")
+lines = Array[String](["The right waystone of the broken waterway.", "A Red Sap Vertebrae is missing from the waystone's spigot-spine.", "The current is therefore disrupted."])
+metadata/_custom_type_script = "uid://bfi0epqsf3rut"
+
+[node name="UseKeyItemStep" type="Node" parent="Interaction" unique_id=1909800790]
+script = ExtResource("3_qpl5t")
+item = ExtResource("4_21esj")
+question = "Place {item}?"
+accept_label = "Place"
+decline_label = "Not yet"
+given_flag = &"placed_red_sap"
+metadata/_custom_type_script = "uid://bybfdcsoahonk"
+
+[node name="SayStep2" type="Node" parent="Interaction" unique_id=978051223]
+script = ExtResource("2_21esj")
+lines = Array[String](["The red sap vertebrae clicks into place amongst its brethren. Together they labor. Out of many, one!"])
+metadata/_custom_type_script = "uid://bfi0epqsf3rut"
+
+[node name="Interaction2" type="Area3D" parent="." unique_id=873906200]
+script = ExtResource("1_6lnlr")
+required_flag = &"placed_red_sap"
+metadata/_custom_type_script = "uid://cihcinvebp1hl"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction2" unique_id=353617280]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("CylinderShape3D_dsqib")
+
+[node name="SayStep" type="Node" parent="Interaction2" unique_id=840739315]
+script = ExtResource("2_21esj")
+lines = Array[String](["The spigot-spine is fully charged.", "The current from the red vertebrae makes your feet tingle."])
+metadata/_custom_type_script = "uid://bfi0epqsf3rut"
+
+[node name="basic" parent="." unique_id=485888410 instance=ExtResource("2_wh8cb")]

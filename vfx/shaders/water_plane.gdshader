@@ -77,6 +77,13 @@ group_uniforms Surface;
 uniform float roughness : hint_range(0.0, 1.0) = 1.0;
 uniform float specular : hint_range(0.0, 1.0) = 0.5;
 
+group_uniforms Reveal;
+/** 1 = whole, 0 = gone; between, only patches of the water show. Per instance,
+    so one waterway can flicker on without touching others on this material. */
+instance uniform float reveal : hint_range(0.0, 1.0) = 1.0;
+/** Size of the patches: noise repeats per metre (samples overlay_tex). */
+uniform float reveal_noise_scale = 0.15;
+
 group_uniforms;
 
 varying vec3 world_pos;
@@ -91,6 +98,12 @@ vec2 scrolled_uv(float scale, vec2 dir, float speed) {
 }
 
 void fragment() {
+	// Sampled outside the branch: mipmapped lookups need it.
+	float reveal_noise = texture(overlay_tex, world_pos.xz * reveal_noise_scale).r;
+	if (reveal < 1.0 && reveal_noise >= reveal) {
+		discard;
+	}
+
 	// Depth reconstruction, shared by Bottom and Edge.
 	// 1. Depth of whatever opaque surface is behind the water at this pixel.
 	float scene_depth = texture(depth_tex, SCREEN_UV).r;

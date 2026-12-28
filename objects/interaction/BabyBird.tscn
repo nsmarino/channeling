@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bybfdcsoahonk" path="res://objects/interaction/steps/use_key_item_step.gd" id="3_use"]
 [ext_resource type="Resource" uid="uid://b32e4wns2c2tm" path="res://resources/items/smoldering_ember.tres" id="4_ember_item"]
 [ext_resource type="Script" uid="uid://caki6d3is5hve" path="res://objects/level/flag_spawner.gd" id="5_spawner"]
-[ext_resource type="PackedScene" uid="uid://dxp3e6puqojrj" path="res://objects/ember.tscn" id="6_ember_scene"]
+[ext_resource type="PackedScene" uid="uid://dxp3e6puqojrj" path="res://objects/spawn-ins/ember.tscn" id="6_ember_scene"]
 [ext_resource type="PackedScene" uid="uid://ds0abvhd5gxfh" path="res://assets/models/character/baby-bird.glb" id="7_0m218"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_npc"]
@@ -85,7 +85,7 @@ lines = Array[String](["The baby bird is warm and cozy beside the ember, but it 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8493595, 0, -0.82377607)
 script = ExtResource("5_spawner")
 scene = ExtResource("6_ember_scene")
-flag = &"gave_ember_to_bird"
+flags = Array[StringName]([&"gave_ember_to_bird"])
 
 [node name="BabyBird" parent="." unique_id=1643677072 instance=ExtResource("7_0m218")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41960055, 0)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FlagRules" format=3 uid="uid://d3wx2ijqkjkl7"]
+
+[ext_resource type="Script" uid="uid://duloep1vrtmnm" path="res://resources/flags/flag_rule.gd" id="1_nfj5n"]
+[ext_resource type="Script" uid="uid://e1wme02ni0p5" path="res://resources/flags/flag_rules.gd" id="2_iv566"]
+
+[sub_resource type="Resource" id="Resource_d5wkk"]
+script = ExtResource("1_nfj5n")
+result = &"waterway_restored"
+requires = Array[StringName]([&"placed_focal_ceramic", &"placed_red_sap"])
+
+[resource]
+script = ExtResource("2_iv566")
+rules = Array[ExtResource("1_nfj5n")]([SubResource("Resource_d5wkk")])

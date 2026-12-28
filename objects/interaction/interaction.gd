@@ -29,6 +29,9 @@ class_name Interaction
 ## and a TimelineStep plays an AnimationPlayer clip for anything that needs exact
 ## timing. See objects/cutscene/ExampleCutscene.tscn.
 ##
+## `start_when_available` instead starts one from story state, wherever the player
+## is: see the WaterwayCutscene in levels/locations/ruin-plaza.tscn.
+##
 ## Polled rather than signal-driven, matching TriggerRegion and Portal.
 
 ## Emitted after the last step, once control is back with the player. Connect it
@@ -81,6 +84,11 @@ enum CameraTransition { BLEND, FADE, CUT }
 ## Start as soon as the player walks in — no prompt, no button. Re-arms only once
 ## they've left, so a repeatable one doesn't loop while they stand there.
 @export var start_on_enter: bool = false
+## Start as soon as the flags allow it, wherever the player is (no volume needed),
+## once no other interaction is running and the player has control. Checked on load
+## too, so one that was missed plays on the next visit. Needs `once_flag`,
+## `unless_flag` or `one_shot` to stop it repeating.
+@export var start_when_available: bool = false
 ## Slide the Cinematic letterbox bars in for the duration.
 @export var letterbox: bool = false
 ## Bar height for this interaction (-1 = the Cinematic default).
@@ -129,10 +137,15 @@ func _ready() -> void:
 	monitoring = true
 	if collision_mask & PLAYER_LAYER_BIT == 0:
 		push_warning("[Interaction] %s: collision_mask doesn't include the player layer (2), so the player can never trigger it." % get_path())
+	if start_when_available and not one_shot and once_flag.is_empty() and unless_flag.is_empty():
+		push_warning("[Interaction] %s: start_when_available with no once_flag, unless_flag or one_shot will repeat forever." % get_path())
 
 
 func _physics_process(_delta: float) -> void:
 	if _running == self:
+		return
+	if start_when_available:
+		_poll_available()
 		return
 	var player: Node3D = _find_player()
 	if start_on_enter:
@@ -165,6 +178,14 @@ func _poll_enter(player: Node3D) -> void:
 	if _await_exit or is_instance_valid(_running):
 		return
 	if _is_available() and _player_controllable(player):
+		start()
+
+
+func _poll_available() -> void:
+	if is_instance_valid(_running) or not _is_available():
+		return
+	var player := get_tree().get_first_node_in_group(target_group) as Node3D
+	if player and _player_controllable(player):
 		start()
 
 

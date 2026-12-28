@@ -5,23 +5,28 @@
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_isso1"]
 [ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="4_4qowd"]
 [ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://PortalGate.tscn" id="4_aqr5a"]
+[ext_resource type="PackedScene" uid="uid://e60y3qfbx7rv" path="res://objects/interaction/WaystoneLeft.tscn" id="5_bn6fm"]
 [ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="5_lfi08"]
+[ext_resource type="PackedScene" uid="uid://cf2w5fgafxgr" path="res://objects/interaction/WaystoneRight.tscn" id="6_57wx6"]
 [ext_resource type="PackedScene" uid="uid://c2h58r4d7yba0" path="res://assets/models/architecture/rubbleCornerRepaint.glb" id="6_eou6u"]
+[ext_resource type="PackedScene" uid="uid://5hc5ryckpa83" path="res://objects/interaction/key-items/RedSap.tscn" id="7_a0t5h"]
 [ext_resource type="PackedScene" uid="uid://swn0ih2hmidy" path="res://assets/models/bluff/bluff-wall.glb" id="7_bn6fm"]
 [ext_resource type="PackedScene" uid="uid://d04p3dai7g37m" path="res://assets/models/plaza/otherside.glb" id="7_eou6u"]
+[ext_resource type="PackedScene" uid="uid://dn4b26wddfrqw" path="res://objects/interaction/key-items/FocalCeramic.tscn" id="8_4fhgl"]
 [ext_resource type="PackedScene" uid="uid://dihfp7n0isd0q" path="res://assets/models/plaza/floor.glb" id="8_lfi08"]
+[ext_resource type="Script" uid="uid://caki6d3is5hve" path="res://objects/level/flag_spawner.gd" id="9_flagspawn"]
+[ext_resource type="PackedScene" uid="uid://bov7h14drldph" path="res://objects/spawn-ins/Waterway.tscn" id="10_waterway"]
+[ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="11_inter"]
+[ext_resource type="Script" uid="uid://clr0waok1sbkk" path="res://objects/interaction/steps/camera_step.gd" id="12_camera"]
+[ext_resource type="Script" uid="uid://cjfvsukiog71t" path="res://objects/interaction/steps/wait_step.gd" id="13_wait"]
+[ext_resource type="Script" uid="uid://ca1lxhnjavhhi" path="res://objects/interaction/steps/sound_step.gd" id="14_sound"]
+[ext_resource type="Script" uid="uid://cji7vgtoeo8sh" path="res://objects/interaction/steps/event_step.gd" id="15_event"]
+[ext_resource type="AudioStream" uid="uid://5cm2xw8assov" path="res://assets/sounds/hard-splash.wav" id="16_splash"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1
 geometry_collision_mask = 1
 agent_max_climb = 0.5
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_rdbjv"]
-material = ExtResource("4_4qowd")
-size = Vector2(6, 26)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_bn6fm"]
-points = PackedVector3Array(3, 0, 12.999998, -3, 0, 12.999998, 3, 0, -13, -3, 0, -13)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4yatd"]
 material = ExtResource("4_4qowd")
@@ -93,15 +98,62 @@ transform = Transform3D(-2.1855693e-07, 0, -1, 0, 1, 0, 1, 0, -2.1855693e-07, -7
 [node name="Waterway" type="Marker3D" parent="NavigationRegion3D" unique_id=780391991]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5)
 
-[node name="WaterwayPlane" type="MeshInstance3D" parent="NavigationRegion3D/Waterway" unique_id=253156360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -13)
-mesh = SubResource("PlaneMesh_rdbjv")
-skeleton = NodePath("../..")
+[node name="WaterwaySpawner" type="Node3D" parent="NavigationRegion3D/Waterway" unique_id=1493744263]
+script = ExtResource("9_flagspawn")
+scene = ExtResource("10_waterway")
+flags = Array[StringName]([&"waterway_flowing"])
 
-[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/Waterway/WaterwayPlane" unique_id=67154152]
+[node name="WaterwayCutscene" type="Area3D" parent="NavigationRegion3D/Waterway"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("11_inter")
+required_flag = &"waterway_restored"
+unless_flag = &"waterway_flowing"
+camera_enter_blend = 1.4
+camera_return_blend = 1.0
+start_when_available = true
+letterbox = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Waterway/WaterwayPlane/StaticBody3D" unique_id=781989427]
-shape = SubResource("ConvexPolygonShape3D_bn6fm")
+[node name="Focus" type="Marker3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11)
+
+[node name="Camera" type="Camera3D" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 5)
+fov = 60.0
+
+[node name="LookAtRavine" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+script = ExtResource("12_camera")
+camera = NodePath("../Camera")
+look_at_target = NodePath("../Focus")
+
+[node name="Beat" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+script = ExtResource("13_wait")
+seconds = 0.6
+
+[node name="Surge" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+script = ExtResource("14_sound")
+stream = ExtResource("16_splash")
+volume_db = -6.0
+
+[node name="WaterFlows" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+script = ExtResource("15_event")
+set_flag = &"waterway_flowing"
+
+[node name="HoldOnWater" type="Node" parent="NavigationRegion3D/Waterway/WaterwayCutscene"]
+script = ExtResource("13_wait")
+seconds = 3.4
+
+[node name="WaystoneLeft" parent="NavigationRegion3D/Waterway" unique_id=1509675244 instance=ExtResource("5_bn6fm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
+
+[node name="WaystoneRight" parent="NavigationRegion3D/Waterway" unique_id=1777572590 instance=ExtResource("6_57wx6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1)
+
+[node name="RedSap" parent="NavigationRegion3D/Waterway" unique_id=1081168512 instance=ExtResource("7_a0t5h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.3, 5)
+
+[node name="FocalCeramic" parent="NavigationRegion3D/Waterway" unique_id=1503075893 instance=ExtResource("8_4fhgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 6)
 
 [node name="LargeRuinUpper" type="Marker3D" parent="NavigationRegion3D" unique_id=1833172601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 0)

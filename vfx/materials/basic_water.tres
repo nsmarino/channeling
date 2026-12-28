@@ -63,3 +63,4 @@ shader_parameter/bottom_noise_scale = 0.08
 shader_parameter/bottom_noise_amount = 0.4310000204725
 shader_parameter/roughness = 1.0
 shader_parameter/specular = 0.5
+shader_parameter/reveal_noise_scale = 0.15
