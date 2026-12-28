@@ -3,10 +3,16 @@
 [ext_resource type="Script" uid="uid://bxvhtowap2v4q" path="res://levels/location.gd" id="1_qtyo5"]
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="2_f10ic"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_77cs5"]
-[ext_resource type="PackedScene" uid="uid://swn0ih2hmidy" path="res://assets/models/bluff/bluff-wall.glb" id="3_fg6cw"]
 [ext_resource type="PackedScene" uid="uid://bubcwebr5h8nt" path="res://PortalGate.tscn" id="4_f10ic"]
+[ext_resource type="PackedScene" uid="uid://c7f40vyiicb5" path="res://assets/models/architecture/mountain-path.glb" id="5_3sgpq"]
 [ext_resource type="PackedScene" uid="uid://u5eivaqsiyor" path="res://assets/models/character/npc/quartermaster.glb" id="5_a2mlk"]
 [ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="5_fg6cw"]
+[ext_resource type="Material" uid="uid://dhi574bv5koy" path="res://floor-material.tres" id="6_1jip5"]
+[ext_resource type="PackedScene" uid="uid://doint2k6n04fd" path="res://assets/models/architecture/shelter.glb" id="6_3bdk8"]
+[ext_resource type="PackedScene" uid="uid://kmwt65nk2hmg" path="res://assets/models/architecture/lower-gatehouse.glb" id="9_40jvm"]
+[ext_resource type="Material" uid="uid://cudpdb74j4ur1" path="res://environs-material.tres" id="10_7ku2r"]
+[ext_resource type="PackedScene" uid="uid://doof68v1o0isx" path="res://assets/models/architecture/inner-fortress-wall.glb" id="11_3bdk8"]
+[ext_resource type="PackedScene" uid="uid://b3717222h2fwg" path="res://assets/models/architecture/outer-gate-and-wall.glb" id="11_7ku2r"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 geometry_parsed_geometry_type = 1
@@ -22,12 +28,12 @@ uv1_triplanar = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_rdbjv"]
 material = ExtResource("5_fg6cw")
-size = Vector2(33, 3)
+size = Vector2(100, 5)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_rdbjv"]
 material = ExtResource("5_fg6cw")
-top_radius = 3.0
-bottom_radius = 3.0
+top_radius = 8.0
+bottom_radius = 8.0
 
 [node name="SorrowPool" type="Node3D" unique_id=711727893]
 script = ExtResource("1_qtyo5")
@@ -43,19 +49,19 @@ navigation_mesh = SubResource("NavigationMesh_tpl")
 use_collision = true
 
 [node name="Floor" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=1126404787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.5, 7.5)
 use_collision = true
-size = Vector3(32, 1, 32)
+size = Vector3(76, 1, 47)
 material = SubResource("StandardMaterial3D_floor")
 
 [node name="Floor2" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=465104509]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.5, -12)
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 9.5, -6.3395286, -69.52279)
 use_collision = true
-size = Vector3(11, 1, 56)
+size = Vector3(13, 1, 69)
 material = SubResource("StandardMaterial3D_floor")
 
 [node name="Floor3" type="CSGBox3D" parent="NavigationRegion3D/Blockout" unique_id=1128202127]
-transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 21.200962, -0.5, 20.75)
+transform = Transform3D(0.8660254, 0, 0.49999994, 0, 1, 0, -0.49999994, 0, 0.8660254, 47.800964, 5.3, 49.95)
 use_collision = true
 size = Vector3(8, 1, 46)
 material = SubResource("StandardMaterial3D_floor")
@@ -67,26 +73,11 @@ material = SubResource("StandardMaterial3D_floor")
 [node name="PlazaPortal" type="Marker3D" parent="NavigationRegion3D" unique_id=1775854539]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -11, 0, -8.3)
 
-[node name="household4" parent="NavigationRegion3D/PlazaPortal" unique_id=1457266467 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2066216, -1, -5.499204)
-
-[node name="household8" parent="NavigationRegion3D/PlazaPortal" unique_id=531768623 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2066216, -2, -2.4992042)
-
-[node name="household9" parent="NavigationRegion3D/PlazaPortal" unique_id=703105948 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, -5.7933784, -2, -2.4992042)
-
-[node name="household5" parent="NavigationRegion3D/PlazaPortal" unique_id=1318236828 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(-4.1075268e-08, 0.34202012, -0.9396926, 1.4950174e-08, 0.9396926, 0.34202012, 1, 0, -4.371139e-08, -7.4933777, 1, -6.299204)
-
-[node name="household7" parent="NavigationRegion3D/PlazaPortal" unique_id=1647005240 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.4933777, -1, -3.2992039)
-
-[node name="household6" parent="NavigationRegion3D/PlazaPortal" unique_id=1869719863 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.1933794, 2.4, -9.299204)
-
 [node name="PortalGateToPlaza" parent="NavigationRegion3D/PlazaPortal" unique_id=492278707 instance=ExtResource("4_f10ic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
+transform = Transform3D(1.0000008, 0, 7.4505806e-08, 0, 1, 0, -7.4505806e-08, 0, 1.0000008, -16.36573, 7.4, -48.275314)
+
+[node name="basic" parent="NavigationRegion3D/PlazaPortal/PortalGateToPlaza" index="0" unique_id=523714748]
+transform = Transform3D(0.9961953, 0, 0.087155774, 0, 1, 0, -0.087155774, 0, 0.9961953, 0, 0, 0)
 
 [node name="Portal" parent="NavigationRegion3D/PlazaPortal/PortalGateToPlaza" index="1" unique_id=777238677]
 target_scene = "uid://cyiesrm1qu2pu"
@@ -94,7 +85,13 @@ target_spawn = &"FromHub"
 label_text = "Proceed along the mountain path"
 
 [node name="FromPlaza" type="Marker3D" parent="NavigationRegion3D/PlazaPortal" unique_id=1861107696]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
+transform = Transform3D(-0.9659264, 0, -0.25881928, 0, 1, 0, 0.25881928, 0, -0.9659264, -15.258399, 9.1, -41.16037)
+
+[node name="level" parent="NavigationRegion3D/PlazaPortal" unique_id=1965443574 instance=ExtResource("5_3sgpq")]
+transform = Transform3D(-1, 0, 4.4703484e-08, 0, 1, 0, -4.4703484e-08, 0, -1, -2.9544249, -0.3, -2.5209446)
+
+[node name="mountainpath" parent="NavigationRegion3D/PlazaPortal/level" index="0" unique_id=518014241]
+surface_material_override/0 = ExtResource("6_1jip5")
 
 [node name="Travelers" type="Marker3D" parent="NavigationRegion3D" unique_id=1075221271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -10)
@@ -102,48 +99,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -10)
 [node name="Shelter" type="Marker3D" parent="NavigationRegion3D" unique_id=1962960072]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 37)
 
+[node name="level" parent="NavigationRegion3D/Shelter" unique_id=345712840 instance=ExtResource("6_3bdk8")]
+transform = Transform3D(-0.8660254, 0, 0.50000006, 0, 1, 0, -0.50000006, 0, -0.8660254, -14, -6.4, -4)
+
 [node name="Gatekeeper" type="Marker3D" parent="NavigationRegion3D" unique_id=1430284241]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
 
 [node name="Quartermaster" type="Marker3D" parent="NavigationRegion3D" unique_id=1312523352]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -20, 0, 8)
 
 [node name="enemy" parent="NavigationRegion3D/Quartermaster" unique_id=1382348130 instance=ExtResource("5_a2mlk")]
-
-[node name="Skeleton3D" parent="NavigationRegion3D/Quartermaster/enemy/root" parent_id_path=PackedInt32Array(1382348130, 705164471) index="0" unique_id=884687090]
-bones/1/position = Vector3(0.023821538, 0.8778977, -0.050856132)
-bones/2/rotation = Quaternion(0.8706731, 0.18447417, 0.45494395, 0.030393817)
-bones/3/rotation = Quaternion(-1.0404316e-07, -4.910533e-08, 0.2108517, 0.9775181)
-bones/4/rotation = Quaternion(0.28712538, 0.6030641, -0.35341147, 0.65496033)
-bones/6/rotation = Quaternion(-3.6234294e-07, 0.0051297606, 6.9416257e-07, 0.9999868)
-bones/7/rotation = Quaternion(1.5626651e-06, 0.0025622929, 2.9731186e-06, 0.9999967)
-bones/8/rotation = Quaternion(-2.6883345e-07, 0.1331435, 5.624418e-07, 0.9910968)
-bones/9/rotation = Quaternion(-2.532891e-07, 0.06672047, 1.9729853e-07, 0.9977718)
-bones/10/rotation = Quaternion(0.80649126, -0.12758116, -0.5762864, 0.0344836)
-bones/11/rotation = Quaternion(-2.0927283e-07, -1.0303138e-07, -0.27128908, 0.962498)
-bones/12/rotation = Quaternion(0.36435378, -0.56658137, 0.41938508, 0.60856223)
-bones/13/rotation = Quaternion(-4.1620396e-07, 0.9661315, 0.25805026, -1.1019298e-06)
-bones/14/rotation = Quaternion(-1.2311095e-07, -0.003411556, 6.2703737e-07, 0.99999416)
-bones/15/rotation = Quaternion(1.08767885e-07, -0.0017044627, -1.0122077e-06, 0.99999857)
-bones/16/rotation = Quaternion(-2.984679e-07, 0.0029840218, -1.4985382e-06, 0.9999955)
-bones/17/rotation = Quaternion(5.224505e-07, 0.0014930477, -1.7234179e-06, 0.99999887)
-bones/22/rotation = Quaternion(-0.48582405, 0.32915732, -0.31286746, 0.74682295)
-bones/23/rotation = Quaternion(3.2330772e-07, 1.9514725e-07, -0.43877745, 0.8985958)
-bones/24/rotation = Quaternion(0.12878974, 0.2425554, -0.18272519, 0.94402945)
-bones/25/rotation = Quaternion(7.639674e-07, 0.28703338, -1.3674997e-07, 0.9579206)
-bones/26/rotation = Quaternion(-1.4247275e-06, 0.2893157, 9.046541e-07, 0.9572338)
-bones/27/rotation = Quaternion(3.653182e-07, -0.4234455, 2.1330756e-07, 0.90592164)
-bones/28/rotation = Quaternion(4.5435954e-07, -0.2168849, -7.3863426e-08, 0.9761972)
-bones/29/rotation = Quaternion(0.2026458, -0.0063168714, -0.0013072368, 0.97923094)
-bones/30/rotation = Quaternion(-9.013466e-07, -0.0064586448, 1.8343423e-08, 0.99997914)
-bones/31/rotation = Quaternion(-0.20198742, 0.00543105, -0.03238732, 0.97883743)
-bones/33/rotation = Quaternion(-0.39286318, -0.56383, 0.08841817, 0.7210662)
-bones/34/rotation = Quaternion(5.9257917e-07, -7.7272875e-07, 0.8053561, 0.59279144)
-bones/35/rotation = Quaternion(0.11497863, -0.28939113, -0.1352484, 0.94060653)
-bones/36/rotation = Quaternion(9.716086e-07, -0.2859494, 1.3453324e-07, 0.9582448)
-bones/37/rotation = Quaternion(1.6597964e-07, -0.2887729, 8.969984e-08, 0.95739764)
-bones/38/rotation = Quaternion(1.1718371e-06, 0.5453781, -8.20996e-08, 0.83819014)
-bones/39/rotation = Quaternion(8.622724e-07, 0.28443763, 8.6611884e-08, 0.9586946)
 
 [node name="Brothel" type="Marker3D" parent="NavigationRegion3D" unique_id=1171616857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 13)
@@ -153,15 +118,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 13)
 
 [node name="BackWall" type="Marker3D" parent="NavigationRegion3D" unique_id=1258465942]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
-
-[node name="household8" parent="NavigationRegion3D/BackWall" unique_id=1195347513 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
-
-[node name="household9" parent="NavigationRegion3D/BackWall" unique_id=619044128 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
-
-[node name="household10" parent="NavigationRegion3D/BackWall" unique_id=1370172335 instance=ExtResource("3_fg6cw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 8)
 
 [node name="Channel" type="Marker3D" parent="NavigationRegion3D" unique_id=325262302]
 
@@ -173,14 +129,14 @@ mesh = SubResource("PlaneMesh_rdbjv")
 transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 60, -25, -10)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Channel2" unique_id=1699502442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6666746, 3.1000032, -18.000008)
 mesh = SubResource("PlaneMesh_rdbjv")
 
 [node name="LowerGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1868683136]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -32)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -64)
 
 [node name="PortalGateToOtherSide" parent="NavigationRegion3D/LowerGatehouse" unique_id=833977498 instance=ExtResource("4_f10ic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -47, 0.19999999, -59)
 
 [node name="Portal" parent="NavigationRegion3D/LowerGatehouse/PortalGateToOtherSide" index="1" unique_id=777238677]
 target_scene = "uid://cyiesrm1qu2pu"
@@ -188,16 +144,74 @@ target_spawn = &"FromLowerGatehouse"
 label_text = "To the other side of the ravine"
 
 [node name="FromOtherSideOfRavine" type="Marker3D" parent="NavigationRegion3D/LowerGatehouse" unique_id=1595386268]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.53855515, 0.099999964, 2.0522022)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -41, 0.5, -59)
+
+[node name="LowerG" parent="NavigationRegion3D/LowerGatehouse" unique_id=2145530726 instance=ExtResource("9_40jvm")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -21, -11, -116)
+
+[node name="backwall" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="0" unique_id=1290571130]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="broadgate" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="1" unique_id=712437556]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="floor" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="3" unique_id=625990229]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="framing-rocks" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="4" unique_id=1584437703]
+surface_material_override/0 = ExtResource("10_7ku2r")
+
+[node name="midwall" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="6" unique_id=1097580094]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="pathdown" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="7" unique_id=1016407504]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="pathout" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="8" unique_id=1607261810]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="pathup" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="9" unique_id=566569066]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="tallgate" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="10" unique_id=105520356]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="upperlevel" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="12" unique_id=1561603904]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="upperstruct" parent="NavigationRegion3D/LowerGatehouse/LowerG/R_lower-gatehouse" parent_id_path=PackedInt32Array(2145530726, 1442556547) index="13" unique_id=1936123568]
+surface_material_override/0 = ExtResource("6_1jip5")
 
 [node name="UpperGatehouse" type="Marker3D" parent="NavigationRegion3D" unique_id=1370451889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -13)
 
+[node name="level" parent="NavigationRegion3D/UpperGatehouse" unique_id=1749553906 instance=ExtResource("11_7ku2r")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 8.1, 0, 74.9)
+
+[node name="ArchOuter" parent="NavigationRegion3D/UpperGatehouse/level" index="0" unique_id=1543123516]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="BetweenRocksOuter" parent="NavigationRegion3D/UpperGatehouse/level" index="1" unique_id=362606130]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="InnerArchOuter" parent="NavigationRegion3D/UpperGatehouse/level" index="2" unique_id=1759352240]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="OuterWall2" parent="NavigationRegion3D/UpperGatehouse/level" index="3" unique_id=759343542]
+surface_material_override/0 = ExtResource("6_1jip5")
+
+[node name="OverRockOuter" parent="NavigationRegion3D/UpperGatehouse/level" index="4" unique_id=198067141]
+surface_material_override/0 = ExtResource("6_1jip5")
+
 [node name="BirthingPool" type="Marker3D" parent="NavigationRegion3D" unique_id=643076486]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 25)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/BirthingPool" unique_id=2048034628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1, 34)
 mesh = SubResource("CylinderMesh_rdbjv")
+
+[node name="level" parent="NavigationRegion3D" unique_id=858987113 instance=ExtResource("11_3bdk8")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, 58)
 
 [node name="EnemyCoordinator" type="Node" parent="." unique_id=1575834191]
 script = ExtResource("3_77cs5")
@@ -231,5 +245,8 @@ light_specular = 0.0
 sky_mode = 1
 
 [editable path="NavigationRegion3D/PlazaPortal/PortalGateToPlaza"]
+[editable path="NavigationRegion3D/PlazaPortal/level"]
 [editable path="NavigationRegion3D/Quartermaster/enemy"]
 [editable path="NavigationRegion3D/LowerGatehouse/PortalGateToOtherSide"]
+[editable path="NavigationRegion3D/LowerGatehouse/LowerG"]
+[editable path="NavigationRegion3D/UpperGatehouse/level"]
