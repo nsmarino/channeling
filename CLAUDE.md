@@ -724,6 +724,22 @@ rooted at the bottom unless `anchor_at_top`).
 - Headless reimport: `Godot --headless --import --path .` (touch the .glb first
   if its import settings didn't change).
 
+### Pale lines on UV seams (`vfx/uv_padding_import.gd`)
+
+White hairlines along a painted model's edges, seen from a distance or at a
+shallow angle, are the texture's blank background bleeding in through the
+mipmaps: Ucupaint bakes only a 5 px margin around each UV island, on near-white.
+Not SSAO, anti-aliasing or the dither.
+
+- **Fix per .glb**: Import dock › Import Script › `vfx/uv_padding_import.gd`,
+  Reimport. It fills everything outside the UV islands (albedo and emission) with
+  the nearest painted colour and stores that texture inside the imported model;
+  the extracted `.png` stays as exported. Survives re-exports.
+- Skips textures whose UVs leave the 0-1 square (tiling).
+- A .glb takes one import script, so a **wind-sway model can't also use this**:
+  rebake it in Ucupaint with a 32-64 px margin instead (double for 2048).
+- Compresses for desktop GPUs (S3TC) only.
+
 ### Trails (`Trail3D`, Godot 4.8+)
 
 Use the built-in `Trail3D` for new trails (the `GPUTrail` addon is only still used
