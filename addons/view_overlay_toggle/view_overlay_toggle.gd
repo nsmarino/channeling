@@ -8,8 +8,12 @@ extends EditorPlugin
 ## binding's menu items by emitting their `id_pressed` — the editor's own handler
 ## does the real toggle + checkmark. (There's no public API for grid/gizmo/etc.
 ## visibility, so driving the menus is the practical route.) Defaults:
-##   - Option(Alt)+Shift+Z → View Grid + View Gizmos
+##   - Comma (,)           → View Grid + View Gizmos
 ##   - Period (.)          → Lock View Rotation (tap to toggle)
+##   - Slash (/)           → Local View: show only the selected nodes, tap again
+##                           to show everything (local_view.gd; no menu involved)
+##   - Option(Alt)+Slash   → take the selected nodes out of Local View
+##   Both slash keys work, main keyboard and numpad.
 ##
 ## Setup:
 ##   1. Project > Project Settings > Plugins → enable "View Overlay Toggle".
@@ -25,25 +29,42 @@ extends EditorPlugin
 const OVERLAY_LABELS: Array[String] = ["View Grid", "View Gizmos"]
 const LOCK_LABELS: Array[String] = ["Lock View Rotation"]
 
+const LocalView: GDScript = preload("local_view.gd")
+
 # Built in _enter_tree: [{ "shortcut": Shortcut, "labels": Array[String],
 # "any_edge": bool }]. any_edge=false (normal) toggles on the press edge only. Set
 # it true only for lock keys like Caps Lock, whose pressed-state mirrors the lock
 # LED (there a press-only gate would fire on every other tap).
 var _bindings: Array = []
 
+var _local_view: LocalView = LocalView.new()
+var _local_view_toggle: Array[Shortcut] = []
+var _local_view_remove: Array[Shortcut] = []
+var _in_3d_editor: bool = true
+
 
 func _enter_tree() -> void:
 	_bindings = [
-		# Option(Alt) + Shift + Z → grid + gizmos.
-		{"shortcut": _make_shortcut(KEY_Z, true, true, false, false), "labels": OVERLAY_LABELS, "any_edge": false},
+		# Comma (,) → grid + gizmos.
+		{"shortcut": _make_shortcut(KEY_COMMA, false, false, false, false), "labels": OVERLAY_LABELS, "any_edge": false},
 		# Period (.) → lock view rotation. any_edge=false → fires on the press edge
 		# only, so each tap flips the state and it stays (a real toggle).
 		{"shortcut": _make_shortcut(KEY_PERIOD, false, false, false, false), "labels": LOCK_LABELS, "any_edge": false},
 	]
+	for key: Key in [KEY_SLASH, KEY_KP_DIVIDE]:
+		_local_view_toggle.append(_make_shortcut(key, false, false, false, false))
+		_local_view_remove.append(_make_shortcut(key, true, false, false, false))
+	scene_changed.connect(_on_scene_changed)
+	main_screen_changed.connect(_on_main_screen_changed)
 	add_tool_menu_item("Print 3D View Menu Items", _print_menu_items)
 
 
 func _exit_tree() -> void:
+	_local_view.exit()
+	_local_view_toggle.clear()
+	_local_view_remove.clear()
+	scene_changed.disconnect(_on_scene_changed)
+	main_screen_changed.disconnect(_on_main_screen_changed)
 	_bindings.clear()
 	remove_tool_menu_item("Print 3D View Menu Items")
 
@@ -60,6 +81,39 @@ func _make_shortcut(keycode: Key, alt: bool, shift: bool, ctrl: bool, meta: bool
 	var sc := Shortcut.new()
 	sc.events = [ev]
 	return sc
+
+
+## Local View's keys are read here, ahead of the rest of the editor, because the
+## Scene dock would otherwise take a typed "/" as a search. Text fields keep it.
+func _input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or event.is_echo() or not event.is_pressed() or not _in_3d_editor:
+		return
+	var focus: Control = get_viewport().gui_get_focus_owner()
+	if focus is LineEdit or focus is TextEdit:
+		return
+	var selected: Array[Node] = EditorInterface.get_selection().get_selected_nodes()
+	if _matches(_local_view_toggle, event):
+		_local_view.toggle(EditorInterface.get_edited_scene_root(), selected)
+	elif _matches(_local_view_remove, event):
+		if _local_view.is_active():
+			_local_view.remove(selected)
+			# Or their selection boxes would stay behind, outlining nothing.
+			EditorInterface.get_selection().clear()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _matches(shortcuts: Array[Shortcut], event: InputEvent) -> bool:
+	return shortcuts.any(func(sc: Shortcut) -> bool: return sc.matches_event(event))
+
+
+func _on_scene_changed(_root: Node) -> void:
+	_local_view.exit()
+
+
+func _on_main_screen_changed(screen: String) -> void:
+	_in_3d_editor = screen == "3D"
 
 
 func _shortcut_input(event: InputEvent) -> void:

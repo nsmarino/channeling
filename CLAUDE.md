@@ -779,6 +779,16 @@ one end under the body), `follow_facing`, `softness`, `opacity`.
   straight line. No `upper_fade`/`lower_fade`, which would erase it.
 - Assumes the parent's origin is at its feet.
 
+### Editor view shortcuts (`addons/view_overlay_toggle/`)
+
+3D-editor hotkeys: `,` toggles grid and gizmos, `.` locks view rotation,
+`/` is Blender's **Local View** (`local_view.gd`): only the selected nodes and
+their children show; `/` again restores, `Alt+/` takes the selection out. It hides
+through the RenderingServer, never the `visible` property, so nothing is saved
+into the scene. Lights stay on; it applies to every 3D viewport, ends when the
+scene tab changes, and can't hide a GridMap. If something seems to have vanished
+while its eye icon is on, press `/`.
+
 ### Curved-path authoring (`addons/nurbs_path/`)
 
 `NurbsPath3D` (a `Path3D` subclass) authored as a control polygon rather than
