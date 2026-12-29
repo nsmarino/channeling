@@ -55,3 +55,4 @@ lines = Array[String](["The spigot-spine is fully charged.", "The current from t
 metadata/_custom_type_script = "uid://bfi0epqsf3rut"
 
 [node name="basic" parent="." unique_id=485888410 instance=ExtResource("2_wh8cb")]
+visible = false

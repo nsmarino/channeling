@@ -57,3 +57,4 @@ lines = Array[String](["The left waystone of the broken waterway, with a functio
 metadata/_custom_type_script = "uid://bfi0epqsf3rut"
 
 [node name="basic" parent="." unique_id=485888410 instance=ExtResource("5_2xurl")]
+visible = false

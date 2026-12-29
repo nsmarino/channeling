@@ -11,7 +11,8 @@ extends EditorPlugin
 ##   - Comma (,)           → View Grid + View Gizmos
 ##   - Period (.)          → Lock View Rotation (tap to toggle)
 ##   - Slash (/)           → Local View: show only the selected nodes, tap again
-##                           to show everything (local_view.gd; no menu involved)
+##                           to show everything (local_view.gd). Also frames them
+##                           in the viewport under the mouse (FRAME_LABELS)
 ##   - Option(Alt)+Slash   → take the selected nodes out of Local View
 ##   Both slash keys work, main keyboard and numpad.
 ##
@@ -28,6 +29,10 @@ extends EditorPlugin
 ## transform manipulator.)
 const OVERLAY_LABELS: Array[String] = ["View Grid", "View Gizmos"]
 const LOCK_LABELS: Array[String] = ["Lock View Rotation"]
+## Fired in one viewport on entering Local View. "Focus Selection" (F) would only
+## go to the node's origin, which can be inside a large model; this one also zooms
+## to fit. Empty the list to leave the camera alone.
+const FRAME_LABELS: Array[String] = ["Focus and Frame Selection"]
 
 const LocalView: GDScript = preload("local_view.gd")
 
@@ -94,6 +99,8 @@ func _input(event: InputEvent) -> void:
 	var selected: Array[Node] = EditorInterface.get_selection().get_selected_nodes()
 	if _matches(_local_view_toggle, event):
 		_local_view.toggle(EditorInterface.get_edited_scene_root(), selected)
+		if _local_view.is_active():
+			_frame_selection(get_viewport().get_mouse_position())
 	elif _matches(_local_view_remove, event):
 		if _local_view.is_active():
 			_local_view.remove(selected)
@@ -102,6 +109,27 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+## Frames the selection in the 3D viewport under [param mouse], or in the first
+## one showing when the mouse is elsewhere (the Scene dock, say). Not in all of
+## them: a split layout may be holding another angle on purpose.
+func _frame_selection(mouse: Vector2) -> void:
+	var target: Control = null
+	for i: int in 4:
+		var view: Control = EditorInterface.get_editor_viewport_3d(i).get_parent() as Control
+		if view == null or not view.is_visible_in_tree():
+			continue
+		if view.get_global_rect().has_point(mouse):
+			target = view
+			break
+		if target == null:
+			target = view
+	if target == null:
+		return
+	# The container's parent holds that viewport's own View menu.
+	for label: String in FRAME_LABELS:
+		_toggle_all_matching(target.get_parent(), label)
 
 
 func _matches(shortcuts: Array[Shortcut], event: InputEvent) -> bool:
