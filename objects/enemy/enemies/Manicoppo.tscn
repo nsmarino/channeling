@@ -5,8 +5,8 @@
 [ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="3_wander"]
 [ext_resource type="Resource" path="res://resources/creatures/manicoppo.tres" id="4_profile"]
 [ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="5_bark"]
-[ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="8_orbit"]
 [ext_resource type="PackedScene" path="res://objects/enemy/weapons/Halberd.tscn" id="8_halberd"]
+[ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="8_orbit"]
 [ext_resource type="Script" uid="uid://bk80pv5rtoawc" path="res://objects/enemy/actions/attack_combo_action.gd" id="9_combo"]
 [ext_resource type="Script" uid="uid://c3xmq7hjdw2vb" path="res://objects/enemy/actions/zigzag_twirl_action.gd" id="10_twirl"]
 [ext_resource type="Script" uid="uid://dr6ln8fys4kxe" path="res://objects/enemy/actions/retreat_action.gd" id="11_retreat"]
@@ -26,8 +26,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
 
 [node name="Manicoppo" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
-max_hp = 5
 profile = ExtResource("4_profile")
+max_hp = 5
 
 [node name="HitBox" parent="." index="0" unique_id=220957451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -59,8 +59,8 @@ timeout = 20.0
 [node name="ZigzagTwirl" type="Node3D" parent="Actions/AttackCombo" index="0" unique_id=588432485 node_paths=PackedStringArray("weapon_trails")]
 script = ExtResource("10_twirl")
 damage = 1
-speed = 6.0
 weapon_trails = [NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/Halberd/Mesh/TwirlTrail"), NodePath("../../../manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D/Halberd/Mesh/TwirlTrailTip")]
+speed = 6.0
 chance = 0.7
 
 [node name="Retreat" type="Node3D" parent="Actions/AttackCombo" index="1" unique_id=492881008]
@@ -165,22 +165,22 @@ bones/88/position = Vector3(-9.105638e-08, -0.5123129, 0.57645375)
 bone_name = "Hand.R"
 bone_idx = 23
 
-[node name="Halberd" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("8_halberd")]
+[node name="Halberd" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" unique_id=862821766 instance=ExtResource("8_halberd")]
 
 [node name="AnimationPlayer" parent="manicoppo-for-export" index="1" unique_id=18898988]
 autoplay = &"Idle1"
 
-[node name="LocomotionAnimator" parent="." unique_id=1500000032]
+[node name="LockOnTargetComponent" parent="." index="11" unique_id=2110957130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="HealthPips" parent="." index="13" unique_id=26479678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0461907, 0)
+
+[node name="LocomotionAnimator" parent="." index="14" unique_id=1500000032]
 move_animation = &"LeanForward"
 idle_animation = &"Idle1"
 
-[node name="LockOnTargetComponent" parent="." index="12" unique_id=2110957130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-
-[node name="HealthPips" parent="." index="14" unique_id=26479678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0461907, 0)
-
-[node name="BlobShadow" parent="." unique_id=971003805]
+[node name="BlobShadow" parent="." index="15" unique_id=971003805]
 size = Vector3(2.2, 2, 2.6)
 texture_albedo = SubResource("GradientTexture2D_wawy1")
 modulate = Color(0, 0, 0, 0.7)

@@ -327,6 +327,12 @@ so a breakable prop doesn't drive the enemy HUD channel), `_label()`,
 virtual for what waking up looks like. In `BUMP` mode the first hit wakes the
 creature (and still deals its damage) — that is what lets something disguise itself.
 
+**Idle movement** is set on the enemy's root: `idle_movement` (a
+`MovementPattern`; empty = the creature's own, `stand_still.tres` = guard its
+spot) and `patrol_path` (a Path3D in the level). Don't turn on Editable Children
+for enemies in a level: it once reset the Manicoppos' collision shapes. See
+`docs/enemy-prototyping.md` › Idle movement.
+
 **`CreatureProfile`** (`resources/creatures/creature_profile.gd`, one `.tres` per
 creature, e.g. `manicoppo.tres`) — what a kind of creature *is*, shareable across
 scenes (the Manicoppo variants). Holds only `display_name` for now (log labels).
@@ -385,8 +391,11 @@ at the floor). With it, it lands exactly where Blender shows it.
 Blender as two exports: a mesh glb per variant (`M_spear.glb`, no animations)
 and one armature-only `manicoppo-anims.glb` holding every action, imported
 **as an Animation Library** (Import Rest as RESET on; loop modes for
-Idle1/LeanForward set in its import). New clip = new Blender action, re-export
-the anims glb. The variant scene owns its **own `AnimationPlayer`** (a child of
+Idle1/LeanForward set in its import). All actions live in one Blender
+file, `characters/manicoppo/manicoppo-anims.blend`, the only one that exports the
+anims glb (its export settings are saved in it); the variant `.blend`s export
+mesh and materials only — their old actions are just for testing weights. New
+clip = new action there, re-export. The variant scene owns its **own `AnimationPlayer`** (a child of
 the enemy, not the one inside a glb) with `root_node` on the model and that
 library as `""`; point `EnemyBrain` and `LocomotionAnimator` at it.
 `SpearMani.tscn` is the worked example, and also sets `root_motion_track` for

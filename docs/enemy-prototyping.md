@@ -216,13 +216,34 @@ slam epicentre — as children you drag in the viewport.
 
 | Component | Role | Watch out for |
 |---|---|---|
-| **`MovementComponent`** | **single writer** of velocity + rotation | `spin_speed_deg` only applies on frames where nothing else claimed facing — an aiming action pauses the spin. `face_player` beats `face_travel_direction`. A null `pattern` = stationary but still aiming. |
+| **`MovementComponent`** | **single writer** of velocity + rotation | `spin_speed_deg` only applies on frames where nothing else claimed facing — an aiming action pauses the spin. `face_player` beats `face_travel_direction`. A null `pattern` = stationary but still aiming. `pattern` is only **idle** behaviour; per placed enemy, set `idle_movement` / `patrol_path` on the root (see Idle movement). |
 | **`EnemyBrain`** | FSM + action scheduler | `can_chase`, `combat_range`, `range_hysteresis`. `debug_log` defaults **on** — that's the state/action trace you'll read while testing. |
 | **`PerceptionComponent`** | vision cone, sticky loss | `require_line_of_sight` is why a creature behind a wall never wakes; pair with a `TriggerRegion`. `view_angle_deg` is the **full** cone, not half. |
 | **`MeleeHitbox`** (`AttackBox`) | brain-opened strike window | **Reach lives in the CollisionShape3D**, not in any script. Set `hit_cooldown` above the window length for "once per swing". Detects **bodies**. |
 | **`HitBox`** | receives hits → host `take_damage` | `override_damage` makes a fixed-value weak point. An enemy can carry **several** for weak points/armour. Must sit on layer 3 `hurtbox`. |
 | **`DropComponent`** | loot | `death_min/max` vs `bump_chance` are different mechanics — death loot vs shaken loose off a survived hit. |
 | **`HitReactComponent`** | flash + shake + bursts | Auto-connects to the host's `hit`; **zero wiring**. Needs `mesh_root_path` if the first `MeshInstance3D` isn't the right one. |
+
+### Idle movement
+
+What a creature does before it notices the player and after losing them: a
+`MovementPattern` (`objects/enemy/movement/`), outranked by knockback and by
+anything the brain drives. The creature scene's `MovementComponent.pattern` is the
+default; **override it per placed enemy on the enemy's root** (Idle group), so
+levels never need Editable Children:
+
+- **`idle_movement`** — empty = the creature's own. `stand_still.tres`
+  (`HoldPostMovement`) guards the spot and facing it was placed with, and walks
+  back after a fight.
+- **`patrol_path`** — a Path3D in the level; setting it is enough
+  (`patrol.tres`, `PatrolMovement`). An open path is walked there and back with a
+  pause at each end, a closed one round and round. Several enemies can share a
+  path. Draw it on the navmesh; it warns if it strays. For another speed or pause,
+  give `idle_movement` its own PatrolMovement. Example: ruin-plaza's Manicoppo.
+- `NavWanderMovement` wanders within `wander_radius` of home (`stay_near_home`).
+
+"Home" is `Enemy.home_transform`, taken as it activates. A pattern that remembers
+anything overrides `keeps_state()`, which gives each creature its own copy.
 
 ### Moderate use
 
@@ -241,8 +262,7 @@ slam epicentre — as children you drag in the viewport.
 ### Legacy / unused — check before reaching for them
 
 `WeaponComponent` (removed from `BaseEnemy`; no current user), `TurretEmitter`,
-`AnimationDriver`, `ContactDamage`, `BobMovement`, `CurveFollowMovement`,
-`StrafeMovement`. Kept because the *concepts*
+`AnimationDriver`, `ContactDamage`. Kept because the *concepts*
 are reusable; none is on a live creature.
 
 ### The ones with the most edge cases

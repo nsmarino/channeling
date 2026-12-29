@@ -15,8 +15,11 @@ class_name NavWanderMovement
 
 ## Movement speed (world units/sec).
 @export var speed: float = 3.0
-## Radius around its current spot within which new destinations are picked.
+## Radius within which new destinations are picked.
 @export var wander_radius: float = 20.0
+## Pick destinations around where it was placed, so it keeps to its patch and
+## strolls back after a fight. Off = around wherever it is now, so it drifts.
+@export var stay_near_home: bool = true
 ## Name of the NavigationAgent3D child on the enemy.
 @export var agent_node_name: StringName = &"NavigationAgent3D"
 
@@ -43,11 +46,12 @@ func compute_velocity(enemy: Node3D, _player: Node3D, _time_active: float, _delt
 	return to_next.normalized() * speed
 
 
-## Random point in a disc around the enemy, snapped onto the navmesh so it's
+## Random point in a disc around its home (or itself), snapped onto the navmesh so it's
 ## always reachable.
 func _pick_destination(enemy: Node3D, agent: NavigationAgent3D, map: RID) -> void:
 	var angle: float = randf() * TAU
 	# sqrt keeps samples uniform across the disc instead of clumping at the centre.
 	var dist: float = sqrt(randf()) * wander_radius
-	var candidate: Vector3 = enemy.global_position + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
+	var centre: Vector3 = _home_of(enemy).origin if stay_near_home else enemy.global_position
+	var candidate: Vector3 = centre + Vector3(cos(angle) * dist, 0.0, sin(angle) * dist)
 	agent.target_position = NavigationServer3D.map_get_closest_point(map, candidate)

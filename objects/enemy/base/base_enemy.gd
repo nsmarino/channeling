@@ -72,6 +72,23 @@ enum Activation { DISTANCE, BUMP, MANUAL }
 ## A NodePath is resolved explicitly below and behaves identically either way.
 @export_node_path("Node") var coordinator_path: NodePath
 
+@export_group("Idle")
+## What this one does before it notices the player, and after losing them. Empty =
+## the creature's own (set on its MovementComponent). `stand_still.tres` makes it
+## guard its spot; the options are in `objects/enemy/movement/`.
+@export var idle_movement: MovementPattern
+## A Path3D in the level to patrol. Setting this is enough: it wins over the
+## creature's own idle. For another speed or pause, also give `idle_movement` a
+## PatrolMovement.
+@export_node_path("Path3D") var patrol_path: NodePath
+@export_group("")
+
+const DEFAULT_PATROL: MovementPattern = preload("res://objects/enemy/movement/patrol.tres")
+
+## Position and facing when it woke up — for a placed enemy, where it was placed.
+## Wanderers keep near it and guards return to it.
+var home_transform: Transform3D = Transform3D.IDENTITY
+
 ## Resolved from `coordinator_path` on ready. Null means this creature fights alone.
 var coordinator: Node = null
 
@@ -111,11 +128,26 @@ func _ready() -> void:
 	# Components are reachable now; wire them with the resolved player ref.
 	if _movement:
 		_movement.setup(_player)
+		_movement.set_pattern(_choose_idle_movement())
 	if _weapon:
 		_weapon.setup(_player)
 
 	if debug_log:
 		print("[%s] Spawned (HP %d/%d), waiting to activate within %.0fu." % [_label(), hp, max_hp, activation_distance])
+
+
+## The Path3D this enemy patrols, or null.
+func get_patrol_path() -> Path3D:
+	return get_node_or_null(patrol_path) as Path3D if patrol_path != NodePath() else null
+
+
+func _choose_idle_movement() -> MovementPattern:
+	if patrol_path != NodePath():
+		if get_patrol_path() == null:
+			push_warning("[%s] patrol_path '%s' isn't a Path3D." % [_label(), String(patrol_path)])
+		else:
+			return idle_movement if idle_movement is PatrolMovement else DEFAULT_PATROL
+	return idle_movement if idle_movement else _movement.pattern
 
 
 func _physics_process(_delta: float) -> void:
@@ -144,6 +176,7 @@ func activate() -> void:
 	if state != State.INACTIVE:
 		return
 	state = State.ACTIVE
+	home_transform = global_transform
 	_dispatch_active(true)
 	_on_activated()
 	if debug_log:

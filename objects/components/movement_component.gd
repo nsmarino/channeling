@@ -4,7 +4,9 @@ class_name MovementComponent
 ## Drives the owning CharacterBody3D enemy using a pluggable MovementPattern
 ## resource. The host enables/disables it via the Component set_active() lifecycle.
 
-## The movement behavior. Swap in the Inspector to change how the enemy flies.
+## What the creature does when nothing else is steering it. This is the creature's
+## default; to change it for one placed enemy, use `idle_movement` or `patrol_path`
+## on the enemy's root instead of Editable Children.
 @export var pattern: MovementPattern
 ## Optional explicit body to move; defaults to the parent CharacterBody3D.
 @export var body_path: NodePath
@@ -77,6 +79,14 @@ func _setup() -> void:
 
 func setup(player: Node3D) -> void:
 	_player = player
+
+
+## Swap the pattern. One that remembers things gets a copy of its own, since the
+## resource is shared by every creature using it.
+func set_pattern(new_pattern: MovementPattern) -> void:
+	pattern = new_pattern
+	if pattern and pattern.keeps_state():
+		pattern = pattern.duplicate() as MovementPattern
 
 
 func on_activate() -> void:

@@ -2,7 +2,8 @@ extends Destructible
 class_name TurretProjectile
 
 ## A destructible projectile launched by a StationaryTurret. It follows a Curve2D
-## owned by its emitter (via CurveFollowMovement on a MovementComponent child) and
+## owned by its emitter (the MovementPattern that traced it was deleted with the
+## on-rails enemies; write a new one to use this again) and
 ## damages the player on contact (via a ContactDamage child). The player can shoot
 ## it down — that's the point of basing it on Destructible rather than the
 ## plain BaseProjectile.
@@ -14,7 +15,7 @@ class_name TurretProjectile
 ## Seconds before the projectile frees itself if it isn't shot or consumed first.
 @export var life_time: float = 4.0
 
-# Read by CurveFollowMovement each frame (duck-typed via enemy.get(...)).
+# For the pattern that traces the curve.
 var follow_curve: Curve2D = null
 var curve_base_transform: Transform3D = Transform3D.IDENTITY
 var advance_speed: float = 20.0

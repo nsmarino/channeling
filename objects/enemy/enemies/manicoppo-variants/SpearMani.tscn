@@ -38,6 +38,8 @@ metadata/_custom_type_script = "uid://dyw7kr3msfq1n"
 
 [node name="StabLunge" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="1" unique_id=986150111]
 script = ExtResource("6_lunge")
+hit_window_start = 0.47
+hit_window_end = 0.61
 max_range = 8.0
 cooldown = 1.0
 committed = true
