@@ -200,7 +200,7 @@ func _rebound() -> void:
 		return
 	var impulse: Vector3 = -_direction * player_knockback_force \
 		+ Vector3.UP * player_knockback_up
-	body.call("apply_knockback", impulse, player_knockback_duration)
+	body.call("apply_knockback", impulse, player_knockback_duration, &"attack")
 
 
 ## Where the dash goes: the held movement direction mapped through the camera, or

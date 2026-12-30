@@ -259,4 +259,4 @@ func _bounce_player_off(nearest: Node3D, origin: Vector3) -> void:
 		back = _start_basis * Vector3.BACK
 		back.y = 0.0
 	var impulse := back.normalized() * player_knockback_force + Vector3.UP * player_knockback_up
-	body.call("apply_knockback", impulse, player_knockback_duration)
+	body.call("apply_knockback", impulse, player_knockback_duration, &"attack")

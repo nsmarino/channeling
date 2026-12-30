@@ -93,6 +93,8 @@ enum CameraTransition { BLEND, FADE, CUT }
 @export var letterbox: bool = false
 ## Bar height for this interaction (-1 = the Cinematic default).
 @export var letterbox_height: float = -1.0
+## Hide the HUD (health, abilities, key items) for the duration. Dialogue still shows.
+@export var hide_hud: bool = false
 ## Hand the player's body over for the duration (Player.begin_scripted_move), so
 ## an ActorDriver can walk it along a path like any other actor. Without this the
 ## frozen player still applies its own gravity and drift, and fights the driver.
@@ -207,6 +209,8 @@ func start() -> void:
 	Events.interaction_started.emit(self)
 	if letterbox:
 		Cinematic.show_bars(letterbox_height)
+	if hide_hud:
+		Cinematic.hide_hud(self)
 	if puppet_player:
 		_claim_puppet()
 
@@ -240,6 +244,7 @@ func start() -> void:
 			await _return_camera(0.0)
 		_:
 			await _return_camera(camera_return_blend)
+	Cinematic.show_hud(self)
 	if letterbox and camera_return != CameraTransition.FADE:
 		await Cinematic.hide_bars().finished
 	if not once_flag.is_empty():
@@ -373,6 +378,7 @@ func _fade_return() -> void:
 		return
 	await Cinematic.fade_out(camera_return_fade).finished
 	await _return_camera(0.0)
+	Cinematic.show_hud(self, 0.0)
 	if letterbox:
 		Cinematic.hide_bars(0.0)
 	if camera_return_fade_hold > 0.0:

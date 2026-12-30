@@ -304,6 +304,9 @@ func _resolve_player() -> Node3D:
 func _is_alerted() -> bool:
 	if not is_instance_valid(_player):
 		return false
+	# Nobody fights a corpse. A swing already committed still finishes.
+	if _player.has_method("is_dead") and bool(_player.call("is_dead")):
+		return false
 	if _sees_player():
 		return true
 	if _region_occupied():

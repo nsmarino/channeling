@@ -93,6 +93,12 @@ func _setup() -> void:
 func _physics_process(delta: float) -> void:
 	_time += delta
 
+	# Fallen: settle level and hold still, so the pose lies flat on the ground.
+	if _body.has_method("is_dead") and bool(_body.call("is_dead")):
+		_apply_lean(Vector3.ZERO, 0.0, false, delta)
+		_apply_bob(idle_speed)
+		return
+
 	var flat: Vector3 = Vector3(_body.velocity.x, 0.0, _body.velocity.z)
 	var speed: float = flat.length()
 	var dashing: bool = _dash != null and _dash.has_method("is_busy") \

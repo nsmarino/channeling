@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://3a5vsm8dbex" path="res://assets/models/bluff/triangle-rock.glb" id="27_qvp6g"]
 [ext_resource type="PackedScene" uid="uid://swn0ih2hmidy" path="res://assets/models/bluff/bluff-wall.glb" id="28_ptr78"]
 [ext_resource type="PackedScene" uid="uid://cyamm3b4io1tm" path="res://assets/models/decor/debris.glb" id="30_0op3f"]
+[ext_resource type="PackedScene" path="res://objects/cutscene/RespawnCutscene.tscn" id="30_respawn"]
 [ext_resource type="PackedScene" uid="uid://bn61smkgiqtjy" path="res://assets/models/household/brazier.glb" id="31_vtaqc"]
 [ext_resource type="PackedScene" uid="uid://diyepnp2bueup" path="res://assets/models/household/steamer-pot.glb" id="32_tktga"]
 [ext_resource type="PackedScene" uid="uid://bixw8clabcxm5" path="res://assets/models/household/cross-shrine.glb" id="33_23js4"]
@@ -226,6 +227,9 @@ mesh = SubResource("CylinderMesh_rdbjv")
 [node name="RespawnAfterDeath" type="Marker3D" parent="NavigationRegion3D/BirthingPool" unique_id=93810036]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 33)
 gizmo_extents = 1.0
+
+[node name="RespawnCutscene" parent="NavigationRegion3D/BirthingPool/RespawnAfterDeath" unique_id=609046274 instance=ExtResource("30_respawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.75, 0)
 
 [node name="pool-base" parent="NavigationRegion3D/BirthingPool" unique_id=1958432385 instance=ExtResource("18_eiemj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.4, 32)
@@ -449,6 +453,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23, 0, 16)
 transform = Transform3D(0.6, 0, 0, 0, 0.59771687, 0.05229344, 0, -0.05229344, 0.59771687, 0, -1, -3.3)
 
 [editable path="NavigationRegion3D/LowerGatehouse/PortalGateToOtherSide"]
+[editable path="NavigationRegion3D/BirthingPool/RespawnAfterDeath/RespawnCutscene"]
 [editable path="NavigationRegion3D/BirthingPool/pool-base/enemy"]
 [editable path="NavigationRegion3D/BirthingPool/enemy"]
 [editable path="NavigationRegion3D/OuterWall/PlazaPath/PortalGateToPlaza"]

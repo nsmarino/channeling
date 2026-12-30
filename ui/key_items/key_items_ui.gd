@@ -55,6 +55,7 @@ var _caption_tween: Tween
 
 
 func _ready() -> void:
+	add_to_group(&"hud_layer")  # Cinematic.hide_hud() hides these
 	_set_vignette(0.0)
 	_caption.modulate.a = 0.0
 	for item: KeyItem in Inventory.get_items():

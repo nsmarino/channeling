@@ -23,6 +23,14 @@ extends Node3D
 ## Seconds to fade back in on the new location.
 @export var travel_fade_in: float = 0.4
 
+@export_group("Respawn")
+## Where the player comes back after dying, from any location. Empty = the spawn
+## they last came in by. The restart button and falling off the map don't use it.
+@export_file("*.tscn") var respawn_scene: String = "res://levels/locations/sorrow-pool.tscn"
+## Node to come back at in that scene. A RespawnCutscene in the scene plays on
+## arrival; without one the screen just fades in.
+@export var respawn_spawn: StringName = &"RespawnAfterDeath"
+
 var location: Node3D = null
 # A portal trip is in progress (fading / swapping). Ignores further travel calls.
 var _traveling: bool = false
@@ -43,6 +51,8 @@ func _ready() -> void:
 		_default_music = _music_player.stream
 	if _ambience_player:
 		_default_ambience = _ambience_player.stream
+	GameManager.respawn_scene = respawn_scene
+	GameManager.respawn_spawn = respawn_spawn
 	var scene: PackedScene = _override_scene()
 	if not scene:
 		scene = active_scene
@@ -169,6 +179,17 @@ func _register_with_game_manager() -> void:
 		GameManager.register_navigator(player)
 	if location:
 		GameManager.register_overworld(location)
+	if GameManager.take_respawn():
+		_play_respawn(player as CharacterBody3D)
+
+
+## Bring the player back after a death. The screen is black when this starts.
+func _play_respawn(player: CharacterBody3D) -> void:
+	var cutscene := get_tree().get_first_node_in_group(&"respawn_cutscene") as RespawnCutscene
+	if cutscene and player:
+		cutscene.play(player)
+	else:
+		Cinematic.fade_in()
 
 
 ## Move the player to the spawn called `spawn_name`, falling back to the default

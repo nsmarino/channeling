@@ -80,6 +80,8 @@ func _physics_process(_delta: float) -> void:
 	# frozen with nobody to release them — so don't travel mid-move.
 	if player.has_method("is_scripted_move_claimed") and bool(player.call("is_scripted_move_claimed")):
 		return
+	if player.has_method("is_dead") and bool(player.call("is_dead")):
+		return
 	_travel()
 
 

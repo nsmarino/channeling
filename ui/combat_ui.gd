@@ -122,6 +122,7 @@ var _watched_abilities: Array[PlayerAbility] = []
 
 
 func _ready() -> void:
+	add_to_group(&"hud_layer")  # Cinematic.hide_hud() hides these
 	_player = get_tree().get_first_node_in_group("player")
 	crosshair.visible = true
 	power_row.add_theme_constant_override(&"separation", pip_spacing)

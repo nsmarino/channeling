@@ -50,6 +50,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Dead: let go, so the camera is free to look around.
+	if host and host.has_method("is_dead") and bool(host.call("is_dead")):
+		_target = null
+		_eligible.clear()
+		return
 	_switch_timer = maxf(0.0, _switch_timer - delta)
 	_eligible = _gather_eligible()
 

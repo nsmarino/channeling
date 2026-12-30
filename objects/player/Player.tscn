@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bh3wq7xmnvk4t" path="res://objects/components/heal_ability.gd" id="10_heal"]
 [ext_resource type="Script" uid="uid://c2b1lscr5l8kc" path="res://objects/components/blob_shadow.gd" id="20_blobshadow"]
 [ext_resource type="Script" uid="uid://csg7qwjopw3c2" path="res://objects/components/camera_feel.gd" id="21_camerafeel"]
+[ext_resource type="Script" uid="uid://csjsqodh0qwqg" path="res://objects/components/player_animator.gd" id="22_animator"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.4
@@ -59,9 +60,6 @@ visible = false
 [node name="WeaponSocket" type="Node3D" parent="Model" unique_id=1659372612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6123047, 0.9638977, -1.3920898)
 
-[node name="AuxScene" parent="Model" unique_id=249640567 instance=ExtResource("4_ijwuf")]
-transform = Transform3D(0.00045858911, 0.0009989082, -0.0027913938, -0.0006268774, -0.0027280557, -0.0010792302, -0.0028977096, 0.0007482617, -0.00020828785, 0.2627174, 0.86367345, 0.06304807)
-
 [node name="dq-hero-dark" parent="Model" unique_id=1968691563 instance=ExtResource("4_iy4hj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 visible = false
@@ -101,6 +99,15 @@ bones/30/rotation = Quaternion(1.06443785e-07, 0.18470517, -4.042364e-08, 0.9827
 
 [node name="AnimationPlayer" parent="Model/eu" index="1" unique_id=2098913449]
 autoplay = &"Idle"
+
+[node name="HalberdSocket" type="BoneAttachment3D" parent="Model"]
+bone_name = "RightHand"
+bone_idx = 28
+use_external_skeleton = true
+external_skeleton = NodePath("../eu/root/Skeleton3D")
+
+[node name="AuxScene" parent="Model/HalberdSocket" unique_id=249640567 instance=ExtResource("4_ijwuf")]
+transform = Transform3D(-0.0006882488, 0.0023743797, -0.0016995983, 0.0023235218, 0.0015028984, 0.0011586807, 0.0017684908, -0.0010505309, -0.0021837638, 0.061792955, 0.038523972, -0.10948604)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1118956827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -144,6 +151,7 @@ aim_vertical = true
 
 [node name="DashAbility" type="Node" parent="." unique_id=1931096486]
 script = ExtResource("8_dash")
+face_dash_direction = true
 input_action = &"dash"
 energy_cost = 15.0
 usable_in_air = false
@@ -157,6 +165,7 @@ mesh_root_path = NodePath("../Model")
 
 [node name="ModelSway" type="Node" parent="." unique_id=618335865]
 script = ExtResource("9_sway")
+dash_lean_degrees = 8.0
 
 [node name="HealAbility" type="Node" parent="." unique_id=1276619008]
 script = ExtResource("10_heal")
@@ -188,5 +197,8 @@ script = ExtResource("21_camerafeel")
 punch_distance = 1.5
 punch_out_time = 1.0
 punch_overshoot = 0.3
+
+[node name="PlayerAnimator" type="Node" parent="."]
+script = ExtResource("22_animator")
 
 [editable path="Model/eu"]

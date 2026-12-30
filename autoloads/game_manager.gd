@@ -30,6 +30,17 @@ var overworld_lighting: Node = null
 
 # Guards against re-triggering a restart while the scene is reloading.
 var _restart_pending: bool = false
+# Bumped by every death and restart, so a death's wait can tell it was overtaken
+# (the restart button, falling off the map) and must not restart a second time.
+var _death_id: int = 0
+# This restart follows a death: the screen is black until Main brings the new
+# player back (see take_respawn()).
+var _respawn_pending: bool = false
+
+## Where a death sends the player, set by Main from its Respawn exports. An empty
+## scene means "restart where you last came in", like the restart button.
+var respawn_scene: String = ""
+var respawn_spawn: StringName = &""
 
 # Play From Here override, held for the whole session (see _consume_spawn_override).
 var _spawn_override: Vector3 = Vector3.ZERO
@@ -53,7 +64,7 @@ func _ready() -> void:
 	print("[GameManager] Initialized")
 	default_fall_limit_y = fall_limit_y
 	_consume_spawn_override()
-	Events.player_killed.connect(restart_level)
+	Events.player_killed.connect(_on_player_killed)
 
 
 ## Pick up a Play From Here point, if the editor plugin left one.
@@ -91,15 +102,46 @@ func _process(_delta: float) -> void:
 		restart_level()
 
 
+## Let the player lie there, fade out, then restart. Waits on timers rather than on
+## the fade's tween: a portal trip can replace that tween, and `finished` would
+## then never come.
+func _on_player_killed() -> void:
+	var hold: float = 0.0
+	var fade: float = 0.0
+	if is_instance_valid(navigator):
+		hold = float(navigator.get("death_hold"))
+		fade = minf(float(navigator.get("death_fade")), hold)
+	_death_id += 1
+	var id: int = _death_id
+	await get_tree().create_timer(hold - fade, false).timeout
+	if id != _death_id:
+		return
+	if fade > 0.0:
+		Cinematic.fade_out(fade)
+		await get_tree().create_timer(fade, false).timeout
+		if id != _death_id:
+			return
+	restart_level()
+
+
 ## Reload the current scene from scratch. Safe to call from multiple sources in
 ## the same frame — only the first call in a reload cycle takes effect. The reload
 ## is deferred so it's safe to trigger from inside a physics callback (e.g. a
 ## projectile's body_entered killing the player), which otherwise errors on
 ## removing CollisionObject nodes mid-callback.
+##
+## If the player is dead, whatever triggered this (the wait running out, or the
+## restart button skipping it), they come back at the respawn point instead.
 func restart_level() -> void:
 	if _restart_pending:
 		return
 	_restart_pending = true
+	_death_id += 1
+	if is_instance_valid(navigator) and bool(navigator.call("is_dead")):
+		_respawn_pending = true
+		Cinematic.cut_to_black()
+		if not respawn_scene.is_empty():
+			record_travel(respawn_scene, respawn_spawn)
 	navigator = null
 	get_tree().call_deferred(&"reload_current_scene")
 
@@ -112,6 +154,13 @@ func register_navigator(nav: CharacterBody3D) -> void:
 		nav.global_position = _spawn_override
 		nav.velocity = Vector3.ZERO
 	print("[GameManager] Navigator registered: %s" % nav.name)
+
+
+## True once after a death's restart. Whoever takes it must fade the screen back in.
+func take_respawn() -> bool:
+	var pending: bool = _respawn_pending
+	_respawn_pending = false
+	return pending
 
 
 ## Remember a portal trip so a restart returns to it. Supersedes any Play From

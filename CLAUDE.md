@@ -10,6 +10,9 @@ CSG blockout level dressed with enemies, breakables and interactables, tuned by
 playing, ahead of any mise-en-scène work (textures, lighting, Blender models).
 
 Combat is **bump-based** — you damage things by running into them — not shooting.
+A bump needs the player moving *toward* the target (`BumpCombat` ›
+`max_bump_angle`) and not being thrown by a hit, so an enemy's lunge never damages
+the enemy.
 A player rifle/weapon system still exists in the tree but is not the direction;
 treat it as legacy unless asked.
 
@@ -58,7 +61,7 @@ It covers the action system, the component map, testing practice and the traps.
     and `key-items/` (pickup scenes such as `SmolderingEmber`; see Key items).
   - `level/` — `TriggerRegion`, `Portal`, level-authoring pieces.
   - `cutscene/` — `ExampleCutscene` and `IntroCutscene` (Interactions; see
-    below), `ActorDriver`, `LookAtTarget`.
+    below), `RespawnCutscene` (see Player › Respawn), `ActorDriver`, `LookAtTarget`.
   - `pickups/`, `weapons/`.
 - **`autoloads/`** — `Events`, `GameManager`, `Cinematic`, `Inventory`.
   `mcp_interaction_server.gd` is injected per-run by the MCP tool, not a project
@@ -137,7 +140,10 @@ the rebuild and copy what it wrote.
   story `flags` (`set_flag` / `has_flag`).
 - **`Cinematic`** — the letterbox bars and a full-screen fade (`fade_out()` /
   `fade_in()` / `clear_fade()`, drawn over the bars). `show_bars()` / `hide_bars()` move only
-  the bars (what interactions use); `begin()` / `end()` also emit the
+  the bars (what interactions use); `hide_hud(self)` / `show_hud(self)` fade the
+  HUD (every CanvasLayer in the `hud_layer` group: CombatUI, KeyItemsUI; dialogue,
+  prompts and portal labels stay). Claims are per owner and end when the owner
+  leaves the tree. On an Interaction, tick `hide_hud`. `begin()` / `end()` also emit the
   `cutscene_started` / `cutscene_finished` freeze, for code that wants both.
 - **`Inventory`** — the player's key items for the session (`add` / `remove(id)` /
   `has(id)` / `get_items()`), announced on `Events.key_item_added` /
@@ -245,7 +251,7 @@ bake or it will overwrite another location's lightmap.
 Third-person `CharacterBody3D`, mouse/keyboard and gamepad interchangeable. The
 body never rotates: look lives on a `CameraPivot`, facing on a `Model` child.
 Rig: `Player → CameraPivot → SpringArm3D → Camera3D`, plus `Model`, `BumpCombat`,
-`LockOnComponent`, the fixed abilities (`DashAbility`, `HealAbility`) and
+`LockOnComponent`, `PlayerAnimator`, the fixed abilities (`DashAbility`, `HealAbility`) and
 `AbilitySlots` (holding `SpinSlash` in slot 1 and `TossExplosive` in slot 2).
 
 **Player abilities** (`PlayerAbility`, `objects/components/player_ability.gd`)
@@ -274,7 +280,7 @@ abilities can be picked up, since the player node is rebuilt on restart.
 
 | Method | Overrides velocity | Suppresses input | Use for |
 |---|---|---|---|
-| `apply_knockback(impulse, duration)` | yes | **yes** | being hit; the impact must read |
+| `apply_knockback(impulse, duration, bounce)` | yes | **yes** | being hit; the impact must read. `bounce` is `&"hurt"` (default) or `&"attack"` (coming off something you struck) and picks the pose |
 | `launch(impulse)` | along the impulse axis only | no | bounce pads, traversal boosts |
 | `apply_external_velocity(delta_v)` | adds only | no | sustained pull/push you can fight |
 
@@ -283,6 +289,38 @@ promises rather than a function of how hard you fell.
 `begin_scripted_move()` / `end_scripted_move()` hand the transform over entirely
 (Power Dive, being swallowed) — **anything that starts one is responsible for
 ending it**, including on abort, or the player is frozen until a restart.
+
+**Poses** (`objects/components/player_animator.gd`, the Player's
+`PlayerAnimator`): each physics frame it takes the first match of Fallen
+(`is_dead()`) > DashForward (dash busy) > HurtBounce / AttackBounce
+(`get_bounce()`, while a knockback lasts) > Idle, and crossfades to that clip on
+the model's AnimationPlayer. Gameplay code never plays the player's clips; add a
+state there instead. A clip the model lacks shows Idle and warns once. Clips are
+Actions in `characters/eu/eu-rig1.blend` (Blender repo), exported with Auto-Rig
+Pro into `eu-rig1.glb`. **One-frame poses need Loop on** in the import (else the
+crossfade snaps) **and Remove Immutable Tracks off** (else a bone at rest in one
+pose stays stuck in the last one). An AnimationTree is planned once there are
+walk/run clips to blend. Both are set for the current clips; a new clip needs its
+own Loop setting. The halberd hangs on Model › `HalberdSocket`, a
+BoneAttachment3D on `RightHand`; adjust its `AuxScene` child to change the grip.
+`hide_weapons_in` lists the poses that hide it (Fallen). A cutscene can pin a pose
+with `hold_state()` / `release_state()`.
+
+**Death**: at 0 HP the player locks control for good, cuts its abilities short
+(`set_active(false)`) and lies fallen for `death_hold` (3 s, the last
+`death_fade` of it fading to black) while the camera can still be turned; the
+restart button skips the wait. A fallen player can't bump, launch, lock on or use
+portals, and enemies go back to idle once a swing they had started ends.
+
+**Respawn**: dying anywhere brings the player back at Main › Respawn
+(`respawn_scene` / `respawn_spawn`: sorrow-pool's `RespawnAfterDeath`), replacing
+the last portal trip and any Play From Here point. An empty `respawn_scene` goes
+back to restarting where you last came in. The restart button while alive and
+falling off the map still do that. On arrival Main plays the location's
+**`RespawnCutscene`** (`objects/cutscene/`; timings on its root): an overhead shot
+of the player floating facedown, black, then standing in control. Its own height
+is where the body floats; the player stands on the ground below it. Without one,
+the screen just fades in.
 
 **Camera feel** (`objects/components/camera_feel.gd`, the Player's `CameraFeel`
 child): a trauma-based shake on taking damage (`add_trauma()`) and a dolly push-in
@@ -811,7 +849,7 @@ Registered in code (`_ready`) and looked up with
 `get_tree().get_first_node_in_group(...)` / `get_nodes_in_group(...)`:
 
 `player`, `enemy`, `breakable`, `destructible`, `lockable`, `trigger_region`,
-`enemy_coordinator`, `portal`, `dialogue_box` (the HUD's DialogueBox, found by SayStep).
+`enemy_coordinator`, `portal`, `hud_layer`, `respawn_cutscene`, `dialogue_box` (the HUD's DialogueBox, found by SayStep).
 
 `project.godot` also declares `level` as a global group, but nothing joins it —
 `GameManager` holds the level by direct reference instead. Don't write lookups

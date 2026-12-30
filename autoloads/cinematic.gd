@@ -16,6 +16,11 @@ extends CanvasLayer
 ##
 ## Also owns a full-screen black overlay for fade transitions — `fade_out()` to
 ## black, `fade_in()` back — drawn above the bars so it covers everything.
+##
+## And it hides the HUD: `hide_hud(self)` / `show_hud(self)`. Every CanvasLayer in
+## the `hud_layer` group fades together; dialogue and prompts aren't in it, so they
+## still show. The HUD stays hidden while ANYONE wants it hidden, and a claim ends by
+## itself when its owner leaves the tree, so a cut-short cutscene can't lose the HUD.
 
 ## Height of each bar (px) at full letterbox.
 @export var bar_height: float = 90.0
@@ -23,12 +28,18 @@ extends CanvasLayer
 @export var slide_duration: float = 0.4
 ## Default length of a fade to / from black (seconds).
 @export var fade_duration: float = 0.35
+## Default length of the HUD fading out / in (seconds).
+@export var hud_fade_duration: float = 0.25
 
 var _top: ColorRect = null
 var _bottom: ColorRect = null
 var _tween: Tween = null
 var _fade: ColorRect = null
 var _fade_tween: Tween = null
+# Nodes currently wanting the HUD hidden.
+var _hud_hiders: Array[Node] = []
+var _hud_alpha: float = 1.0
+var _hud_tween: Tween = null
 
 
 func _ready() -> void:
@@ -74,6 +85,61 @@ func fade_out(duration: float = -1.0) -> Tween:
 ## Fade back in from black.
 func fade_in(duration: float = -1.0) -> Tween:
 	return _fade_to(0.0, fade_duration if duration < 0.0 else duration)
+
+
+## Hide the HUD until `who` calls show_hud() or leaves the tree. 0 = at once,
+## -1 = the default fade.
+func hide_hud(who: Node, duration: float = -1.0) -> void:
+	if who in _hud_hiders:
+		return
+	_hud_hiders.append(who)
+	who.tree_exiting.connect(show_hud.bind(who), CONNECT_ONE_SHOT)
+	_fade_hud(duration)
+
+
+## Drop `who`'s claim. The HUD returns once nobody else is hiding it. Harmless if
+## `who` wasn't.
+func show_hud(who: Node, duration: float = -1.0) -> void:
+	if who not in _hud_hiders:
+		return
+	_hud_hiders.erase(who)
+	if who.tree_exiting.is_connected(show_hud):
+		who.tree_exiting.disconnect(show_hud)
+	_fade_hud(duration)
+
+
+func is_hud_hidden() -> bool:
+	return not _hud_hiders.is_empty()
+
+
+func _fade_hud(duration: float) -> void:
+	var target: float = 0.0 if is_hud_hidden() else 1.0
+	var d: float = hud_fade_duration if duration < 0.0 else duration
+	if _hud_tween != null and _hud_tween.is_valid():
+		_hud_tween.kill()
+	if d <= 0.0:
+		_set_hud_alpha(target)
+		return
+	_hud_tween = create_tween()
+	_hud_tween.tween_method(_set_hud_alpha, _hud_alpha, target, d)
+
+
+# Tints each layer's whole canvas, so the HUD's own modulates and `visible` flags
+# are left alone.
+func _set_hud_alpha(alpha: float) -> void:
+	_hud_alpha = alpha
+	for node: Node in get_tree().get_nodes_in_group(&"hud_layer"):
+		var hud := node as CanvasLayer
+		if hud:
+			hud.visible = alpha > 0.0
+			RenderingServer.canvas_set_modulate(hud.get_canvas(), Color(1.0, 1.0, 1.0, alpha))
+
+
+## Go black instantly, dropping any fade in progress.
+func cut_to_black() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade.color.a = 1.0
 
 
 ## Drop any fade instantly — for cleanup when a sequence is cut short.

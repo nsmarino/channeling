@@ -91,6 +91,11 @@ signal hit(amount: int)
 ## Deliberately tiny. Health is now a countable row of pips rather than a bar, so
 ## every point lost is legible at a glance and one hit is a real event.
 @export var max_hp: int = 6
+## Seconds the player lies fallen before the level restarts, fade included.
+## The restart button skips the wait.
+@export_range(0.0, 10.0, 0.1, "suffix:s") var death_hold: float = 3.0
+## Fade to black at the end of that hold.
+@export_range(0.0, 5.0, 0.1, "suffix:s") var death_fade: float = 0.6
 
 @export_category("Power")
 ## Currency dropped by creatures and spent on the expensive things — the Power
@@ -162,6 +167,10 @@ var _control_locks: int = 0
 ## Seconds remaining in which an external impulse (bump combat) owns horizontal
 ## movement instead of input. See apply_knockback().
 var _knockback_timer: float = 0.0
+## What the current knockback is: &"hurt" or &"attack". See get_bounce().
+var _bounce: StringName = &"hurt"
+## Physics frame we died on (-1 = alive); the killing blow may still shove us.
+var _death_frame: int = -1
 
 ## True while an ability (PowerSlamComponent) is driving our transform directly.
 ## Distinct from _control_enabled: that still runs gravity and move_and_slide,
@@ -270,7 +279,8 @@ func clear_camera_pull_on_landing() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _control_enabled:
+	# Dead, you can still look around.
+	if not _control_enabled and not is_dead():
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion := event as InputEventMouseMotion
@@ -284,6 +294,9 @@ func _physics_process(delta: float) -> void:
 	# Energy regenerates regardless of what else is happening (cutscene, scripted
 	# move, normal play) so abilities are always eventually back online.
 	energy = minf(energy + energy_regen * delta, max_energy)
+	if is_dead():
+		_process_gamepad_look(delta)
+		_process_lock_camera(delta)
 	# An ability owns our transform this frame — don't touch it at all.
 	if _scripted_move:
 		return
@@ -296,14 +309,17 @@ func _physics_process(delta: float) -> void:
 	_process_weapon()
 
 
-## While a cutscene owns control: no input, but keep the body honest — apply
+## While a cutscene owns control, or we're dead: no input, but keep the body honest — apply
 ## gravity and bleed off any horizontal momentum so it settles in place.
 func _process_frozen(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= _gravity * delta
-	velocity.x = move_toward(velocity.x, 0.0, ground_acceleration * delta)
-	velocity.z = move_toward(velocity.z, 0.0, ground_acceleration * delta)
-	move_and_slide()
+	_knockback_timer = maxf(_knockback_timer - delta, 0.0)
+	# Dead, we slide off the killing blow instead of stopping short.
+	var damp: float = (knockback_damping if is_dead() else ground_acceleration) * delta
+	velocity.x = move_toward(velocity.x, 0.0, damp)
+	velocity.z = move_toward(velocity.z, 0.0, damp)
+	_move_and_detect_landing()
 
 
 func _lock_control() -> void:
@@ -587,12 +603,22 @@ func place_at(xform: Transform3D) -> void:
 ## Shove the player with an external impulse (BumpCombatComponent uses this on a
 ## landed bump). Movement input is suppressed for `duration` so the hit reads;
 ## overlapping calls keep the longest remaining window rather than cutting it short.
-func apply_knockback(impulse: Vector3, duration: float) -> void:
+## `bounce` says why, for the pose: &"hurt" (something hit us) or &"attack" (we
+## came off something we struck). The latest call wins.
+func apply_knockback(impulse: Vector3, duration: float, bounce: StringName = &"hurt") -> void:
+	if is_dead() and _death_frame != Engine.get_physics_frames():
+		return
+	_bounce = bounce
 	velocity.x = impulse.x
 	velocity.z = impulse.z
 	if impulse.y > 0.0:
 		velocity.y = impulse.y
 	_knockback_timer = maxf(_knockback_timer, duration)
+
+
+## The knockback in progress: &"hurt", &"attack", or &"" for none.
+func get_bounce() -> StringName:
+	return _bounce if _knockback_timer > 0.0 and not _scripted_move else &""
 
 
 ## Fling the player along `impulse` while LEAVING THEM IN CONTROL — for bounce
@@ -609,8 +635,8 @@ func apply_knockback(impulse: Vector3, duration: float) -> void:
 ## back, not leave you coasting through a bounce you can't steer.
 func launch(impulse: Vector3) -> void:
 	# A scripted move (a Power Dive) owns our transform outright; a pad must not
-	# fight the curve it is flying.
-	if _scripted_move:
+	# fight the curve it is flying. Nor does a pad bounce a body lying on it.
+	if _scripted_move or is_dead():
 		return
 	var axis := impulse.normalized()
 	if axis.length_squared() > 0.0001:
@@ -742,7 +768,7 @@ func is_scripted_move_claimed() -> bool:
 	return _scripted_claimed
 
 
-## Apply damage; emit player_killed at 0 HP so GameManager restarts the level.
+## Apply damage; at 0 HP, die.
 func take_damage(amount: int) -> void:
 	if hp <= 0:
 		return
@@ -752,4 +778,20 @@ func take_damage(amount: int) -> void:
 	# auto-connects and flashes, with no player-specific wiring.
 	hit.emit(amount)
 	if hp <= 0:
-		Events.player_killed.emit()
+		_die()
+
+
+func is_dead() -> bool:
+	return hp <= 0
+
+
+## Fall and stay down: control is locked for good (the restart builds a new
+## player), though the camera still turns, and any move in progress is cut short, which puts back the model and
+## releases our transform. GameManager restarts the level after `death_hold`.
+func _die() -> void:
+	_death_frame = Engine.get_physics_frames()
+	_lock_control()
+	for node: Node in find_children("*", "", true, false):
+		if node is PlayerAbility:
+			(node as PlayerAbility).set_active(false)
+	Events.player_killed.emit()

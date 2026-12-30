@@ -77,6 +77,10 @@ class_name BumpCombatComponent
 ## Minimum horizontal speed required to register a bump — standing still and
 ## leaning on an enemy shouldn't damage it.
 @export_range(0.0, 10.0, 0.1) var min_bump_speed: float = 1.5
+## How far off straight-at-the-enemy the player may be moving and still land a
+## bump. 0 = dead on, 90 = brushing past. Backing away from an enemy that lunges
+## into you is not an attack.
+@export_range(0.0, 180.0, 1.0, "suffix:°") var max_bump_angle: float = 80.0
 ## Seconds before the same enemy can be bumped again.
 @export_range(0.0, 3.0, 0.05) var hit_cooldown: float = 0.45
 
@@ -118,6 +122,14 @@ func _physics_process(delta: float) -> void:
 
 	if _host == null or not _is_moving_fast_enough():
 		return
+	# A body sliding off the killing blow doesn't attack.
+	if _host.has_method("is_dead") and bool(_host.call("is_dead")):
+		return
+
+	# Nor does one being thrown by a hit: the knockback is fast enough to pass for
+	# a charge, so every enemy that struck us would take a bump for it.
+	if _host.has_method("get_bounce") and StringName(_host.call("get_bounce")) == &"hurt":
+		return
 
 	for area: Area3D in get_overlapping_areas():
 		if not area.has_method("receive_hit"):
@@ -128,12 +140,32 @@ func _physics_process(delta: float) -> void:
 		# Don't waste a bump (or its cooldown) on something already dying.
 		if enemy.has_method("is_defeated") and bool(enemy.call("is_defeated")):
 			continue
+		if not _is_moving_toward(area):
+			continue
 		_bump(area, enemy)
 
 
 func _is_moving_fast_enough() -> bool:
 	var flat := Vector3(_host.velocity.x, 0.0, _host.velocity.z)
 	return flat.length() >= min_bump_speed
+
+
+## Is the player heading for this hitbox, within `max_bump_angle`? Aims at the
+## middle of its shapes: on a big creature the node itself can sit well off them.
+func _is_moving_toward(hitbox: Area3D) -> bool:
+	var centre := Vector3.ZERO
+	var count: int = 0
+	for child: Node in hitbox.get_children():
+		if child is CollisionShape3D:
+			centre += (child as CollisionShape3D).global_position
+			count += 1
+	centre = centre / count if count > 0 else hitbox.global_position
+	var to_enemy := Vector2(centre.x - _host.global_position.x, centre.z - _host.global_position.z)
+	# Standing right on top of it: no direction to judge by.
+	if to_enemy.length() < 0.05:
+		return true
+	var heading := Vector2(_host.velocity.x, _host.velocity.z)
+	return absf(heading.angle_to(to_enemy)) <= deg_to_rad(max_bump_angle)
 
 
 func _bump(hitbox: Area3D, enemy: Node3D) -> void:
@@ -251,4 +283,4 @@ func _apply_knockback(enemy: Node3D) -> void:
 		back_dir = -flat.normalized() if flat.length_squared() > 0.0001 else Vector3.ZERO
 
 	var impulse := back_dir * knockback_force + Vector3.UP * knockback_up
-	_host.call("apply_knockback", impulse, knockback_duration)
+	_host.call("apply_knockback", impulse, knockback_duration, &"attack")
