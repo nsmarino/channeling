@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://objects/enemy/weapons/crossbow_bolt.gd" id="1_bolt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bolt"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bolt"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.7, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bolt"]
+material = SubResource("StandardMaterial3D_bolt")
+size = Vector3(0.15, 0.15, 0.15)
+
+[sub_resource type="Curve" id="Curve_bolt_width"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_bolt"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.85, 1, 1, 0.6, 0.35, 0.6, 0.9, 0.15, 0.05, 0)
+
+[node name="CrossbowBolt" type="Area3D"]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_bolt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_bolt")
+
+[node name="Sweep" type="ShapeCast3D" parent="."]
+enabled = false
+shape = SubResource("SphereShape3D_bolt")
+target_position = Vector3(0, 0, -0.25)
+collision_mask = 67
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BoxMesh_bolt")
+
+[node name="Trail" type="Trail3D" parent="."]
+cast_shadow = 0
+material_mode = 1
+emitting = false
+lifetime = 0.25
+min_section_length = 0.05
+width = 0.14
+width_curve = SubResource("Curve_bolt_width")
+color_gradient = SubResource("Gradient_bolt")

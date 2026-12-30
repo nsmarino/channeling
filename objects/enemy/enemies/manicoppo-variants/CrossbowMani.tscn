@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_1n012"]
 [ext_resource type="PackedScene" uid="uid://hi8f07uiinlp" path="res://assets/models/character/mani/M_crossbow.glb" id="2_1hxug"]
+[ext_resource type="AnimationLibrary" uid="uid://dop4bk3gxlqgt" path="res://assets/models/character/mani/manicoppo-anims.glb" id="3_anims"]
+[ext_resource type="PackedScene" uid="uid://ysnf5yel8aw1" path="res://objects/enemy/weapons/Crossbow.tscn" id="4_vb6nd"]
+[ext_resource type="Resource" uid="uid://baik1cjsdegtq" path="res://resources/creatures/manicoppo.tres" id="5_profile"]
+[ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="6_wander"]
+[ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="7_bark"]
+[ext_resource type="Script" uid="uid://dr6ln8fys4kxe" path="res://objects/enemy/actions/retreat_action.gd" id="8_retreat"]
+[ext_resource type="Script" uid="uid://d0tgts1bw8g0m" path="res://objects/enemy/actions/shoot_action.gd" id="9_shoot"]
+[ext_resource type="Script" uid="uid://baj2k3i3p6nft" path="res://objects/enemy/actions/hold_post_action.gd" id="10_hold"]
 
 [sub_resource type="Gradient" id="Gradient_1hxug"]
 interpolation_mode = 2
@@ -14,7 +22,41 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
 
-[node name="Enemy" unique_id=1726509542 instance=ExtResource("1_1n012")]
+[node name="CrossbowMani" unique_id=1726509542 instance=ExtResource("1_1n012")]
+profile = ExtResource("5_profile")
+max_hp = 5
+
+[node name="MovementComponent" parent="." index="1" unique_id=1586329003]
+pattern = ExtResource("6_wander")
+
+[node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
+combat_range = 10.0
+range_hysteresis = 3.0
+animation_player_path = NodePath("../AnimationPlayer")
+alert_animation = &"mani/Alert"
+alert_sound = ExtResource("7_bark")
+
+[node name="Retreat" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=1360482917]
+script = ExtResource("8_retreat")
+strafe_chance = 0.25
+weight = 100.0
+max_range = 5.0
+cooldown = 2.0
+
+[node name="Shoot" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="1" unique_id=1874203356]
+script = ExtResource("9_shoot")
+emitter_path = NodePath("../../CrossbowSocket/Crossbow/Emitter")
+los_requirement = 1
+committed = true
+timeout = 12.0
+
+[node name="HoldPost" type="Node3D" parent="Actions/Shoot" index="0" unique_id=1093847261]
+script = ExtResource("10_hold")
+
+[node name="LocomotionAnimator" parent="." index="13" unique_id=1500000032]
+animation_player_path = NodePath("../AnimationPlayer")
+move_animation = &"mani/LeanForward"
+idle_animation = &"mani/Idle1"
 
 [node name="BlobShadow" parent="." index="14" unique_id=971003805]
 size = Vector3(2, 2, 2.4)
@@ -26,3 +68,19 @@ lower_fade = 0.0
 
 [node name="M_crossbow" parent="." index="15" unique_id=763199802 instance=ExtResource("2_1hxug")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="16" unique_id=1642097318]
+root_node = NodePath("../M_crossbow")
+root_motion_track = NodePath("CharacterArmature/Skeleton3D:Root")
+callback_mode_process = 0
+libraries/mani = ExtResource("3_anims")
+autoplay = &"mani/Idle1"
+playback_default_blend_time = 0.15
+
+[node name="CrossbowSocket" type="BoneAttachment3D" parent="." index="17" unique_id=118914301]
+bone_name = "Socket.R"
+bone_idx = 33
+use_external_skeleton = true
+external_skeleton = NodePath("../M_crossbow/CharacterArmature/Skeleton3D")
+
+[node name="Crossbow" parent="CrossbowSocket" index="0" unique_id=335175622 instance=ExtResource("4_vb6nd")]

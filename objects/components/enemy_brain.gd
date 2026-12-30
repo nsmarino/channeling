@@ -261,6 +261,8 @@ func _physics_process(delta: float) -> void:
 
 	# Reacting to the player: stand, turn toward them and let the alert clip play.
 	if _is_holding_alert():
+		# Facing alone leaves the feet to the MovementPattern, which would wander on.
+		_move.call("drive", Vector3.ZERO)
 		if is_instance_valid(_player):
 			_move.call("face_toward", _player.global_position)
 		return

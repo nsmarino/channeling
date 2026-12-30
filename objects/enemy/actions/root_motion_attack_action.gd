@@ -15,7 +15,7 @@ class_name RootMotionAttackAction
 
 @export_group("Clip")
 ## The root-motion clip to play.
-@export var animation: StringName = &"StabWithRootMotion"
+@export var animation: StringName = &"mani/StabWithRootMotion"
 ## Playback rate. Also speeds the travel: the same distance in less time.
 @export var speed_scale: float = 1.0
 ## Multiplies the authored travel (1 = as animated). For quick tuning before the

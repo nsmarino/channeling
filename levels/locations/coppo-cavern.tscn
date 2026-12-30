@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ckckshap6v8wn" path="res://assets/models/architecture/spine-pillar.glb" id="3_dm0ws"]
 [ext_resource type="PackedScene" uid="uid://8nv8rrv8qf1a" path="res://objects/enemy/enemies/manicoppo-variants/SpearMani.tscn" id="3_pjdmg"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_r0q7s"]
+[ext_resource type="PackedScene" uid="uid://c0xfs8evymqlv" path="res://objects/enemy/enemies/manicoppo-variants/CrossbowMani.tscn" id="4_pjdmg"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_tpl"]
 vertices = PackedVector3Array(-4.25, 0.5, -15, -3, 0.5, -15.25, -3, 0.5, -15.5, -15.5, 0.5, -15.5, -2.5, 1.5, -1.25, -2, 1.5, -1.5, -2.25, 0.5, -8.75, -4.25, 0.5, -9, -3.666667, 0.5, -6.416666, -2.5, 1.5, 0.75, -15.5, 0.5, 0.75, -9.722222, 1, 0.75, -8.277778, 1.5, 0.75, -7.0194817, 1.5, -2.502555, -10.024759, 0.5, -7.0052576, -12.999699, 1, -5.5003223, -12.994782, 0.5, -6.977232, -8.524397, 1.5, -0.97564507, -9.989506, 1, -2.5245295, -9.979673, 1, -5.478348, -12.979433, 1, -1.0086069, -1.75, 0.5, -15, 15.5, 0.5, -15.5, 15.5, 1.5, -1.5, 15.75, 1.5, 0.25, 18.5, 1.5, 0, 18.5, 1, -5.5, 15.5, 1, -5.75, -1.75, 0.5, -9, 14.0625, 0.5, -6.020833, 10.995146, 1, -5.4931545, 3.4800358, 0.5, -6.992038, 15.5, 0.5, -7.1428566, -1.5, 2.5, -0.5, -1.5, 2.5, 18.75, 14.75, 2.5, 18.75, 14.75, 2.5, -0.5, 15.75, 1.5, 17.75, 18.5, 1.5, 18, -12.75, 1, 15.5, -12.5, 1, 16, -2.5, 1.5, 16, -13.25, 0.5, 12.818182, -9.642857, 1, 16, -8.214286, 1.5, 16, -8.519482, 1.5, 10.997446, -12.994662, 1, 7.9826393, -10.014566, 1, 9.520536, -8.489626, 1.5, 8.0156, -10.024638, 1, 8.004614, -15.5, 0.5, 15.5, -2.75, 1.5, 24.5, -2.5, 1.5, 19.25, -12.5, 1, 24.5, -9.714286, 1, 24.5, -8.321428, 1.5, 24.5, -8.504976, 1.5, 16.996975, -9.979916, 1, 18.501911, -8.494904, 1.5, 18.512897, 15.75, 1.5, 19.25, 15.25, 1.5, 19.75, 18.5, 1.5, 24.5, -2.25, 1.5, 19.75)
@@ -35,9 +36,15 @@ navigation_mesh = SubResource("NavigationMesh_tpl")
 
 [node name="Manicoppo" parent="NavigationRegion3D/Enemies" unique_id=1726509542 instance=ExtResource("2_r0q7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13)
+activation_mode = 1
 
 [node name="SpearMani" parent="NavigationRegion3D/Enemies" unique_id=284677933 instance=ExtResource("3_pjdmg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 7)
+activation_mode = 1
+
+[node name="CrossbowMani" parent="NavigationRegion3D/Enemies" unique_id=804346038 instance=ExtResource("4_pjdmg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, -14)
+activation_mode = 1
 
 [node name="Items" type="Node3D" parent="NavigationRegion3D" unique_id=2123690795]
 

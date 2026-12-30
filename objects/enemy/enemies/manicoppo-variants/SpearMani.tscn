@@ -2,12 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_c3ksh"]
 [ext_resource type="PackedScene" uid="uid://76sv1cw3a5mn" path="res://assets/models/character/mani/M_spear.glb" id="2_gxuc1"]
-[ext_resource type="Resource" path="res://resources/creatures/manicoppo.tres" id="3_profile"]
+[ext_resource type="Resource" uid="uid://baik1cjsdegtq" path="res://resources/creatures/manicoppo.tres" id="3_profile"]
 [ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="4_munw4"]
 [ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="4_wander"]
 [ext_resource type="AnimationLibrary" uid="uid://dop4bk3gxlqgt" path="res://assets/models/character/mani/manicoppo-anims.glb" id="5_anims"]
 [ext_resource type="Script" uid="uid://grcx30nf25j8" path="res://objects/enemy/actions/root_motion_attack_action.gd" id="6_lunge"]
 [ext_resource type="PackedScene" path="res://objects/enemy/weapons/Spear.tscn" id="7_spear"]
+[ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="8_bark"]
 
 [sub_resource type="Gradient" id="Gradient_gxuc1"]
 interpolation_mode = 2
@@ -29,6 +30,8 @@ pattern = ExtResource("4_wander")
 
 [node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
 animation_player_path = NodePath("../AnimationPlayer")
+alert_animation = &"mani/Alert"
+alert_sound = ExtResource("8_bark")
 
 [node name="OrbitAction" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=1289295547]
 script = ExtResource("4_munw4")
@@ -49,8 +52,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 
 [node name="LocomotionAnimator" parent="." index="13" unique_id=1500000032]
 animation_player_path = NodePath("../AnimationPlayer")
-move_animation = &"LeanForward"
-idle_animation = &"Idle1"
+move_animation = &"mani/LeanForward"
+idle_animation = &"mani/Idle1"
 
 [node name="BlobShadow" parent="." index="14" unique_id=971003805]
 size = Vector3(2, 2, 2.4)
@@ -67,8 +70,8 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 root_node = NodePath("../M_spear")
 root_motion_track = NodePath("CharacterArmature/Skeleton3D:Root")
 callback_mode_process = 0
-libraries/ = ExtResource("5_anims")
-autoplay = &"Idle1"
+libraries/mani = ExtResource("5_anims")
+autoplay = &"mani/Idle1"
 playback_default_blend_time = 0.15
 
 [node name="SpearSocket" type="BoneAttachment3D" parent="." index="17" unique_id=1215228397]

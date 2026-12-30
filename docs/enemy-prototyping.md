@@ -174,18 +174,35 @@ without touching a script.
 | `OrbitAction` | circle at combat range, reversing at the navmesh edge | Manicoppo |
 | `AttackComboAction` | approach → 1–3 swings → follow-ups → reposition | Manicoppo |
 | `ZigzagTwirlAction` | frozen pose, spin, roam, fling on contact | Manicoppo (nested) |
-| `RetreatAction` | back off to combat range, straight or strafing | Manicoppo (nested) |
+| `RetreatAction` | back off to combat range, straight or strafing | Manicoppo (nested), CrossbowMani (top level) |
 | `ErraticRunAction` | **base**: careen around the navmesh on chaotic headings | Gevi-Dava panic |
 | `LaunchBombAction` | ballistic volley from a muzzle marker | Gevi-Dava |
 | `GroundPoundAction` | leap, slam, radial blast, flings a bomb up | Gevi-Dava |
 | `SuckSpitAction` | inhale → swallow → spit the player out | Ugrehk |
 | `StrikeAction` | **generic**: windup → hit window → punishable recovery | Ugrehk, Essurou ×2 |
 | `RootMotionAttackAction` | **generic**: approach → one root-motion clip (track, then lock aim) → recovery | SpearMani (`StabLunge`) |
+| `ShootAction` | a volley of `min_shots`–`max_shots` straight `CrossbowBolt`s, one clip each, then follow-ups; re-aims for every shot | CrossbowMani |
+| `HoldPostAction` | stand facing the player for `duration` | CrossbowMani (nested) |
 
 Two of these were extractions, not new work: `ErraticRunAction` is the Manicoppo's
 twirl movement pulled out (a panicking bird and a whirling Manicoppo are the same
 *path* in different costumes), and `StrikeAction` was written for one creature and
 reused unchanged by the next. **Look for this before writing a new action.**
+
+### A ranged creature's rhythm
+
+CrossbowMani is the example. `HoldPost` is nested under `Shoot`, so a pause always
+follows a volley: shots × clip length + `HoldPost.duration` (1–3 × 1.5 s, + 1.5 s).
+Keep `timeout` above the longest one. A volley stops early if the sight condition
+in `los_requirement` breaks between shots. `repeat_animation` (empty = replay the
+same clip) gives the second shot onward its own clip and frames.
+`Retreat` sits beside them with `max_range` 5 and a weight of 100, so it wins
+whenever the player is close. Its `cooldown` is what lets a cornered creature
+shoot instead of retrying a blocked retreat forever. The brain's `combat_range` is
+the distance it retreats to.
+
+`release_frame` / `aim_lock_frame` are Blender frame numbers: the glTF export keeps
+a key on frame N at N / 24 seconds.
 
 ### Root motion
 

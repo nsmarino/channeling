@@ -21,7 +21,7 @@ class_name AttackComboAction
 @export var min_swings: int = 1
 @export var max_swings: int = 3
 ## Clip played per swing.
-@export var attack_animation: StringName = &"PracticeSwing"
+@export var attack_animation: StringName = &"mani/PracticeSwing"
 ## Playback rate for the swing (the raw clip is 2.25s, which is sluggish).
 @export var attack_speed_scale: float = 1.4
 ## How far off-centre a swing may aim, in degrees. Each swing picks -this, 0, or

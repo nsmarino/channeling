@@ -434,12 +434,18 @@ anims glb (its export settings are saved in it); the variant `.blend`s export
 mesh and materials only — their old actions are just for testing weights. New
 clip = new action there, re-export. The variant scene owns its **own `AnimationPlayer`** (a child of
 the enemy, not the one inside a glb) with `root_node` on the model and that
-library as `""`; point `EnemyBrain` and `LocomotionAnimator` at it.
+library under the key **`mani`**, so clips are named `mani/Idle1`, `mani/Alert`…
+everywhere: Inspector fields, action script defaults, cutscene tracks. Point
+`EnemyBrain` and `LocomotionAnimator` at that player.
 `SpearMani.tscn` is the worked example, and also sets `root_motion_track` for
-root-motion attacks — see `docs/enemy-prototyping.md` › Root motion. (The
-original halberd Manicoppo, `AxeMani.tscn`, still uses its own glb's embedded clips.)
+root-motion attacks — see `docs/enemy-prototyping.md` › Root motion.
+`AxeMani.tscn` uses the library too, on its older model
+(`assets/models/test/manicoppo-for-export.glb`, same armature, its embedded clips
+switched off in the import). An action that freezes a pose with `speed_scale` 0
+must play it with a blend of 0 (ZigzagTwirl does), or the crossfade freezes too.
 **Ranged fire is deliberately not on the base**: a creature that throws or shoots
-does it from its own `EnemyAction` (`LaunchBombAction`).
+does it from its own `EnemyAction` (`LaunchBombAction`; `ShootAction` for
+straight bolts, see `CrossbowMani.tscn` and `weapons/CrossbowBolt.tscn`).
 
 Three ideas hold it together:
 

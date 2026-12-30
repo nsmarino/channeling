@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="CreatureProfile" format=3]
+[gd_resource type="Resource" script_class="CreatureProfile" format=3 uid="uid://baik1cjsdegtq"]
 
-[ext_resource type="Script" path="res://resources/creatures/creature_profile.gd" id="1_profile"]
+[ext_resource type="Script" uid="uid://bpu55vum71nkj" path="res://resources/creatures/creature_profile.gd" id="1_profile"]
 
 [resource]
 script = ExtResource("1_profile")

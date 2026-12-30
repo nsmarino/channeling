@@ -20,7 +20,7 @@ class_name ZigzagTwirlAction
 @export_group("Pose")
 ## Clip to freeze for the twirl, and the point in it (seconds) to hold — for the
 ## Manicoppo, the frame of PracticeSwing with arms out and weapon front.
-@export var pose_animation: StringName = &"PracticeSwing"
+@export var pose_animation: StringName = &"mani/PracticeSwing"
 @export var pose_time: float = 1.7
 ## Hold on the frozen pose before spinning up.
 @export var windup: float = 0.25
@@ -67,7 +67,8 @@ func _begin(token: int) -> bool:
 	# so LocomotionAnimator keeps its hands off — pause() would blank
 	# current_animation and let the idle clip stomp it.
 	if anim and anim.has_animation(pose_animation):
-		anim.play(pose_animation)
+		# No crossfade: speed_scale = 0 would freeze it partway, off the pose.
+		anim.play(pose_animation, 0.0)
 		anim.seek(pose_time, true)
 		anim.speed_scale = 0.0
 

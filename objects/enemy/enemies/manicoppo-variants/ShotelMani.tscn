@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cij6hxvie7ry0"]
+
+[ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_bwom1"]
+[ext_resource type="Resource" uid="uid://baik1cjsdegtq" path="res://resources/creatures/manicoppo.tres" id="2_pvkog"]
+
+[sub_resource type="Gradient" id="Gradient_pvkog"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j7kd5"]
+gradient = SubResource("Gradient_pvkog")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+
+[node name="ShotelMani" unique_id=1726509542 instance=ExtResource("1_bwom1")]
+profile = ExtResource("2_pvkog")
+max_hp = 5
+
+[node name="BlobShadow" parent="." index="14" unique_id=971003805]
+size = Vector3(2, 2, 2.4)
+texture_albedo = SubResource("GradientTexture2D_j7kd5")
+modulate = Color(0, 0, 0, 0.7)
+normal_fade = 0.5
+upper_fade = 0.0
+lower_fade = 0.0

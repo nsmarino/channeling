@@ -3,13 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://t8fvwynvct2" path="res://objects/enemy/base/BaseEnemy.tscn" id="1_7nm3q"]
 [ext_resource type="PackedScene" uid="uid://dhduxwhj7qg5f" path="res://assets/models/test/manicoppo-for-export.glb" id="2_e4ut0"]
 [ext_resource type="Resource" uid="uid://c64act80aspnn" path="res://objects/enemy/movement/manicoppo_wander.tres" id="3_wander"]
-[ext_resource type="Resource" path="res://resources/creatures/manicoppo.tres" id="4_profile"]
+[ext_resource type="Resource" uid="uid://baik1cjsdegtq" path="res://resources/creatures/manicoppo.tres" id="4_profile"]
 [ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="5_bark"]
 [ext_resource type="PackedScene" path="res://objects/enemy/weapons/Halberd.tscn" id="8_halberd"]
 [ext_resource type="Script" uid="uid://dyw7kr3msfq1n" path="res://objects/enemy/actions/orbit_action.gd" id="8_orbit"]
 [ext_resource type="Script" uid="uid://bk80pv5rtoawc" path="res://objects/enemy/actions/attack_combo_action.gd" id="9_combo"]
 [ext_resource type="Script" uid="uid://c3xmq7hjdw2vb" path="res://objects/enemy/actions/zigzag_twirl_action.gd" id="10_twirl"]
 [ext_resource type="Script" uid="uid://dr6ln8fys4kxe" path="res://objects/enemy/actions/retreat_action.gd" id="11_retreat"]
+[ext_resource type="AnimationLibrary" uid="uid://dop4bk3gxlqgt" path="res://assets/models/character/mani/manicoppo-anims.glb" id="12_anims"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e4ut0"]
 height = 1.5
@@ -25,7 +26,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.95, 0.5)
 
-[node name="Manicoppo" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
+[node name="AxeMani" unique_id=1726509542 instance=ExtResource("1_7nm3q")]
 profile = ExtResource("4_profile")
 max_hp = 5
 
@@ -40,6 +41,8 @@ shape = SubResource("CapsuleShape3D_e4ut0")
 pattern = ExtResource("3_wander")
 
 [node name="EnemyBrain" parent="." index="4" unique_id=1529554153]
+animation_player_path = NodePath("../AnimationPlayer")
+alert_animation = &"mani/Alert"
 alert_sound = ExtResource("5_bark")
 
 [node name="Orbit" type="Node3D" parent="Actions" parent_id_path=PackedInt32Array(1275521916) index="0" unique_id=1474613559]
@@ -69,7 +72,7 @@ script = ExtResource("11_retreat")
 [node name="manicoppo-for-export" parent="." index="10" unique_id=516075957 instance=ExtResource("2_e4ut0")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -0.2)
 
-[node name="Skeleton3D" parent="manicoppo-for-export/CharacterArmature" parent_id_path=PackedInt32Array(516075957, 412295934) index="0" unique_id=39057235]
+[node name="Skeleton3D" parent="manicoppo-for-export/CharacterArmature" parent_id_path=PackedInt32Array(516075957, 1468065405) index="0" unique_id=548240322]
 bones/1/position = Vector3(0.34293205, 0.8316578, 0.9532225)
 bones/2/position = Vector3(-0.34293205, 0.8316578, 0.9532225)
 bones/3/position = Vector3(0.40417477, 0.95125085, 0.60113156)
@@ -167,9 +170,6 @@ bone_idx = 23
 
 [node name="Halberd" parent="manicoppo-for-export/CharacterArmature/Skeleton3D/BoneAttachment3D" index="0" unique_id=862821766 instance=ExtResource("8_halberd")]
 
-[node name="AnimationPlayer" parent="manicoppo-for-export" index="1" unique_id=18898988]
-autoplay = &"Idle1"
-
 [node name="LockOnTargetComponent" parent="." index="11" unique_id=2110957130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
@@ -177,8 +177,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0461907, 0)
 
 [node name="LocomotionAnimator" parent="." index="14" unique_id=1500000032]
-move_animation = &"LeanForward"
-idle_animation = &"Idle1"
+animation_player_path = NodePath("../AnimationPlayer")
+move_animation = &"mani/LeanForward"
+idle_animation = &"mani/Idle1"
 
 [node name="BlobShadow" parent="." index="15" unique_id=971003805]
 size = Vector3(2.2, 2, 2.6)
@@ -188,5 +189,12 @@ normal_fade = 0.5
 upper_fade = 0.0
 lower_fade = 0.0
 shadow_size = Vector2(2.2, 2.6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="16" unique_id=1187340265]
+root_node = NodePath("../manicoppo-for-export")
+root_motion_track = NodePath("CharacterArmature/Skeleton3D:Root")
+callback_mode_process = 0
+libraries/mani = ExtResource("12_anims")
+autoplay = &"mani/Idle1"
 
 [editable path="manicoppo-for-export"]

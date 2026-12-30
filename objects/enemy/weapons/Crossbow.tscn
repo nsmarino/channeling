@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ysnf5yel8aw1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_xrwlq"]
+size = Vector3(0.1, 1, 0.1)
+
+[node name="Crossbow" type="Node3D" unique_id=335175622]
+
+[node name="Mesh_Placeholder" type="MeshInstance3D" parent="." unique_id=23334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22360295, 0)
+mesh = SubResource("BoxMesh_xrwlq")
+
+[node name="Emitter" type="Node3D" parent="." unique_id=375405516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6976042, 0)
