@@ -17,9 +17,8 @@ class_name Enemy
 ## enemy with no actions is unaffected: the brain stays in WANDER and leaves the
 ## body to its MovementPattern.
 ##
-## WeaponComponent is deliberately NOT on the base. Ranged fire is one enemy's
-## choice, not a property of enemies, so an enemy that shoots adds the component
-## itself — the lookup below stays so that still wires up when it does.
+## Ranged fire is one enemy's choice, not a property of enemies: a creature that
+## shoots or throws does it from its own EnemyAction (see LaunchBombAction).
 
 ## How this enemy wakes up.
 ##   DISTANCE — the player gets within `activation_distance`. The default.
@@ -96,7 +95,6 @@ var coordinator: Node = null
 # class handles broadcast set_active() via duck-typed dispatch, so it doesn't
 # need these refs.
 @onready var _movement: MovementComponent = get_node_or_null("MovementComponent")
-@onready var _weapon: WeaponComponent = get_node_or_null("WeaponComponent")
 
 
 ## The group this creature belongs to, or null if it fights alone. Read by
@@ -129,8 +127,6 @@ func _ready() -> void:
 	if _movement:
 		_movement.setup(_player)
 		_movement.set_pattern(_choose_idle_movement())
-	if _weapon:
-		_weapon.setup(_player)
 
 	if debug_log:
 		print("[%s] Spawned (HP %d/%d), waiting to activate within %.0fu." % [_label(), hp, max_hp, activation_distance])

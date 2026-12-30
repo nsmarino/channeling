@@ -77,16 +77,6 @@ signal hit(amount: int)
 ## with set_camera_pull() — so the length is the pad's knob, this is the feel.
 @export var camera_pull_speed: float = 3.0
 
-@export_category("Weapon")
-## Weapon instanced under the WeaponSocket on ready and fired with `attack`
-## (semi/auto follows the weapon's own data). Swap it here to change loadout.
-@export var weapon_scene: PackedScene = preload("res://objects/weapons/player/PlayerRifle.tscn")
-## Socket the weapon is parented to. Under Model so it swings with the body's
-## facing (which, when locked, points at the target).
-@export var weapon_socket_path: NodePath = ^"Model/WeaponSocket"
-## Unlocked aim converges shots on the camera's center ray at this distance (m).
-@export var aim_distance: float = 50.0
-
 @export_category("Health")
 ## Deliberately tiny. Health is now a countable row of pips rather than a bar, so
 ## every point lost is legible at a glance and one hit is a real event.
@@ -199,9 +189,6 @@ var _camera_pull: float = 0.0
 ## Drop the pull on the next landing (see clear_camera_pull_on_landing()).
 var _camera_pull_until_floor: bool = false
 var _shoulder_probe: SphereShape3D = null
-var _weapon: Node = null
-var _weapon_socket: Node3D = null
-var _muzzle: Node3D = null
 var _land_player: AudioStreamPlayer = null
 var _hurt_player: AudioStreamPlayer = null
 ## The spring length eased toward base + pull, before CameraFeel's dolly is added.
@@ -231,8 +218,6 @@ func _ready() -> void:
 			_base_spring_length = _spring_arm.spring_length
 		_shoulder_wanted = camera_h_offset
 		_place_shoulder(_shoulder_wanted)
-	_weapon_socket = get_node_or_null(weapon_socket_path) as Node3D
-	_spawn_weapon()
 	_land_player = AudioStreamPlayer.new()
 	_land_player.name = "LandSound"
 	add_child(_land_player)
@@ -306,7 +291,6 @@ func _physics_process(delta: float) -> void:
 	_process_gamepad_look(delta)
 	_process_lock_camera(delta)
 	_process_movement(delta)
-	_process_weapon()
 
 
 ## While a cutscene owns control, or we're dead: no input, but keep the body honest — apply
@@ -539,47 +523,6 @@ func _lock_target() -> Node3D:
 		return null
 	var raw: Variant = _lock_on.call("get_target")
 	return raw as Node3D if is_instance_valid(raw) else null
-
-
-## Instance the weapon under the socket and tell it who owns it (so its hitscan
-## excludes the player). Referenced duck-typed to dodge the class-cache lag.
-func _spawn_weapon() -> void:
-	if weapon_scene == null or _weapon_socket == null:
-		return
-	_weapon = weapon_scene.instantiate()
-	_weapon_socket.add_child(_weapon)
-	_weapon.set("owner_character", self)
-	_muzzle = _weapon.get_node_or_null("Muzzle") as Node3D
-
-
-## Poll the attack action and let the weapon decide (semi vs auto) whether to fire.
-## Firing is gated on lock-on — you shoot the thing you're locked to.
-func _process_weapon() -> void:
-	if _weapon == null or not _is_locked():
-		return
-	var pressed := Input.is_action_pressed(&"attack")
-	var just := Input.is_action_just_pressed(&"attack")
-	if not bool(_weapon.call("should_fire_for_input", pressed, just)):
-		return
-	var muzzle_pos := _muzzle.global_position if _muzzle else (_weapon as Node3D).global_position
-	_weapon.call("try_fire", _aim_direction(muzzle_pos))
-
-
-## Where the shot goes: straight at the lock-on target when locked, otherwise
-## converging on the camera's center ray so it tracks the crosshair.
-func _aim_direction(muzzle_pos: Vector3) -> Vector3:
-	if _is_locked():
-		var target: Node3D = _lock_target()
-		if target != null:
-			var to_target := target.global_position - muzzle_pos
-			if to_target.length_squared() > 0.0001:
-				return to_target.normalized()
-	if _camera:
-		var focus := _camera.global_position - _camera.global_transform.basis.z * aim_distance
-		var to_focus := focus - muzzle_pos
-		if to_focus.length_squared() > 0.0001:
-			return to_focus.normalized()
-	return -global_transform.basis.z
 
 
 ## Teleport to `xform` and face along its -Z — for spawns and portal arrivals.

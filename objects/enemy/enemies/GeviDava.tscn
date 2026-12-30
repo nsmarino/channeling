@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dh7mr4xkvqawn" path="res://objects/enemy/actions/launch_bomb_action.gd" id="3_launch"]
 [ext_resource type="Script" uid="uid://cn5wq80htx2vj" path="res://objects/enemy/actions/erratic_run_action.gd" id="4_panic"]
 [ext_resource type="Script" uid="uid://bk2vuanxwq5hm" path="res://objects/enemy/actions/ground_pound_action.gd" id="5_pound"]
-[ext_resource type="PackedScene" uid="uid://cq8wn3xvmr7tk" path="res://objects/weapons/enemy/BouncingBomb.tscn" id="6_bomb"]
+[ext_resource type="PackedScene" uid="uid://cq8wn3xvmr7tk" path="res://objects/enemy/weapons/BouncingBomb.tscn" id="6_bomb"]
 [ext_resource type="PackedScene" uid="uid://by8bl5vpsudrv" path="res://objects/enemy/blast/Blast.tscn" id="7_blast"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hit"]

@@ -2,16 +2,16 @@ extends CharacterBody3D
 class_name Destructible
 
 ## Base class for anything in the level that the player can shoot: enemies,
-## obstacles, turret-projectiles, etc. Provides HP / take_damage / death-with-VFX
+## breakables, etc. Provides HP / take_damage / death-with-VFX
 ## and a simple lifecycle: ACTIVE → DYING (subclasses may add an INACTIVE wait).
 ##
 ## Subclasses add their own activation model on top (e.g. Enemy waits in
-## INACTIVE until the player gets within range; obstacles & turret-projectiles
+## INACTIVE until the player gets within range; breakables
 ## start ACTIVE on spawn).
 ##
 ## Component children are coordinated by duck-typed dispatch: any child that
 ## exposes `set_active(bool)` is called on lifecycle transitions. That covers
-## MovementComponent, WeaponComponent, AnimationDriver, ContactDamage, etc.
+## MovementComponent, AnimationDriver, ContactDamage, etc.
 ## without the base needing to know about each one specifically.
 
 signal died

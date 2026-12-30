@@ -261,7 +261,6 @@ anything overrides `keeps_state()`, which gives each creature its own copy.
 
 ### Legacy / unused — check before reaching for them
 
-`WeaponComponent` (removed from `BaseEnemy`; no current user), `TurretEmitter`,
 `AnimationDriver`, `ContactDamage`. Kept because the *concepts*
 are reusable; none is on a live creature.
 

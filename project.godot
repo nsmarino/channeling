@@ -395,7 +395,7 @@ window/stretch/scale=0.8
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GPUTrail/plugin.cfg", "res://addons/nurbs_path/plugin.cfg", "res://addons/play_from_here/plugin.cfg", "res://addons/vertex_studio/plugin.cfg", "res://addons/view_overlay_toggle/plugin.cfg")
+enabled=PackedStringArray("res://addons/nurbs_path/plugin.cfg", "res://addons/play_from_here/plugin.cfg", "res://addons/vertex_studio/plugin.cfg", "res://addons/view_overlay_toggle/plugin.cfg")
 
 [global_group]
 

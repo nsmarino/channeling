@@ -13,8 +13,7 @@ Combat is **bump-based** — you damage things by running into them — not shoo
 A bump needs the player moving *toward* the target (`BumpCombat` ›
 `max_bump_angle`) and not being thrown by a hit, so an enemy's lunge never damages
 the enemy.
-A player rifle/weapon system still exists in the tree but is not the direction;
-treat it as legacy unless asked.
+The player has no gun, and the `attack` input only advances dialogue.
 
 Main scene: `main.tscn` (project root), which loads one location scene from
 `levels/` (see Locations). The project ships a Godot MCP server
@@ -62,7 +61,7 @@ It covers the action system, the component map, testing practice and the traps.
   - `level/` — `TriggerRegion`, `Portal`, level-authoring pieces.
   - `cutscene/` — `ExampleCutscene` and `IntroCutscene` (Interactions; see
     below), `RespawnCutscene` (see Player › Respawn), `ActorDriver`, `LookAtTarget`.
-  - `pickups/`, `weapons/`.
+  - `pickups/`.
 - **`autoloads/`** — `Events`, `GameManager`, `Cinematic`, `Inventory`.
   `mcp_interaction_server.gd` is injected per-run by the MCP tool, not a project
   autoload; **treat its warnings as noise** when triaging.
@@ -349,7 +348,6 @@ Useful constants when tuning forces against the player: `move_speed` 6.0,
 Destructible (CharacterBody3D)        group: destructible
 ├── Enemy      — activation + brain    group: enemy
 └── Breakable  — HP, no brain          group: breakable
-TurretProjectile extends Destructible directly
 ```
 
 **`Destructible`** (`objects/enemy/base/fse_destructible.gd`) — lifecycle
@@ -388,8 +386,8 @@ creature.
 Its job is to exist as a *type* so a level can ask for breakables without also
 getting enemies. Bump-destructible for free via its `hurtbox`-layer `HitBox`.
 
-> **Naming note:** a few filenames still carry an old `Fse*` prefix
-> (`fse_destructible.gd`, `fse_turret_projectile.gd`); class names don't.
+> **Naming note:** `fse_destructible.gd` still carries an old `Fse*` prefix; its
+> class name doesn't.
 
 ### Enemy AI
 
@@ -409,7 +407,8 @@ player until the clip ends, then chases or fights.
 no BaseManicoppo, since mesh, weapon, actions, clips and sounds all differ and an
 inherited scene can't swap out an inherited model. Share through resources and
 small scenes instead: a `CreatureProfile`, weapon scenes in `objects/enemy/weapons/`
-(`Halberd.tscn` carries its mesh and twirl trails; `Spear.tscn` is the
+(which also holds the
+Gevi-Dava's `BouncingBomb.tscn`; `Halberd.tscn` carries its mesh and twirl trails; `Spear.tscn` is the
 cleaner pattern), and a shared AnimationLibrary of clips, which works across
 models that keep the same armature.
 
@@ -439,8 +438,8 @@ library as `""`; point `EnemyBrain` and `LocomotionAnimator` at it.
 `SpearMani.tscn` is the worked example, and also sets `root_motion_track` for
 root-motion attacks — see `docs/enemy-prototyping.md` › Root motion. (The
 original halberd `Manicoppo.tscn` still uses its own glb's embedded clips.)
-**`WeaponComponent` is deliberately NOT on the base**: ranged fire is one enemy's
-choice, not a property of enemies.
+**Ranged fire is deliberately not on the base**: a creature that throws or shoots
+does it from its own `EnemyAction` (`LaunchBombAction`).
 
 Three ideas hold it together:
 
@@ -789,8 +788,7 @@ Not SSAO, anti-aliasing or the dither.
 
 ### Trails (`Trail3D`, Godot 4.8+)
 
-Use the built-in `Trail3D` for new trails (the `GPUTrail` addon is only still used
-by the legacy `HomingProjectile`). The ribbon follows the node's movement;
+Use the built-in `Trail3D` for trails. The ribbon follows the node's movement;
 gradient and width-curve x = 0 is the head. Billboard alignment (default) ignores
 the owner's tumbling; Local is for blades: the ribbon's width runs along the
 node's **local X** and stays in metres even under a scaled model (tested in 4.8).

@@ -3,7 +3,7 @@ class_name BlastComponent
 
 ## Spawns a blast sphere when the owning destructible dies — the "red" category.
 ##
-## Unlike MovementComponent / WeaponComponent (which are driven each frame by the
+## Unlike MovementComponent (which is driven each frame by the
 ## set_active() lifecycle), the blast is a *death event*: this connects to the
 ## parent Destructible's `died` signal and, when it fires, instantiates a Blast
 ## actor at the corpse and hands it this component's radius + damage. The Blast

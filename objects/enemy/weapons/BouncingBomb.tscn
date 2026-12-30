@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cq8wn3xvmr7tk"]
 
-[ext_resource type="Script" uid="uid://b0akt3xrmw7vq" path="res://objects/weapons/enemy/bouncing_bomb.gd" id="1_bomb"]
+[ext_resource type="Script" uid="uid://b0akt3xrmw7vq" path="res://objects/enemy/weapons/bouncing_bomb.gd" id="1_bomb"]
 [ext_resource type="PackedScene" uid="uid://by8bl5vpsudrv" path="res://objects/enemy/blast/Blast.tscn" id="2_blast"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_bomb"]

@@ -57,9 +57,6 @@ shape = SubResource("CapsuleShape3D_player")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 visible = false
 
-[node name="WeaponSocket" type="Node3D" parent="Model" unique_id=1659372612]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6123047, 0.9638977, -1.3920898)
-
 [node name="dq-hero-dark" parent="Model" unique_id=1968691563 instance=ExtResource("4_iy4hj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 visible = false
