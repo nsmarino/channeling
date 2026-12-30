@@ -42,8 +42,7 @@ collision_layer = 2
 collision_mask = 65
 script = ExtResource("1_player")
 starting_power = 10
-energy_regen = 1.0
-jump_energy_cost = 5.0
+max_energy = 9.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2668393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -117,7 +116,6 @@ collision_mask = 4
 script = ExtResource("3_bump")
 max_damage = 1
 show_hit_callout = false
-energy_cost = 30.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BumpCombat" unique_id=1500000022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -141,7 +139,7 @@ aim_vertical = true
 script = ExtResource("8_dash")
 face_dash_direction = true
 input_action = &"dash"
-energy_cost = 15.0
+energy_cost = 2.0
 usable_in_air = false
 cooldown = 0.4
 

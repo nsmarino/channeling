@@ -1,19 +1,17 @@
 extends CanvasLayer
 
 ## Minimal HUD: a fixed center crosshair and three resource rows polled from the
-## player (power pips, the energy bar, health pips).
+## player (power, energy and health pips).
 ##
 ## Everything is POLLED rather than signal-driven. The player owns its own numbers
 ## and broadcasts nothing about them, so the HUD stays a pure reader — it can be
 ## removed, duplicated or rebuilt without the player knowing it exists.
 
 @export_group("Resource Pips")
-## How many power pips to draw. Keep equal to the player's `max_power` — any pip
-## past it can never fill and just reads as broken.
-@export var power_pips: int = 10
-## How many health pips to draw. Should match the player's `max_hp`.
-@export var health_pips: int = 6
-## Size of a single pip. Width > height gives the ellipse its squash.
+## Every row draws one pip per point of the player's `max_power`, `max_energy` or
+## `max_hp`, and rebuilds itself if that changes.
+##
+## Size of a single coloured-ellipse pip, the fallback for a row without textures. Width > height gives the ellipse its squash.
 @export var pip_size: Vector2 = Vector2(20.0, 14.0)
 @export var pip_spacing: int = 5
 @export var power_color: Color = Color(1.0, 0.82, 0.25)
@@ -51,6 +49,23 @@ extends CanvasLayer
 @export var power_empty_texture: Texture2D = preload("res://ui/hud/health_pip_empty.png")
 ## On-screen size of one power pip.
 @export var power_pip_size: Vector2 = Vector2(20.0, 20.0)
+## Scale a spent power pip shrinks to, over `pip_scale_time` like the health pips.
+@export_range(0.1, 1.0, 0.05) var power_empty_scale: float = 0.8
+
+@export_group("Energy Pips")
+## Shown on a point that is ready to spend. There is one pip per point of the
+## player's `max_energy`.
+@export var energy_full_texture: Texture2D = preload("res://ui/hud/energy_pip_full.png")
+## Fills left to right on the point that is regenerating. It can't be spent until
+## it's complete, when the pip switches to `energy_full_texture`.
+@export var energy_progress_texture: Texture2D = preload("res://ui/hud/energy-pip-in-progress.png")
+## Behind every energy pip.
+@export var energy_empty_texture: Texture2D = preload("res://ui/hud/health_pip_empty.png")
+## On-screen size of one energy pip.
+@export var energy_pip_size: Vector2 = Vector2(24.0, 24.0)
+## Scale of an energy pip that isn't ready to spend, empty or still filling. It
+## changes size in one step, never animated.
+@export_range(0.1, 1.0, 0.05) var energy_empty_scale: float = 0.8
 
 @export_group("Ability Slots")
 ## Lower-right list of the slotted abilities: "1: Power Slam  4 ●", one row per
@@ -96,7 +111,7 @@ extends CanvasLayer
 @export var heal_ability_path: NodePath = ^"HealAbility"
 
 @onready var crosshair: Control = $Crosshair
-@onready var energy_bar: Range = $Resources/Energy
+@onready var energy_row: HBoxContainer = $Resources/EnergyRow
 @onready var power_row: HBoxContainer = $Resources/PowerRow
 @onready var health_row: HBoxContainer = $Resources/HealthRow
 
@@ -105,11 +120,14 @@ var _power_pool: Array[Panel] = []
 var _health_pool: Array[Panel] = []
 var _power_icons: Array[TextureRect] = []
 var _health_icons: Array[TextureRect] = []
+var _energy_bars: Array[TextureProgressBar] = []
 # White twin over each health icon, faded in and out for the hurt flash.
 var _health_flashes: Array[TextureRect] = []
 var _health_tweens: Array[Tween] = []
 var _flash_tween: Tween
 var _shown_hp: int = -1
+var _power_tweens: Array[Tween] = []
+var _shown_power: int = -1
 var _hit_source: Node = null
 
 var _ability_box: VBoxContainer = null
@@ -126,16 +144,48 @@ func _ready() -> void:
 	_player = get_tree().get_first_node_in_group("player")
 	crosshair.visible = true
 	power_row.add_theme_constant_override(&"separation", pip_spacing)
+	energy_row.add_theme_constant_override(&"separation", pip_spacing)
 	health_row.add_theme_constant_override(&"separation", pip_spacing)
+	# A container resets its children's scale whenever it lays them out.
+	power_row.sort_children.connect(func() -> void:
+		if _shown_power >= 0:
+			_scale_icons(_power_icons, _power_tweens, _shown_power, power_empty_scale, false))
+	health_row.sort_children.connect(func() -> void:
+		if _shown_hp >= 0:
+			_scale_icons(_health_icons, _health_tweens, _shown_hp, empty_pip_scale, false))
+	energy_row.sort_children.connect(_update_energy)
+
+
+func _build_power_row(count: int) -> void:
+	_reset_tweens(_power_tweens, count)
+	_shown_power = -1
 	if _has_textures(power_full_texture, power_empty_texture):
-		_build_icons(power_row, _power_icons, power_pips, power_pip_size, power_empty_texture)
+		_build_icons(power_row, _power_icons, count, power_pip_size, power_empty_texture)
 	else:
-		_build_pips(power_row, _power_pool, power_pips, power_color)
+		_build_pips(power_row, _power_pool, count, power_color)
+
+
+func _build_health_row(count: int) -> void:
+	# The old pips are about to go: stop anything animating them, and let the next
+	# reading set the new ones' scales without a tween.
+	if _flash_tween:
+		_flash_tween.kill()
+	_reset_tweens(_health_tweens, count)
+	_shown_hp = -1
 	if _has_textures(health_full_texture, health_empty_texture):
-		_build_icons(health_row, _health_icons, health_pips, health_pip_size, health_empty_texture)
+		_build_icons(health_row, _health_icons, count, health_pip_size, health_empty_texture)
 		_build_health_flashes()
 	else:
-		_build_pips(health_row, _health_pool, health_pips, health_color)
+		_build_pips(health_row, _health_pool, count, health_color)
+
+
+## Stop a row's scale tweens and make room for one per pip.
+func _reset_tweens(tweens: Array[Tween], count: int) -> void:
+	for tween in tweens:
+		if tween:
+			tween.kill()
+	tweens.clear()
+	tweens.resize(count)
 
 
 ## An "ellipse" is a Panel with a StyleBoxFlat whose corner radius exceeds half its
@@ -182,19 +232,22 @@ func _build_icons(row: HBoxContainer, pool: Array[TextureRect], count: int, size
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		icon.texture = empty
+		_keep_pivot_centred(icon, size)
 		row.add_child(icon)
 		pool.append(icon)
 
 
+## Scale a pip about its centre, whatever size its row gives it.
+func _keep_pivot_centred(pip: Control, size: Vector2) -> void:
+	pip.pivot_offset = size * 0.5
+	pip.resized.connect(func() -> void: pip.pivot_offset = pip.size * 0.5)
+
+
 ## Each health icon gets a white silhouette child filling it (so it scales with
-## the icon) and a pivot at its centre, so scale tweens grow and shrink in place.
+## the icon).
 func _build_health_flashes() -> void:
 	_health_flashes.clear()
-	_health_tweens.clear()
 	for icon in _health_icons:
-		icon.pivot_offset = health_pip_size * 0.5
-		# The row may size the icon differently from its minimum; keep the pivot central.
-		icon.resized.connect(func() -> void: icon.pivot_offset = icon.size * 0.5)
 		var flash := TextureRect.new()
 		flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 		flash.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -203,7 +256,26 @@ func _build_health_flashes() -> void:
 		flash.modulate.a = 0.0
 		icon.add_child(flash)
 		_health_flashes.append(flash)
-		_health_tweens.append(null)
+
+
+## Energy pips are little left-to-right progress bars, one per point.
+func _build_energy_bars(count: int) -> void:
+	for bar in _energy_bars:
+		bar.queue_free()
+	_energy_bars.clear()
+	for i in count:
+		var bar := TextureProgressBar.new()
+		bar.custom_minimum_size = energy_pip_size
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar.nine_patch_stretch = true  # scales the textures to the pip's size
+		bar.fill_mode = TextureProgressBar.FILL_LEFT_TO_RIGHT
+		bar.max_value = 1.0
+		bar.step = 0.0  # the default of 1 would round the fill away
+		bar.texture_under = energy_empty_texture
+		bar.texture_progress = energy_progress_texture
+		_keep_pivot_centred(bar, energy_pip_size)
+		energy_row.add_child(bar)
+		_energy_bars.append(bar)
 
 
 func _fill_icons(pool: Array[TextureRect], filled: int, full: Texture2D, empty: Texture2D) -> void:
@@ -227,12 +299,17 @@ func _process(_delta: float) -> void:
 
 
 func _update_health() -> void:
-	if is_instance_valid(_player) and "hp" in _player:
+	if is_instance_valid(_player) and "hp" in _player and "max_hp" in _player:
+		var count: int = int(_player.max_hp)
+		if _health_icons.size() + _health_pool.size() != count:
+			_build_health_row(count)
 		var hp: int = int(_player.hp)
 		_fill_icons(_health_icons, hp, health_full_texture, health_empty_texture)
 		_fill_pips(_health_pool, hp)
 		_connect_hit()
-		_update_health_scales(hp)
+		if hp != _shown_hp:
+			_scale_icons(_health_icons, _health_tweens, hp, empty_pip_scale, _shown_hp >= 0)
+			_shown_hp = hp
 
 
 ## Listen for the player's `hit` (the hurt flash). Re-run each frame since the
@@ -245,26 +322,23 @@ func _connect_hit() -> void:
 
 
 ## Pips that just emptied shrink; pips that just refilled (a heal) grow back.
-## The first reading only sets the scales, so loading in hurt doesn't animate.
-func _update_health_scales(hp: int) -> void:
-	if _health_icons.is_empty() or hp == _shown_hp:
-		return
-	var first: bool = _shown_hp < 0
-	_shown_hp = hp
-	for i in _health_icons.size():
-		var target: float = 1.0 if i < hp else empty_pip_scale
-		var icon: TextureRect = _health_icons[i]
+## The first reading passes `animate` false, so loading in hurt doesn't animate.
+func _scale_icons(icons: Array[TextureRect], tweens: Array[Tween], filled: int,
+		empty_scale: float, animate: bool) -> void:
+	for i in icons.size():
+		var target: float = 1.0 if i < filled else empty_scale
+		var icon: TextureRect = icons[i]
 		if is_equal_approx(icon.scale.x, target):
 			continue
-		if _health_tweens[i]:
-			_health_tweens[i].kill()
-		if first:
+		if tweens[i]:
+			tweens[i].kill()
+		if not animate:
 			icon.scale = Vector2.ONE * target
 			continue
 		var tween: Tween = create_tween()
 		tween.tween_property(icon, "scale", Vector2.ONE * target, pip_scale_time) \
 				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		_health_tweens[i] = tween
+		tweens[i] = tween
 
 
 ## Flash every health pip white, fading out over `hurt_flash_time`.
@@ -284,15 +358,30 @@ func _on_player_hit(_amount: int) -> void:
 
 
 func _update_power() -> void:
-	if is_instance_valid(_player) and "power" in _player:
-		_fill_icons(_power_icons, int(_player.power), power_full_texture, power_empty_texture)
-		_fill_pips(_power_pool, int(_player.power))
+	if is_instance_valid(_player) and "power" in _player and "max_power" in _player:
+		var count: int = int(_player.max_power)
+		if _power_icons.size() + _power_pool.size() != count:
+			_build_power_row(count)
+		var power: int = int(_player.power)
+		_fill_icons(_power_icons, power, power_full_texture, power_empty_texture)
+		_fill_pips(_power_pool, power)
+		if power != _shown_power:
+			_scale_icons(_power_icons, _power_tweens, power, power_empty_scale, _shown_power >= 0)
+			_shown_power = power
 
 
 func _update_energy() -> void:
 	if is_instance_valid(_player) and "energy" in _player and "max_energy" in _player:
-		energy_bar.max_value = _player.max_energy
-		energy_bar.value = _player.energy
+		var count: int = int(_player.max_energy)
+		if _energy_bars.size() != count:
+			_build_energy_bars(count)
+		var energy: float = float(_player.energy)
+		for i in _energy_bars.size():
+			var fill: float = clampf(energy - i, 0.0, 1.0)
+			_energy_bars[i].value = fill
+			_energy_bars[i].texture_progress = energy_full_texture if fill >= 1.0 \
+					else energy_progress_texture
+			_energy_bars[i].scale = Vector2.ONE * (1.0 if fill >= 1.0 else energy_empty_scale)
 
 
 # --- Ability slots ------------------------------------------------------------

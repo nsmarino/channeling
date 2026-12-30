@@ -105,11 +105,12 @@ signal hit(amount: int)
 @export_category("Energy")
 ## Size of the energy pool. Abilities spend from it; it refills over time so
 ## traversal moves (like the Power Dive) are always eventually available.
-@export var max_energy: float = 100.0
-## Energy regained per second.
-@export var energy_regen: float = 20.0
-## Energy spent per jump. The jump is suppressed if you can't afford it.
-@export var jump_energy_cost: float = 8.0
+@export var max_energy: float = 10.0
+## Energy regained per second. It builds up in fractions, but costs are whole
+## points, so a part-filled point can't be spent.
+@export var energy_regen: float = 1.0
+## Energy spent per jump. The jump is suppressed if you can't afford it. 0 = free.
+@export var jump_energy_cost: float = 0.0
 
 @export_category("Sound")
 ## Played when the player lands from the air (a jump, a fall, a bounce). Clear it

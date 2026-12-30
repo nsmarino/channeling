@@ -6,18 +6,18 @@ after it.
 
 ## What energy does today
 
-Energy is a regenerating pool on the player (`max_energy` 100). It gates four
+Energy is a regenerating pool on the player (`max_energy` 10). It gates four
 things, and they are not equally important:
 
 | Gate | Where | Live values | What it does |
 |---|---|---|---|
-| **Ground bumps** | `BumpCombat.energy_cost` | 30 per landed bump | Out of energy, a bump **whiffs**: you bounce off, no damage, no drop. With regen at 10/s that's ~one damaging bump per 3 s — this is the real combat pacing knob. |
-| Jump | `Player.jump_energy_cost` | 20 (main.tscn override; 12 in Player.tscn) | A jump with too little energy is silently swallowed. |
-| Dash | `DashAbility.energy_cost` | 15 | Refused without enough. Also has a 0.4 s cooldown. |
-| Power Slam | `PowerSlam.tscn` `energy_cost` | 40 | Refused without enough. Also costs 4 power; no cooldown. |
+| **Ground bumps** | `BumpCombat.energy_cost` | 3 per landed bump | Out of energy, a bump **whiffs**: you bounce off, no damage, no drop. With regen at 1/s that's ~one damaging bump per 3 s — this is the real combat pacing knob. |
+| Jump | `Player.jump_energy_cost` | 0 | Nothing: jumping is free. |
+| Dash | `DashAbility.energy_cost` | 2 | Refused without enough. Also has a 0.4 s cooldown. |
+| Power Slam | `PowerSlam.tscn` `energy_cost` | 4 | Refused without enough. Also costs 4 power; no cooldown. |
 
-Regen: `energy_regen` 10/s (main.tscn override; 15 in Player.tscn).
-Shown by the white bar between the power and health pips (CombatUI › `Resources/Energy`).
+Regen: `energy_regen` 1/s.
+Shown by the pips between the power and health rows (CombatUI › `Resources/EnergyRow`).
 
 Nothing else reads it: no enemy, pickup or interaction calls `spend_energy` /
 `restore_energy`, and TossExplosive / Heal cost power only.
@@ -26,12 +26,12 @@ Nothing else reads it: no enemy, pickup or interaction calls `spend_energy` /
 
 Play a while with energy effectively off, changing data only:
 
-- On the Player instance in `main.tscn`: `energy_regen` → 1000 (refills instantly).
-- Optionally hide the bar: CombatUI › Resources › Energy › Visible off.
+- On the Player root in `Player.tscn`: `energy_regen` → 1000 (refills instantly).
+- Optionally hide the bar: CombatUI › Resources › EnergyRow › Visible off.
 
 Questions to answer while playing:
 
-1. **Do bumps get spammy?** Without the 30-cost whiff, the only limits are the
+1. **Do bumps get spammy?** Without the 3-cost whiff, the only limits are the
    per-enemy `hit_cooldown` (0.45 s) and `min_bump_speed`. If circling an enemy and
    re-bumping it every half second trivialises fights, bumps need a replacement
    limit (see below) — that's the one decision this whole plan hinges on.
@@ -89,24 +89,22 @@ wanted it needs a new trigger.
 
 ### HUD
 
-- **`ui/CombatUI.tscn`**: delete the `Energy` TextureProgressBar under
-  `Resources` and its two ext_resources (`energy_bar_empty.png`,
-  `energy_bar_full.png`). The health row moves up into its place; check the
+- **`ui/CombatUI.tscn`**: delete the `EnergyRow` under `Resources`. The health row moves up into its place; check the
   `Resources` box offsets and the heal hint still read well.
-- **`ui/combat_ui.gd`**: delete `energy_bar`, `_update_energy()` and its call,
+- **`ui/combat_ui.gd`**: delete the Energy Pips group, `energy_row`, `_energy_bars`,
+  `_build_energy_bars()`, `_update_energy()` and their calls,
   and fix the header comment ("three resource rows").
-- Delete `ui/hud/energy_bar_empty.png` / `energy_bar_full.png` (+ `.import`) once
-  nothing references them.
+- Delete `ui/hud/energy_pip_full.png` / `energy-pip-in-progress.png` (+ `.import`)
+  once nothing references them.
 
 ### Scenes (stale property lines)
 
 Godot ignores properties a script no longer has, but strip them so nothing
 silently comes back if an export is re-added with the same name:
 
-- `objects/player/Player.tscn`: Player `energy_regen`, `jump_energy_cost`;
-  BumpCombat `energy_cost = 30.0`; DashAbility `energy_cost = 15.0`.
-- `objects/abilities/power_slam/PowerSlam.tscn`: `energy_cost = 40.0`.
-- `main.tscn`: the Player override's `energy_regen`, `jump_energy_cost`.
+- `objects/player/Player.tscn`: BumpCombat `energy_cost = 3.0`; DashAbility
+  `energy_cost = 2.0`.
+- `objects/abilities/power_slam/PowerSlam.tscn`: `energy_cost = 4.0`.
 
 Apply the Step 1 cooldown values in the same scenes.
 

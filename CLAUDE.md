@@ -333,6 +333,13 @@ offset moves the spring arm instead).
 Also: `hp`, `energy` (regenerates every frame), `spend_energy()` (all-or-nothing),
 `restore_energy()`, `take_damage()`.
 
+**Energy** is a small pool (`max_energy`; every HUD row draws one pip per
+point of the player's max),
+regenerating 1 per second: bump 3, dash 2 (a dash-through
+bump is free), jump 0. Keep costs whole: `energy` is a float that fills in
+fractions, and the HUD's pips (CombatUI › Energy Pips) show a part-filled point
+as charging, not spendable. Tune these in `Player.tscn`, not as overrides in `main.tscn`.
+
 For cutscenes, portals and interactions: control is a **lock count**
 (cutscene/interaction signals lock and unlock it; `is_control_enabled()` reports
 it and gates `PlayerAbility` / `LockOnComponent`), `place_at(transform)` sets

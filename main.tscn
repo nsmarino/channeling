@@ -120,8 +120,6 @@ air_acceleration = 6.0
 jump_velocity = 3.0
 camera_h_offset = 0.3
 locked_fov = 45.0
-energy_regen = 10.0
-jump_energy_cost = 20.0
 
 [node name="SpringArm3D" parent="Player/CameraPivot" parent_id_path=PackedInt32Array(1500000010, 1118956827) index="0" unique_id=876503036]
 spring_length = 5.0

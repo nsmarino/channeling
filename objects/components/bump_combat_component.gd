@@ -71,7 +71,7 @@ class_name BumpCombatComponent
 @export_group("Energy")
 ## Energy the player spends per landed ground bump. If they can't afford it the
 ## bump deals no damage — they just bounce off (a stub for a future knockdown).
-@export_range(0.0, 100.0, 1.0) var energy_cost: float = 10.0
+@export_range(0.0, 10.0, 1.0) var energy_cost: float = 3.0
 
 @export_group("Rules")
 ## Minimum horizontal speed required to register a bump — standing still and
@@ -93,7 +93,7 @@ class_name BumpCombatComponent
 ##
 ## Both waivers exist because the move already paid, and because a bounce would be
 ## thrown away regardless: a claimed transform ignores knockback, and releasing it
-## clears the timer. Charging energy per bump on top of a 40-energy dive is just a
+## clears the timer. Charging energy per bump on top of a 4-energy dive is just a
 ## second bill for one decision.
 ##
 ## (The name is a slight misnomer now — it means "mid-committed-move", not

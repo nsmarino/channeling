@@ -19,7 +19,7 @@ script = ExtResource("1_slam")
 duration = 1.0
 time_curve = SubResource("Curve_t2uaq")
 impact_damage = 2
-energy_cost = 40.0
+energy_cost = 4.0
 power_cost = 4
 usable_in_air = false
 
