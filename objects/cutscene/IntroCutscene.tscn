@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cihcinvebp1hl" path="res://objects/interaction/interaction.gd" id="1_inter"]
 [ext_resource type="Script" uid="uid://tjiqediqpe6e" path="res://objects/interaction/steps/timeline_step.gd" id="2_timeline"]
 [ext_resource type="Script" uid="uid://cji7vgtoeo8sh" path="res://objects/interaction/steps/event_step.gd" id="3_event"]
-[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="4_mani"]
+[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/manicoppo-variants/AxeMani.tscn" id="4_mani"]
 [ext_resource type="Script" uid="uid://lsepvhxpnqrj" path="res://objects/cutscene/actor_driver.gd" id="5_driver"]
 [ext_resource type="Script" uid="uid://ckm7ovbdbhek" path="res://objects/cutscene/look_at_target.gd" id="6_look"]
 

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://d7ehwnt2w6o6"]
 
 [ext_resource type="Script" uid="uid://bxvhtowap2v4q" path="res://levels/location.gd" id="1_51med"]
-[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="2_g1wle"]
+[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/manicoppo-variants/AxeMani.tscn" id="2_g1wle"]
 [ext_resource type="AudioStream" uid="uid://cuip57nqj36pc" path="res://assets/sounds/music/Voices From Heaven.ogg" id="2_go0hq"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_7x8hi"]
 [ext_resource type="AudioStream" uid="uid://o0wy031u1fcy" path="res://assets/sounds/music/tree-rustle.ogg" id="3_qs0uc"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bov64shegoc1y"]
 
-[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="1_0en22"]
+[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/manicoppo-variants/AxeMani.tscn" id="1_0en22"]
 [ext_resource type="Script" uid="uid://bxvhtowap2v4q" path="res://levels/location.gd" id="1_61j4x"]
 [ext_resource type="Texture2D" uid="uid://c58clyh2d4y0j" path="res://assets/kenney_prototype-textures/PNG/Light/texture_06.png" id="1_xw4mq"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="2_d1bev"]

@@ -71,6 +71,16 @@ billboard_keep_scale = true
 material = SubResource("StandardMaterial3D_burst")
 size = Vector2(0.6, 0.6)
 
+[sub_resource type="Curve" id="Curve_trail_width"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_trail_glow"]
+colors = PackedColorArray(1, 0.2, 0.06, 0.9, 0.6, 0.02, 0, 0)
+
+[sub_resource type="Gradient" id="Gradient_trail_core"]
+colors = PackedColorArray(1, 0.85, 0.5, 1, 1, 0.4, 0.1, 0)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
 transparency = 1
 cull_mode = 2
@@ -82,21 +92,13 @@ material = SubResource("StandardMaterial3D_flash")
 radius = 1.0
 height = 2.0
 
-[sub_resource type="Curve" id="Curve_trail_width"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="Gradient" id="Gradient_trail_glow"]
-colors = PackedColorArray(1, 0.2, 0.06, 0.9, 0.6, 0.02, 0, 0)
-
-[sub_resource type="Gradient" id="Gradient_trail_core"]
-colors = PackedColorArray(1, 0.85, 0.5, 1, 1, 0.4, 0.1, 0)
-
 [node name="ExplosiveOrb" type="RigidBody3D" unique_id=741176630]
 collision_layer = 0
 physics_material_override = SubResource("PhysicsMaterial_orb")
 continuous_cd = true
 script = ExtResource("1_orb")
+blast_radius = 3.0
+detonate_on_contact = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=387611256]
 shape = SubResource("SphereShape3D_body")
@@ -134,25 +136,27 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_burst")
 draw_pass_1 = SubResource("QuadMesh_burst")
 
-[node name="TrailGlow" type="Trail3D" parent="."]
+[node name="TrailGlow" type="Trail3D" parent="." unique_id=1181934364]
 cast_shadow = 0
-material_mode = 1
+custom_aabb = AABB(-0.34, -0.34, -0.34, 0.68, 0.68, 0.68)
 lifetime = 0.45
-min_section_length = 0.05
 width = 0.34
 width_curve = SubResource("Curve_trail_width")
 color_gradient = SubResource("Gradient_trail_glow")
-
-[node name="TrailCore" type="Trail3D" parent="."]
-cast_shadow = 0
 material_mode = 1
-lifetime = 0.22
 min_section_length = 0.05
+
+[node name="TrailCore" type="Trail3D" parent="." unique_id=1247365130]
+cast_shadow = 0
+custom_aabb = AABB(-0.14, -0.14, -0.14, 0.28, 0.28, 0.28)
+lifetime = 0.22
 width = 0.14
 width_curve = SubResource("Curve_trail_width")
 color_gradient = SubResource("Gradient_trail_core")
+material_mode = 1
+min_section_length = 0.05
 
-[node name="Streaks" parent="." instance=ExtResource("3_streaks")]
+[node name="Streaks" parent="." unique_id=672636281 instance=ExtResource("3_streaks")]
 
 [node name="RadiusFlash" type="MeshInstance3D" parent="." unique_id=839915451]
 visible = false

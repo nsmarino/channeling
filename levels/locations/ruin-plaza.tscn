@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cyiesrm1qu2pu"]
 
 [ext_resource type="Script" uid="uid://bxvhtowap2v4q" path="res://levels/location.gd" id="1_c0j6b"]
-[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/Manicoppo.tscn" id="2_1rj6g"]
+[ext_resource type="PackedScene" uid="uid://dgi7xys3gdr48" path="res://objects/enemy/enemies/manicoppo-variants/AxeMani.tscn" id="2_1rj6g"]
 [ext_resource type="PackedScene" uid="uid://3a5vsm8dbex" path="res://assets/models/bluff/triangle-rock.glb" id="3_imy7w"]
 [ext_resource type="Script" uid="uid://c23bju7icb7y1" path="res://objects/enemy/enemy_coordinator.gd" id="3_isso1"]
 [ext_resource type="Material" uid="uid://yirvmdqa734w" path="res://vfx/materials/basic_water.tres" id="4_4qowd"]

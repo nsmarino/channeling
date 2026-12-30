@@ -437,7 +437,7 @@ the enemy, not the one inside a glb) with `root_node` on the model and that
 library as `""`; point `EnemyBrain` and `LocomotionAnimator` at it.
 `SpearMani.tscn` is the worked example, and also sets `root_motion_track` for
 root-motion attacks — see `docs/enemy-prototyping.md` › Root motion. (The
-original halberd `Manicoppo.tscn` still uses its own glb's embedded clips.)
+original halberd Manicoppo, `AxeMani.tscn`, still uses its own glb's embedded clips.)
 **Ranged fire is deliberately not on the base**: a creature that throws or shoots
 does it from its own `EnemyAction` (`LaunchBombAction`).
 
