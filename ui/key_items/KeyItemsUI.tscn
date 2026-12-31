@@ -24,6 +24,8 @@ shader_parameter/opacity = 0.85
 [node name="KeyItemsUI" type="CanvasLayer" unique_id=180915348]
 script = ExtResource("1_ui")
 glow_material = SubResource("ShaderMaterial_glow")
+open_hint_text = ""
+close_hint_text = ""
 
 [node name="Vignette" type="ColorRect" parent="." unique_id=858883552]
 material = SubResource("ShaderMaterial_vignette")
@@ -47,6 +49,7 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Hint" type="Label" parent="." unique_id=1348746237]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0

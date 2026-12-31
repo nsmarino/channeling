@@ -33,7 +33,7 @@ shape = SubResource("SphereShape3D_y42o1")
 
 [node name="Interaction" type="Area3D" parent="." unique_id=1154128111]
 script = ExtResource("1_7fdg1")
-prompt_text = "[O] Examine"
+prompt_text = "Examine"
 metadata/_custom_type_script = "uid://cihcinvebp1hl"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction" unique_id=1587985013]

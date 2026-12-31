@@ -40,7 +40,7 @@ shape = SubResource("CapsuleShape3D_body")
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_ttyct")
-prompt_text = "[O] Chat"
+prompt_text = "Chat"
 unless_flag = &"gave_ember_to_bird"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interaction" unique_id=2140612266]

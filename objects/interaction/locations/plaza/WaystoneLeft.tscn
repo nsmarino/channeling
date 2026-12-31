@@ -14,7 +14,7 @@ radius = 2.0
 
 [node name="Interaction" type="Area3D" parent="." unique_id=1186851324]
 script = ExtResource("1_jgm17")
-prompt_text = "[O] Examine"
+prompt_text = "Examine"
 unless_flag = &"placed_focal_ceramic"
 metadata/_custom_type_script = "uid://cihcinvebp1hl"
 
@@ -43,7 +43,7 @@ metadata/_custom_type_script = "uid://bfi0epqsf3rut"
 
 [node name="Interaction2" type="Area3D" parent="." unique_id=1856174416]
 script = ExtResource("1_jgm17")
-prompt_text = "[O] Examine"
+prompt_text = "Examine"
 required_flag = &"placed_focal_ceramic"
 metadata/_custom_type_script = "uid://cihcinvebp1hl"
 

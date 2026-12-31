@@ -17,6 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+default_key = ""
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=771171504]
 layout_mode = 1

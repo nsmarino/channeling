@@ -35,6 +35,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_script")
+continue_key_text = ""
 hint_blink_period = 2.0
 
 [node name="Vignette" type="ColorRect" parent="." unique_id=294221692]

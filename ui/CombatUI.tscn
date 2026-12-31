@@ -13,6 +13,8 @@ script = ExtResource("1_combat_ui_script")
 health_pip_size = Vector2(32, 32)
 empty_pip_scale = 0.6
 power_pip_size = Vector2(24, 24)
+show_ability_slots = false
+show_heal_hint = false
 
 [node name="Crosshair" type="Control" parent="." unique_id=2020455207]
 layout_mode = 3

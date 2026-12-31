@@ -73,7 +73,10 @@ It covers the action system, the component map, testing practice and the traps.
   narration and choices.
   The PromptBox is a port of the Svelte prototype's `.interaction-prompt` (CSS px
   × 1.5): a prompt written `[O] Examine` shows "Examine" in the box and "O" on the
-  keycap. Its font is `assets/fonts/SourceSans3-Regular.ttf`.
+  keycap. Keys are left out for now (prompts are plain "Examine", and PromptBox's
+  `default_key` and DialogueBox's `continue_key_text` are empty, which hides both
+  keycaps) until the hints can follow the
+  active input device. Its font is `assets/fonts/SourceSans3-Regular.ttf`.
 - **`ui/portal_label/`** — `PortalLabel`, instanced in DialogueUI: the PromptBox's
   look without a keycap, showing the nearest portal's `label_text`.
 - **`ui/styles/`** — pieces shared by both boxes: `keycap.tres`,
@@ -732,7 +735,7 @@ player. The brain collects regions from the actions that reference them.
 Keyboard + gamepad throughout. `move_*` (WASD **and** IJKL), `jump`, `look_*`,
 `lock_on` (R3), `attack` (LMB / R2), `dash` (H / LB), `heal` (P),
 `ability_1` (`[` / X), `ability_2` (`'`; no pad button yet), `interact`
-(O / E / Y; prompts are written `[O]`), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
+(O / E / Y), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
 `key_item_prev` / `key_item_next` (← → / d-pad left, right).
 
 ### Collision layers
