@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://objects/enemy/weapons/Spear.tscn" id="7_spear"]
 [ext_resource type="AudioStream" uid="uid://dtedb8gknlwjh" path="res://assets/sounds/mani-bark.wav" id="8_bark"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_e61jf"]
+radius = 0.6777344
+
 [sub_resource type="Gradient" id="Gradient_gxuc1"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.5, 1)
@@ -24,6 +27,10 @@ fill_to = Vector2(0.95, 0.5)
 [node name="SpearMani" unique_id=1726509542 instance=ExtResource("1_c3ksh")]
 profile = ExtResource("3_profile")
 max_hp = 5
+
+[node name="CollisionShape3D" parent="HitBox" parent_id_path=PackedInt32Array(220957451) index="0" unique_id=173155320]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0000001, 0)
+shape = SubResource("CapsuleShape3D_e61jf")
 
 [node name="MovementComponent" parent="." index="1" unique_id=1586329003]
 pattern = ExtResource("4_wander")
