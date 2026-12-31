@@ -1,0 +1,66 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dsvuuh4hhigg4"]
+
+[ext_resource type="Shader" uid="uid://b3tw52frfgy7g" path="res://vfx/shaders/terrain.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://d0ej511i7cvg" path="res://assets/textures/terrain/rock_face_03_diff_1k.jpg" id="2_rock"]
+[ext_resource type="Texture2D" uid="uid://bpfv0aii61gfh" path="res://assets/textures/terrain/rocky_trail_diff_1k.jpg" id="3_talus"]
+[ext_resource type="Texture2D" uid="uid://c35rfvw06ut7n" path="res://assets/textures/terrain/sandstone_cracks_diff_1k.jpg" id="4_sand"]
+[ext_resource type="Texture2D" uid="uid://b128shsdl11st" path="res://assets/textures/terrain/brown_mud_leaves_01_diff_1k.jpg" id="5_mud"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_blobs"]
+seed = 3
+frequency = 0.125
+fractal_type = 0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_blobs"]
+noise = SubResource("FastNoiseLite_blobs")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/object_space = false
+shader_parameter/texture_size = 1.0
+shader_parameter/patch_size = 1.0
+shader_parameter/projection_sharpness = 6.0
+shader_parameter/saturation = 0.999999977648
+shader_parameter/brightness = 0.999999977648
+shader_parameter/slope_start = 30.0
+shader_parameter/slope_end = 50.0
+shader_parameter/slope_breakup = 12.0
+shader_parameter/noise_tex = SubResource("NoiseTexture3D_blobs")
+shader_parameter/noise_cells = 8.0
+shader_parameter/rock_tex = ExtResource("2_rock")
+shader_parameter/rock_metres = 12.0
+shader_parameter/rock_tint = Color(0.8392, 0.5961, 0.5961, 1)
+shader_parameter/rock_shade = 0.78
+shader_parameter/rock_shade_metres = 9.5
+shader_parameter/talus_tex = ExtResource("3_talus")
+shader_parameter/talus_metres = 9.5
+shader_parameter/talus_tint = Color(0.8766, 0.4916, 0.4573, 0.875)
+shader_parameter/talus_shade = 1.0
+shader_parameter/talus_shade_metres = 7.2
+shader_parameter/talus_opacity = 1.0
+shader_parameter/talus_patch_metres = 5.9
+shader_parameter/talus_low = 0.0
+shader_parameter/talus_high = 1.0
+shader_parameter/talus_slope = 0.5
+shader_parameter/sand_tex = ExtResource("4_sand")
+shader_parameter/sand_metres = 9.5
+shader_parameter/sand_tint = Color(0.6882, 0.6281, 0.5822, 0.906)
+shader_parameter/sand_shade = 0.56
+shader_parameter/sand_shade_metres = 8.5
+shader_parameter/sand_opacity = 1.0
+shader_parameter/sand_patch_metres = 11.8
+shader_parameter/sand_low = 0.4
+shader_parameter/sand_high = 0.62
+shader_parameter/sand_slope = 1.0
+shader_parameter/mud_tex = ExtResource("5_mud")
+shader_parameter/mud_metres = 19.0
+shader_parameter/mud_tint = Color(0.2928, 0.674, 0.6414, 1)
+shader_parameter/mud_opacity = 0.55
+shader_parameter/mud_patch_metres = 4.8
+shader_parameter/mud_low = 0.46
+shader_parameter/mud_high = 0.98
+shader_parameter/mud_slope = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/specular = 0.2

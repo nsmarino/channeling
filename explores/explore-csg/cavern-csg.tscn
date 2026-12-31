@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cnvt7rujw6daj"]
+
+[ext_resource type="Material" uid="uid://tjjunjy1k8td" path="res://vfx/materials/terrain-cavern.tres" id="1_4pl5g"]
+
+[node name="CavernCsg" type="Node3D" unique_id=1369197074]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=452690255]
+material_override = ExtResource("1_4pl5g")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1739081288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -3.5)
+size = Vector3(3, 1, 10)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1939562545]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.2, -0.5, -15.4)
+size = Vector3(20, 1, 15)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1267323911]
+transform = Transform3D(-4.304731e-08, -0.17364818, 0.9848077, -7.590403e-09, 0.9848077, 0.17364818, -1, 0, -4.371139e-08, 9.400001, -0.099999994, -6.9)
+size = Vector3(3, 1, 10)

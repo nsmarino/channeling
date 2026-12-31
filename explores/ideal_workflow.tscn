@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://d3e3nvnmib746"]
+
+[ext_resource type="Material" uid="uid://dsvuuh4hhigg4" path="res://vfx/materials/terrain.tres" id="1_terrain"]
+[ext_resource type="PackedScene" uid="uid://d1bf7eukaq41k" path="res://assets/models/character/fse-pawn.glb" id="2_pawn"]
+
+[node name="IdealWorkflow" type="Node3D" unique_id=1976262866]
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1437671202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=648563996]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 12, 0)
+shadow_enabled = true
+
+[node name="ScalePawn" parent="." unique_id=1692975436 instance=ExtResource("2_pawn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=533782880]
+material_override = ExtResource("1_terrain")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=902556495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.367096, -0.5, -1.7543945)
+size = Vector3(6.8223267, 1, 12.008789)
+
+[node name="Ground" type="CSGBox3D" parent="CSGCombiner3D" unique_id=869949150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+size = Vector3(48, 2, 48)
+
+[node name="BackWall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1807665179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -21)
+size = Vector3(48, 8, 6)
+
+[node name="BackWall2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=558839060]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, -1, -20)
+size = Vector3(48, 8, 6)
+
+[node name="Ledge" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1582723311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, -10)
+size = Vector3(14, 3, 16)
+
+[node name="Ramp15" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1907131032]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0.552313, -8)
+size = Vector3(4.5, 1, 8)
+
+[node name="Ramp30" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1688920084]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 5.5, 1.56699, -8)
+size = Vector3(4.5, 1, 8)
+
+[node name="Ramp45" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1500227407]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 11, 2.47487, -8)
+size = Vector3(4.5, 1, 8)
+
+[node name="Ramp60" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1238251922]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 16.5, 3.2141, -8)
+size = Vector3(4.5, 1, 8)
+
+[node name="Step1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=162288247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.25, 1.5)
+size = Vector3(5, 0.5, 1)
+
+[node name="Step2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1904633855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.5, 0.9)
+size = Vector3(5, 1, 1)
+
+[node name="Step3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1099917037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0.75, 0.3)
+size = Vector3(5, 1.5, 1)
+
+[node name="Step4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1766358331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1, -0.3)
+size = Vector3(5, 2, 1)
+
+[node name="Step5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=634836507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.25, -0.9)
+size = Vector3(5, 2.5, 1)
+
+[node name="Step6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1493662250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 1.5, -1.5)
+size = Vector3(5, 3, 1)
+
+[node name="Boulder" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=211354012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0.8, 6)
+radius = 3.0
+radial_segments = 24
+rings = 12
+
+[node name="Pillar" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=436835654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3, 8)
+radius = 1.2
+height = 6.0
+sides = 20
+
+[node name="Tunnel" type="CSGBox3D" parent="CSGCombiner3D" unique_id=343107963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -21)
+operation = 2
+size = Vector3(6, 4, 8)

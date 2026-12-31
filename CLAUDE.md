@@ -746,6 +746,32 @@ Layer 3 is `hurtbox`, not `enemy` — breakables and props need it too. Enemy
 makes a bump land cleanly); set layer 1 only when something should physically
 block, like the Essurou.
 
+### Terrain material (`vfx/shaders/terrain.gdshader`)
+
+Level ground and rock, on CSG or baked meshes, with no UVs: triplanar from world
+position. `vfx/materials/terrain.tres` is the first set; duplicate it for another
+area's look. Four layers (Rock everywhere, then Talus, Sand, Mud in patches of 3D
+noise); `*_slope` thins a layer on faces steeper than Slope's angles, so walls and
+ceilings go to rock. Put it in a CSGCombiner3D's **Material Override** and every
+shape under it gets it. Turn on `object_space` for anything that moves, or the
+texture slides across it. Ported from the Ucupaint material in the Blender repo's
+`tools/tetro-reference.blend`; Blender's AgX view mutes colour, which Grade
+(`saturation`, `brightness`) stands in for. Textures: `assets/textures/terrain/`.
+Test scene: `explores/ideal_workflow.tscn` (ramps at 15/30/45/60 degrees for tuning Slope).
+
+### Baking CSG (`addons/csg_bake/`)
+
+Block a level out in CSG in **its own scene**, then press **Bake CSG** in the 3D
+toolbar: it writes `<scene>_baked.scn` beside it, and the level instances that.
+Each top-level combiner becomes one piece (StaticBody3D with a mesh and concave
+collision), keeping its place, Material Override, collision layers and groups.
+Everything else in the CSG scene (lights, spawns, props) is left out, and so is
+hidden CSG. Use one combiner per area, so off-screen ones are culled. Shift-click
+adds lightmap UVs. Never edit a baked scene: change the CSG and bake again, then
+re-bake the level's navmesh. Instance it at the level's origin, or world-projected
+materials (terrain) won't line up with the CSG scene. `csg_baker.gd` does the work
+and runs in-game too, for testing; it refuses to overwrite a scene it didn't bake.
+
 ### Wind sway (`vfx/`)
 
 Plants and other soft props sway via `vfx/shaders/wind_sway.gdshader`, a port of
