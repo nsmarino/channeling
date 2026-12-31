@@ -292,7 +292,8 @@ ending it**, including on abort, or the player is frozen until a restart.
 **Poses** (`objects/components/player_animator.gd`, the Player's
 `PlayerAnimator`): each physics frame it takes the first match of Fallen
 (`is_dead()`) > DashForward (dash busy) > HurtBounce / AttackBounce
-(`get_bounce()`, while a knockback lasts) > Idle, and crossfades to that clip on
+(`get_bounce()`, while a knockback lasts) > RunCycle (grounded and faster than
+`run_threshold`) > Idle, and crossfades to that clip on
 the model's AnimationPlayer. Gameplay code never plays the player's clips; add a
 state there instead. A clip the model lacks shows Idle and warns once. Clips are
 Actions in `characters/eu/eu-rig1.blend` (Blender repo), exported with Auto-Rig
@@ -302,8 +303,19 @@ pose stays stuck in the last one). An AnimationTree is planned once there are
 walk/run clips to blend. Both are set for the current clips; a new clip needs its
 own Loop setting. The halberd hangs on Model › `HalberdSocket`, a
 BoneAttachment3D on `RightHand`; adjust its `AuxScene` child to change the grip.
-`hide_weapons_in` lists the poses that hide it (Fallen). A cutscene can pin a pose
-with `hold_state()` / `release_state()`.
+A second copy hangs on `HalberdBackSocket` (`UpperChest`); PlayerAnimator shows one
+or the other. `draw_weapons_in` lists the poses with it in hand (dash, both
+bounces), `draw_weapons_for` the abilities that also draw it (SpinSlash, which has
+no pose), and `hide_weapons_in` the poses that hide it (Fallen); otherwise it is on
+the back. It goes back `sheathe_delay` after the move. A cutscene can pin a pose
+with `hold_state()` / `release_state()`. Append new states to the END of the
+`State` enum: the weapon lists save them as numbers.
+
+The run's playback speed follows the player's: actual speed / `run_clip_speed`
+(4.5 m/s, how fast a planted foot travels in the clip). Re-measure it if the
+stride changes, or the feet slide. In the air the player shows Idle after
+`run_air_grace` (no jump clip yet), and locked-on strafing still plays the
+forward run (no strafe clips yet).
 
 **Death**: at 0 HP the player locks control for good, cuts its abilities short
 (`set_active(false)`) and lies fallen for `death_hold` (3 s, the last

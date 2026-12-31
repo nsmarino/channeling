@@ -53,7 +53,7 @@ shape = SubResource("CapsuleShape3D_player")
 [node name="eu" parent="Model" unique_id=1910086142 instance=ExtResource("5_4d57e")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="Model/eu/root" parent_id_path=PackedInt32Array(1910086142, 686041531) index="0" unique_id=432408089]
+[node name="Skeleton3D" parent="Model/eu/root" parent_id_path=PackedInt32Array(1910086142, 1225179488) index="0" unique_id=1131074398]
 bones/1/position = Vector3(0.0025887515, 0.89393044, -0.07532912)
 bones/1/rotation = Quaternion(-1.1141201e-07, -3.5415308e-06, -0.021882528, 0.99976057)
 bones/2/rotation = Quaternion(0.8040747, 0.13466124, 0.576963, 0.049435496)
@@ -83,7 +83,7 @@ bones/28/rotation = Quaternion(0.04645317, -0.05401606, 0.036297876, 0.99679834)
 bones/29/rotation = Quaternion(-9.332428e-08, -0.12932731, -6.856853e-08, 0.991602)
 bones/30/rotation = Quaternion(1.06443785e-07, 0.18470517, -4.042364e-08, 0.982794)
 
-[node name="AnimationPlayer" parent="Model/eu" index="1" unique_id=729631492]
+[node name="AnimationPlayer" parent="Model/eu" index="1" unique_id=1831113167]
 autoplay = &"Idle"
 
 [node name="HalberdSocket" type="BoneAttachment3D" parent="Model" unique_id=765351825]
@@ -94,6 +94,15 @@ external_skeleton = NodePath("../eu/root/Skeleton3D")
 
 [node name="AuxScene" parent="Model/HalberdSocket" unique_id=249640567 instance=ExtResource("4_ijwuf")]
 transform = Transform3D(-0.0006882488, 0.0023743797, -0.0016995983, 0.0023235218, 0.0015028984, 0.0011586807, 0.0017684908, -0.0010505309, -0.0021837638, 0.061792955, 0.038523972, -0.10948604)
+
+[node name="HalberdBackSocket" type="BoneAttachment3D" parent="Model" unique_id=1204417733]
+bone_name = "UpperChest"
+bone_idx = 16
+use_external_skeleton = true
+external_skeleton = NodePath("../eu/root/Skeleton3D")
+
+[node name="AuxScene" parent="Model/HalberdBackSocket" unique_id=1204417734 instance=ExtResource("4_ijwuf")]
+transform = Transform3D(-0.0011335223, -0.0027776116, 0, 0.0027274997, -0.0011130722, -0.00056728633, 0.0005252336, -0.00021434392, 0.0029458762, 0.22258882, -0.6086754, -0.27164996)
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1118956827]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -151,6 +160,7 @@ mesh_root_path = NodePath("../Model")
 
 [node name="ModelSway" type="Node" parent="." unique_id=618335865]
 script = ExtResource("9_sway")
+lean_degrees = 1.0
 dash_lean_degrees = 8.0
 
 [node name="HealAbility" type="Node" parent="." unique_id=1276619008]
