@@ -159,11 +159,21 @@ func _pick_state() -> State:
 
 
 func _ground_speed() -> float:
+	var driven: float = _driven_speed()
+	if driven >= 0.0:
+		return driven
 	return Vector2(_body.velocity.x, _body.velocity.z).length() if _body else 0.0
 
 
 func _is_running() -> bool:
-	return _body != null and _air_time <= run_air_grace and _ground_speed() > run_threshold
+	# A puppeted body doesn't run its own floor check, so don't ask it.
+	var grounded: bool = _air_time <= run_air_grace or _driven_speed() >= 0.0
+	return _body != null and grounded and _ground_speed() > run_threshold
+
+
+## Speed a cutscene is walking the player at, or < 0 when none is.
+func _driven_speed() -> float:
+	return float(_body.call("get_driven_speed")) if _body else -1.0
 
 
 ## The run keeps pace with the player; every other clip plays as authored.

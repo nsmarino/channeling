@@ -30,13 +30,10 @@ It covers the action system, the component map, testing practice and the traps.
 - **`levels/`** — `main.gd` (loads the location, swaps it on portal travel,
   registers player + location with `GameManager`), `location.gd` (the optional
   `Location` root script: notes + overrides), `template_scene.tscn` (copy it to
-  start a new location), and the locations in two folders:
+  start a new location), and the locations:
   - `locations/` — the game's places, each a template copy worked on in
     parallel: `cliff-route`, `coppo-cavern`, `ruin-plaza`, `shaft-grove`,
-    `sorrow-pool`, `thorn-thicket` (Main's current `active_scene`).
-  - `explore/` — test and prototype levels: `hamptons_scene.tscn` (where the
-    SmolderingEmber and BabyBird examples are placed), `proto_scene.tscn` (the
-    original prototype, with IntroCutscene) and `duped_scene.tscn`.
+    `sorrow-pool`, `thorn-thicket`. Main's `active_scene` picks which one runs.
 - **`placeholder/`** — untextured blockout geometry and placeholder creature
   models.
 - **`objects/`**
@@ -59,7 +56,7 @@ It covers the action system, the component map, testing practice and the traps.
   - `interaction/` — `Interaction` + its step nodes (talk to NPCs; see below),
     and `key-items/` (pickup scenes such as `SmolderingEmber`; see Key items).
   - `level/` — `TriggerRegion`, `Portal`, level-authoring pieces.
-  - `cutscene/` — `ExampleCutscene` and `IntroCutscene` (Interactions; see
+  - `cutscene/` — `ExampleCutscene` (an Interaction; see
     below), `RespawnCutscene` (see Player › Respawn), `ActorDriver`, `LookAtTarget`.
   - `pickups/`.
 - **`autoloads/`** — `Events`, `GameManager`, `Cinematic`, `Inventory`.
@@ -220,8 +217,8 @@ swap; a spawn name that doesn't exist warns and falls back to `PlayerSpawn`.
 
 **Where things sit vs. the navmesh.** A NavigationAgent3D uses the world's shared
 navigation map, which every NavigationRegion3D publishes into — an enemy does
-*not* need to be under a region to path on its navmesh (IntroCutscene's
-Manicoppo lives under `Cutscenes`). A region's children only matter as **bake
+*not* need to be under a region to path on its navmesh (one can
+live under a `Cutscenes` node). A region's children only matter as **bake
 input**. Bake from **Static Colliders on layers 1 and 7** (`geometry_parsed_geometry_type
 = 1`, `geometry_collision_mask = 65`; the template ships this way): the default,
 "Mesh Instances", treats every visible mesh under the region as an obstacle, so an
@@ -244,9 +241,8 @@ location file plays that location with the player and HUD — but J-clicking in 
 non-location scene (e.g. `Player.tscn`) would try to load it as a location.
 
 **LightmapGI bakes** write into the `LightmapGIData` already assigned. A location
-saved from an existing branch inherits that file (`proto_scene` still bakes into
-`main.lmbake`); clear `light_data` on a new location's LightmapGI before its first
-bake or it will overwrite another location's lightmap.
+saved from an existing branch inherits that file; clear `light_data` on a new location's LightmapGI before its
+first bake or it will overwrite another location's lightmap.
 
 ### Player (`objects/player/`)
 
@@ -575,8 +571,9 @@ Camera transitions (Interaction › Camera) come in both directions, each `BLEND
   drops the letterbox while dark, and is skipped when no step moved the camera,
   so a plain conversation never flashes to black.
 
-**Cutscenes with actors** — `objects/cutscene/IntroCutscene.tscn` is the worked
-example. Any actor — enemy, NPC, **the player** — is puppeted the same way: a
+**Cutscenes with actors** — ruin-plaza's `TutorialPoolCutscene` is the worked
+example; it is built in the level, so its timeline can reach the placed enemy and
+be scrubbed against the real geometry. Any actor — enemy, NPC, **the player** — is puppeted the same way: a
 `PathFollow3D` (`rotation_mode` Y; -Z faces along the path) carries an
 **`ActorDriver`**, the timeline keys the follower's `progress_ratio`, and keys the
 driver's `driving` **on at the start and off at the end**. The driver copies its
@@ -586,22 +583,31 @@ position and facing onto the actor (`actor` path, or `actor_group` such as
 else the actor itself. It's off by default on purpose: a RemoteTransform3D pushes
 for as long as it exists and pins its target forever.
 
-The actor must not be moving itself: an enemy asleep in `MANUAL` activation (an
-`EventStep` connected to its `activate()` wakes it afterwards), or the player held
+The actor must not be moving itself: an enemy asleep in `MANUAL` activation (a
+`FlagWakeEnemy` wakes it afterwards, see below), or the player held
 by the Interaction's **`puppet_player`**, which claims `begin_scripted_move` for
 the run and releases it on finish and when freed mid-run. Clips play on an
 **animation playback track** aimed at the actor's AnimationPlayer (plus a method
 key setting `playback_default_blend_time` so switches crossfade). Pace walks at
 the actor's in-game speed (3 m/s for the Manicoppo) or feet slide, and end paths
 on the navmesh. Note the player snaps to its path start at the clip's first frame
-— put an enter FADE over that.
+— put an enter FADE over that. The driver reports its speed to the player
+(`set_driven_speed`), so a puppeted player runs or stands by itself; walk it at
+4.5 m/s, and don't key its clips.
+
+**`FlagWakeEnemy`** (`objects/level/flag_wake_enemy.gd`) is how a cutscene borrows
+a normal enemy: it sleeps (`MANUAL`) until `flag` is set, then wakes by distance as
+usual. An EventStep at the end of the cutscene sets the flag, and the Interaction's
+`unless_flag` is the same one. Hitting the enemy or entering `wake_region` (the way
+in that misses the cutscene) sets it too, and a flag set on load wakes it, so it is
+never left asleep.
 
 **`LookAtTarget`** (child of a Camera3D) keeps the camera aimed at a node (or a
 group) every frame while it's active, optional `smoothing`; it stands aside while
 an Interaction blend owns the camera, and a blend *into* a tracking camera lands on
 the LookAtTarget's aim (read every step) rather than the camera's placed rotation,
 so there's no snap when it takes over. Parent the camera to a PathFollow3D for a
-tracking shot — IntroCutscene's CamB rides the player's follower behind the
+tracking shot — TutorialPoolCutscene's CamB rides the player's follower behind the
 shoulder and looks at the approaching Manicoppo.
 
 **Hand-writing transforms in `.tscn`:** Godot writes a `Transform3D` basis **row

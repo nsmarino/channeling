@@ -19,7 +19,10 @@ class_name ActorDriver
 ## Copy position and facing while on. Key this in the timeline.
 @export var driving: bool = false:
 	set(value):
+		if driving and not value:
+			_report_speed(-1.0)
 		driving = value
+		_last_position = Vector3.INF
 		if driving and is_inside_tree():
 			_apply()
 ## The actor to drive.
@@ -32,6 +35,9 @@ class_name ActorDriver
 ## Turn the actor (yaw only) to face along this node's -Z.
 @export var drive_facing: bool = true
 
+# Where we were last frame, for the speed (INF = just started, so no speed yet).
+var _last_position: Vector3 = Vector3.INF
+
 
 func _ready() -> void:
 	# Fires whenever our GLOBAL transform changes — including when the parent
@@ -42,6 +48,29 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSFORM_CHANGED and driving:
 		_apply()
+
+
+## Tell the actor how fast it is being walked, for one that picks its own pose (the
+## player runs or stands). Enemies get their clips from the timeline instead.
+func _process(delta: float) -> void:
+	if not driving or delta <= 0.0:
+		return
+	var moved: Vector3 = global_position - _last_position if _last_position.is_finite() else Vector3.ZERO
+	moved.y = 0.0
+	_last_position = global_position
+	_report_speed(moved.length() / delta)
+
+
+# Freed mid-cutscene: the player outlives us, so let go of its pose.
+func _exit_tree() -> void:
+	if driving:
+		_report_speed(-1.0)
+
+
+func _report_speed(speed: float) -> void:
+	var target: Node3D = get_actor() if is_inside_tree() else null
+	if target and target.has_method("set_driven_speed"):
+		target.call("set_driven_speed", speed)
 
 
 func get_actor() -> Node3D:

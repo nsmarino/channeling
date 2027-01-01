@@ -172,6 +172,8 @@ var _scripted_move: bool = false
 ## begin_scripted_move().
 var _scripted_owner: Object = null
 var _scripted_claimed: bool = false
+## See set_driven_speed().
+var _driven_speed: float = -1.0
 
 var _pivot: Node3D = null
 var _model: Node3D = null
@@ -341,6 +343,16 @@ func is_control_enabled() -> bool:
 ## this rather than the body when a cutscene walks the player.
 func get_facing_node() -> Node3D:
 	return _model
+
+
+## How fast an ActorDriver is walking us (m/s), or < 0 when none is. A puppeted
+## body has no velocity of its own, so PlayerAnimator reads this to run.
+func set_driven_speed(speed: float) -> void:
+	_driven_speed = speed
+
+
+func get_driven_speed() -> float:
+	return _driven_speed
 
 
 ## The camera the player normally sees through — interactions blend back to it.
