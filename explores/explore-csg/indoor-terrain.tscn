@@ -36,6 +36,11 @@ use_collision = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -8.5)
 size = Vector3(18, 8, 37)
 
+[node name="Block2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=978949707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -23.5)
+operation = 2
+size = Vector3(18, 3, 3)
+
 [node name="Hall" type="CSGBox3D" parent="CSGCombiner3D" unique_id=611301311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 1)
 operation = 2

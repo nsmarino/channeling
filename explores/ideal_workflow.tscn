@@ -1,19 +1,11 @@
 [gd_scene format=3 uid="uid://d3e3nvnmib746"]
 
 [ext_resource type="Material" uid="uid://dsvuuh4hhigg4" path="res://vfx/materials/terrain.tres" id="1_terrain"]
-[ext_resource type="PackedScene" uid="uid://d1bf7eukaq41k" path="res://assets/models/character/fse-pawn.glb" id="2_pawn"]
 
 [node name="IdealWorkflow" type="Node3D" unique_id=1976262866]
 
 [node name="PlayerSpawn" type="Marker3D" parent="." unique_id=1437671202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 14)
-
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=648563996]
-transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 12, 0)
-shadow_enabled = true
-
-[node name="ScalePawn" parent="." unique_id=1692975436 instance=ExtResource("2_pawn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=533782880]
 material_override = ExtResource("1_terrain")

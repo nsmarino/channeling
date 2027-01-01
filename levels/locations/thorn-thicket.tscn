@@ -1010,10 +1010,6 @@ transform = Transform3D(-0.0023960024, 0, -0.79999655, 0, 0.79999995, 0, 0.79999
 [node name="bulb" parent="NavigationRegion3D/seedy-bluff" unique_id=774079029 instance=ExtResource("15_mttyd")]
 transform = Transform3D(0.7001015, 0.6686903, -0.2504243, -0.66824365, 0.7371621, 0.10021147, 0.25161374, 0.09718609, 0.9629369, 4.035428, 1.2058105, -2.854661)
 
-[node name="bulb2" parent="NavigationRegion3D/seedy-bluff" unique_id=870604001 instance=ExtResource("15_mttyd")]
-
-[node name="pot-2" parent="NavigationRegion3D/seedy-bluff" unique_id=1462444551 instance=ExtResource("5_447t1")]
-
 [node name="pot-3" parent="NavigationRegion3D/seedy-bluff" unique_id=509509659 instance=ExtResource("5_447t1")]
 transform = Transform3D(1.2990388, 0, -0.7500002, 0, 1.5, 0, 0.7500002, 0, 1.2990388, 6.889056, -0.42358398, 11.993095)
 
@@ -1022,8 +1018,6 @@ transform = Transform3D(1.2937446, 0.12843333, -0.748153, -0.12343477, 1.494292,
 
 [node name="debris3" parent="NavigationRegion3D/seedy-bluff" unique_id=863716266 instance=ExtResource("7_l71ye")]
 transform = Transform3D(-0.6266017, -0.01784547, 0.20652367, 0.0126184225, 0.6530467, 0.09471385, -0.2069088, 0.093869485, -0.61965907, 4.859629, 0.10113287, 0.42815304)
-
-[node name="debris4" parent="NavigationRegion3D/seedy-bluff" unique_id=1797964668 instance=ExtResource("7_l71ye")]
 
 [node name="triangle-rock" parent="NavigationRegion3D/seedy-bluff" unique_id=470939171 instance=ExtResource("17_eul3c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3587704, -2.323944, -9.426138)
@@ -1097,16 +1091,8 @@ transform = Transform3D(0.88811314, 0, -0.45962492, 0, 1, 0, 0.45962492, 0, 0.88
 [node name="quadstem3" parent="NavigationRegion3D/seedy-bluff" unique_id=1848966767 instance=ExtResource("15_eul3c")]
 transform = Transform3D(0.88811314, 0, -0.45962492, 0, 1, 0, 0.45962492, 0, 0.88811314, -13.8349695, -0.9493408, 2.3820586)
 
-[node name="quadstem2" parent="NavigationRegion3D/seedy-bluff" unique_id=572680284 instance=ExtResource("15_eul3c")]
-
 [node name="quadstem4" parent="NavigationRegion3D/seedy-bluff" unique_id=646503594 instance=ExtResource("15_eul3c")]
 transform = Transform3D(-0.9886209, -0.0989899, 0.11327479, -0.10048165, 0.9949105, -0.0075224834, -0.1119536, -0.018818907, -0.9935356, -13.460984, -0.9865017, -26.621344)
-
-[node name="viney-mushroom8" parent="NavigationRegion3D/seedy-bluff" unique_id=17459566 instance=ExtResource("14_01jbk")]
-
-[node name="button3" parent="NavigationRegion3D/seedy-bluff" unique_id=2017015422 instance=ExtResource("20_5juqb")]
-
-[node name="button2" parent="NavigationRegion3D/seedy-bluff" unique_id=182690848 instance=ExtResource("20_5juqb")]
 
 [node name="swaying-button" parent="NavigationRegion3D/seedy-bluff" unique_id=498664858 instance=ExtResource("23_g02sp")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 5.984309, -0.3800397, 2.5915895)
@@ -1150,8 +1136,6 @@ metadata/_custom_type_script = "uid://cn8rbspth3d0a"
 [node name="spinePillar" parent="NavigationRegion3D/seedy-bluff" unique_id=951215005 instance=ExtResource("26_8kpwi")]
 transform = Transform3D(0.8854276, 0, 0.4647774, 0, 1, 0, -0.46477747, 0, 0.8854275, -10.400021, -0.4418335, -3.139904)
 
-[node name="spinePillar2" parent="NavigationRegion3D/seedy-bluff" unique_id=818459171 instance=ExtResource("26_8kpwi")]
-
 [node name="spinePillar3" parent="NavigationRegion3D/seedy-bluff" unique_id=916566565 instance=ExtResource("26_8kpwi")]
 transform = Transform3D(1.0000011, 0, -1.4901161e-08, 0, 1.0000002, 0, 1.4901161e-08, 0, 1.0000007, 18.102512, -0.52160645, 1.0203638)
 
@@ -1162,6 +1146,7 @@ transform = Transform3D(0.92187417, 0, 0.38749263, 0, 1.0000002, 0, -0.38749275,
 transform = Transform3D(0.92030555, -0.0324313, 0.38985717, 0.09600105, 0.98480785, -0.14469819, -0.37924162, 0.17059286, 0.90943754, 11.307239, -1.8421386, 24.129808)
 
 [node name="DeceasedSoldier" parent="NavigationRegion3D/seedy-bluff" unique_id=1773935602 instance=ExtResource("33_hh85b")]
+transform = Transform3D(0.95012516, 0, 0.31186908, 0, 1, 0, -0.31186908, 0, 0.95012516, 2.1242633, 0, 2.2603683)
 
 [node name="GreenSpore" parent="NavigationRegion3D/seedy-bluff" unique_id=1081168512 instance=ExtResource("34_ho7m0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.945593, 0, -17.489307)
@@ -1340,7 +1325,6 @@ max_attackers = 2
 visible = false
 
 [node name="Lights" type="Node3D" parent="." unique_id=223197341]
-visible = false
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=819330190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.068314, 3.706787, -9.084607)
@@ -1363,7 +1347,6 @@ light_specular = 0.0
 sky_mode = 1
 
 [node name="bg" type="Node3D" parent="." unique_id=187623052]
-visible = false
 
 [node name="triangle-rock2" parent="bg" unique_id=562313623 instance=ExtResource("17_eul3c")]
 transform = Transform3D(11.9060545, 10.20127, 12.416923, -14.293323, 13.785431, 2.3796706, -7.344848, -10.290579, 15.497005, -94.128136, -24.48603, -18.97224)

@@ -8,8 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://suol1snpi07d" path="res://assets/textures/indoor/wall-grunge.jpg" id="wall_grunge"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_blobs"]
+noise_type = 3
 seed = 3
-frequency = 0.125
+frequency = 0.1119
 fractal_type = 0
 
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_blobs"]
@@ -31,9 +32,9 @@ shader_parameter/floor_angle = 50.0
 shader_parameter/ceiling_angle = 50.0
 shader_parameter/surface_fade = 6.0
 shader_parameter/corner_soften = 0.6
-shader_parameter/corner_grunge = 0.45
+shader_parameter/corner_grunge = 0.32999999262384
 shader_parameter/corner_grunge_metres = 1.0
-shader_parameter/corner_climb = 0.0
+shader_parameter/corner_climb = 0.499999988824
 shader_parameter/noise_tex = SubResource("NoiseTexture3D_blobs")
 shader_parameter/noise_cells = 8.0
 shader_parameter/floor_tex = ExtResource("floor")
