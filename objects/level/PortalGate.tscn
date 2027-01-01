@@ -21,8 +21,6 @@ light_specular = 0.0
 [node name="Portal" type="Area3D" parent="." unique_id=777238677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -3.6000001)
 script = ExtResource("2_r3adi")
-target_scene = "uid://dusrite82uxx0"
-target_spawn = &"FromHamptons"
 metadata/_custom_type_script = "uid://bsyino8m8mr5r"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Portal" unique_id=1896776719]
