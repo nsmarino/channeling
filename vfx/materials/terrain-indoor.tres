@@ -1,0 +1,63 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bp0ncgty6xhgn"]
+
+[ext_resource type="Shader" uid="uid://clyl1u17qn70m" path="res://vfx/shaders/terrain-indoor.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://bmjndjnmtuh8p" path="res://assets/textures/indoor/ceiling.jpg" id="ceiling"]
+[ext_resource type="Texture2D" uid="uid://ct8ujqcwruhp2" path="res://assets/textures/indoor/floor.jpg" id="floor"]
+[ext_resource type="Texture2D" uid="uid://cq10hin0qlequ" path="res://assets/textures/indoor/floor-grunge.jpg" id="floor_grunge"]
+[ext_resource type="Texture2D" uid="uid://b0cugjisqv5fa" path="res://assets/textures/indoor/wall.jpg" id="wall"]
+[ext_resource type="Texture2D" uid="uid://suol1snpi07d" path="res://assets/textures/indoor/wall-grunge.jpg" id="wall_grunge"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_blobs"]
+seed = 3
+frequency = 0.125
+fractal_type = 0
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_blobs"]
+noise = SubResource("FastNoiseLite_blobs")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/object_space = false
+shader_parameter/texture_size = 1.0
+shader_parameter/patch_size = 1.0
+shader_parameter/projection_sharpness = 12.0
+shader_parameter/saturation = 1.0
+shader_parameter/brightness = 1.0
+shader_parameter/shade = 0.3
+shader_parameter/shade_metres = 6.0
+shader_parameter/floor_angle = 50.0
+shader_parameter/ceiling_angle = 50.0
+shader_parameter/surface_fade = 6.0
+shader_parameter/corner_soften = 0.6
+shader_parameter/corner_grunge = 0.45
+shader_parameter/corner_grunge_metres = 1.0
+shader_parameter/corner_climb = 0.0
+shader_parameter/noise_tex = SubResource("NoiseTexture3D_blobs")
+shader_parameter/noise_cells = 8.0
+shader_parameter/floor_tex = ExtResource("floor")
+shader_parameter/floor_metres = 4.0
+shader_parameter/floor_tint = Color(0.95, 0.88, 0.78, 1)
+shader_parameter/floor_grunge_tex = ExtResource("floor_grunge")
+shader_parameter/floor_grunge_metres = 4.0
+shader_parameter/floor_grunge_tint = Color(0.72, 0.63, 0.5, 1)
+shader_parameter/floor_grunge_opacity = 0.9
+shader_parameter/floor_grunge_patch_metres = 3.0
+shader_parameter/floor_grunge_low = 0.5
+shader_parameter/floor_grunge_high = 0.8
+shader_parameter/wall_tex = ExtResource("wall")
+shader_parameter/wall_metres = 3.0
+shader_parameter/wall_tint = Color(0.86, 0.9, 0.95, 1)
+shader_parameter/wall_grunge_tex = ExtResource("wall_grunge")
+shader_parameter/wall_grunge_metres = 4.0
+shader_parameter/wall_grunge_tint = Color(0.72, 0.74, 0.64, 1)
+shader_parameter/wall_grunge_opacity = 0.9
+shader_parameter/wall_grunge_patch_metres = 3.5
+shader_parameter/wall_grunge_low = 0.5
+shader_parameter/wall_grunge_high = 0.8
+shader_parameter/ceiling_tex = ExtResource("ceiling")
+shader_parameter/ceiling_metres = 4.0
+shader_parameter/ceiling_tint = Color(0.72, 0.72, 0.75, 1)
+shader_parameter/roughness = 0.9
+shader_parameter/specular = 0.3

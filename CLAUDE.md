@@ -777,6 +777,20 @@ them as if rounded, `corner_climb` lets the ground drift up the wall and
 `corner_breakup` makes that line wavy. It only shows on baked CSG (see below);
 live CSG keeps hard corners. Test scene: `explores/ideal_workflow.tscn` (ramps at 15/30/45/60 degrees for tuning Slope).
 
+### Indoor material (`vfx/shaders/terrain-indoor.gdshader`)
+
+The same workflow for built rooms; set is `vfx/materials/terrain-indoor.tres`,
+textures in `assets/textures/indoor/`. A face's angle makes it floor, wall or
+ceiling (`floor_angle`, `ceiling_angle`), each with its own texture, size and tint.
+Floor Grunge shows only on floors, Wall Grunge on walls and ceilings, in patches of
+3D noise. Floors and ceilings project straight down and walls from the side, never
+blended, so tile and block lines stay clean. On baked CSG, `corner_soften` rounds
+the lighting and `corner_grunge` gathers grunge in inside corners; `corner_climb`
+(0 = off) lets Floor Grunge up the foot of a wall. Prototype:
+`explores/explore-csg/indoor-terrain.tscn`. Where two smooth curved CSG shapes touch
+(a round column into a vault), CSG averages their normals and shading smears: turn
+Smooth Faces off on one.
+
 ### Baking CSG (`addons/csg_bake/`)
 
 Block a level out in CSG in **its own scene**, then press **Bake CSG** in the 3D
@@ -787,7 +801,7 @@ Everything else in the CSG scene (lights, spawns, props) is left out, and so is
 hidden CSG. Use one combiner per area, so off-screen ones are culled. Shift-click
 adds lightmap UVs. Never edit a baked scene: change the CSG and bake again, then
 re-bake the level's navmesh. If the material has a `corner_soften` uniform
-(terrain), `csg_corners.gd` also cuts the visible mesh finer near inside corners
+(both terrain shaders), `csg_corners.gd` also cuts the visible mesh finer near inside corners
 and stores each corner's distance and rounded facing in the vertex COLOR;
 collision keeps the plain mesh. It only finds corners within one combiner, not
 where two combiners touch. Bakes from before this need baking again to get it.
