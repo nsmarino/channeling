@@ -7,6 +7,10 @@
 // instead of breaking at the edge. Slope then thins a layer out on steep faces,
 // so walls and ceilings go back to rock.
 //
+// Bake CSG also marks a mesh's inside corners (addons/csg_bake/csg_corners.gd);
+// Corner uses that to round them off and let the ground drift up walls. Live CSG
+// has no marks, so it shows hard corners until it's baked.
+//
 // Ported from the Ucupaint material on `tetromino` in the Blender repo
 // (tools/tetro-reference.blend).
 shader_type spatial;
@@ -34,6 +38,20 @@ uniform float slope_start : hint_range(0.0, 90.0, 0.5) = 30.0;
 uniform float slope_end : hint_range(0.0, 90.0, 0.5) = 50.0;
 /** Lets noise push that line up and down (degrees), so it isn't a clean cut. */
 uniform float slope_breakup : hint_range(0.0, 45.0, 0.5) = 12.0;
+
+group_uniforms Corner;
+/** Metres either side of an inside corner that are lit as if it were rounded. The
+	shape stays sharp. 0 = off. */
+uniform float corner_soften : hint_range(0.0, 1.5, 0.01) = 1.0;
+/** How far the ground layers drift up a wall from its foot (metres). Negative =
+	rock spills onto the floor instead. */
+uniform float corner_climb : hint_range(-1.0, 1.0, 0.01) = 0.3;
+/** How far noise pushes that line up and down (metres). */
+uniform float corner_breakup : hint_range(0.0, 1.0, 0.01) = 0.5;
+/** Size of those bumps along the wall. */
+uniform float corner_breakup_metres = 1.5;
+/** Metres the ground takes to fade into rock. Small = a crisp edge. */
+uniform float corner_fade : hint_range(0.01, 1.0, 0.01) = 0.25;
 
 group_uniforms Noise;
 /** Seamless smooth 3D noise behind every patch and shade. */
@@ -100,8 +118,16 @@ group_uniforms;
 varying vec3 tex_pos;
 varying vec3 tex_normal;
 varying vec3 world_normal;
+// What Bake CSG stored: where a rounded corner would face, and how far it is.
+varying vec3 corner_normal;
+varying float corner_distance;
+
+// How far from a corner a bake knows its distance; REACH in csg_corners.gd.
+const float CORNER_REACH = 1.5;
 
 void vertex() {
+	corner_normal = COLOR.rgb * 2.0 - 1.0;
+	corner_distance = COLOR.a * CORNER_REACH;
 	world_normal = MODEL_NORMAL_MATRIX * NORMAL;
 	if (object_space) {
 		// Undo the scale, so a stretched object doesn't stretch its texture.
@@ -151,6 +177,19 @@ vec3 overlay(vec3 base, vec3 blend) {
 }
 
 void fragment() {
+	vec3 face_normal = normalize(world_normal);
+	vec3 corner_world = face_normal;
+	bool near_corner = corner_distance < CORNER_REACH * 0.995;
+	if (near_corner) {
+		corner_world = normalize(MODEL_NORMAL_MATRIX * corner_normal);
+		float bend = 1.0 - smoothstep(0.0, 1.0, corner_distance / max(corner_soften, 0.001));
+		if (bend > 0.0) {
+			// Lighting only: a bent projection would smear the texture down the wall.
+			vec3 bent = normalize(mix(face_normal, corner_world, bend));
+			NORMAL = normalize((VIEW_MATRIX * vec4(bent, 0.0)).xyz);
+		}
+	}
+
 	vec3 w = pow(abs(normalize(tex_normal)), vec3(projection_sharpness));
 	w /= w.x + w.y + w.z;
 	w *= step(0.01, w);
@@ -168,11 +207,24 @@ void fragment() {
 	float sand_n = blobs(q, sand_patch_metres, 0.19);
 	float sand_shade_n = blobs(q, sand_shade_metres, 0.83);
 	float mud_n = blobs(q, mud_patch_metres, 0.53);
+	float corner_n = blobs(q, corner_breakup_metres, 0.71) * 0.7
+			+ blobs(q, corner_breakup_metres * 0.35, 0.29) * 0.3;
 
 	// 1 on flat ground, 0 on anything steeper than slope_end.
-	float angle = degrees(acos(clamp(normalize(world_normal).y, -1.0, 1.0)));
+	float angle = degrees(acos(clamp(face_normal.y, -1.0, 1.0)));
 	angle += (talus_n - 0.5) * 2.0 * slope_breakup;
 	float flatness = 1.0 - smoothstep(slope_start, max(slope_end, slope_start + 0.1), angle);
+	if (near_corner) {
+		// Measured up the wall from its foot, and below zero out across the floor, so
+		// one wavy line can wander over the corner.
+		float height = corner_distance * mix(1.0, -1.0, flatness);
+		float line = corner_climb + (corner_n - 0.5) * 3.0 * corner_breakup;
+		float drift = 1.0 - smoothstep(line - corner_fade, line + corner_fade, height);
+		// Only where the corner opens upward: not ceilings, nor wall meeting wall.
+		float near = smoothstep(0.1, 0.4, corner_world.y)
+				* (1.0 - smoothstep(0.75, 1.0, corner_distance / CORNER_REACH));
+		flatness = mix(flatness, drift, near);
+	}
 
 	float talus_a = cover(talus_n, talus_low, talus_high, talus_opacity, flatness, talus_slope);
 	float sand_a = cover(sand_n, sand_low, sand_high, sand_opacity, flatness, sand_slope);

@@ -12,9 +12,14 @@ extends RefCounted
 ## The result is one binary scene with the meshes inside it, rewritten whole by
 ## each bake. Its path stays the same, so levels that instance it follow along.
 ## Don't edit it: the next bake overwrites it.
+##
+## Pieces whose material reads corners (terrain.gdshader) also get them marked; see
+## csg_corners.gd.
 
 ## Marks a scene as ours to overwrite, and says what it was baked from.
 const SOURCE_META: StringName = &"csg_bake_source"
+
+const CsgCorners: GDScript = preload("csg_corners.gd")
 
 
 ## "res://levels/cave_csg.tscn" → "res://levels/cave_csg_baked.scn".
@@ -97,6 +102,10 @@ static func _bake_piece(csg: CSGShape3D, place: Transform3D, baked: Node3D,
 	if place.basis.determinant() < 0.0:
 		result.warnings.append("%s is mirrored by a negative scale; its faces may be inside out." % csg.name)
 	var mesh: ArrayMesh = _tidy_mesh(source, stretch)
+	# Collision keeps the plain mesh: the extra triangles are only for the shader.
+	var faces: PackedVector3Array = mesh.get_faces()
+	if _reads_corners(csg, mesh):
+		mesh = CsgCorners.new().mark(mesh)
 	if lightmap_uvs:
 		var err: Error = mesh.lightmap_unwrap(Transform3D(turn, place.origin), 0.2)
 		if err != OK:
@@ -124,7 +133,7 @@ static func _bake_piece(csg: CSGShape3D, place: Transform3D, baked: Node3D,
 		body.collision_mask = csg.collision_mask
 		body.collision_priority = csg.collision_priority
 		var shape := ConcavePolygonShape3D.new()
-		shape.set_faces(mesh.get_faces())
+		shape.set_faces(faces)
 		var collision := CollisionShape3D.new()
 		collision.shape = shape
 		view.name = "Mesh"
@@ -148,6 +157,15 @@ static func _bake_piece(csg: CSGShape3D, place: Transform3D, baked: Node3D,
 	result.pieces += 1
 	for i: int in mesh.get_surface_count():
 		result.triangles += mesh.surface_get_array_index_len(i) / 3
+
+
+static func _reads_corners(csg: CSGShape3D, mesh: ArrayMesh) -> bool:
+	if csg.material_override != null:
+		return CsgCorners.wanted_by(csg.material_override)
+	for i: int in mesh.get_surface_count():
+		if CsgCorners.wanted_by(mesh.surface_get_material(i)):
+			return true
+	return false
 
 
 ## The same mesh with `stretch` applied and shared vertices merged, which CSG

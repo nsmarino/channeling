@@ -772,7 +772,10 @@ shape under it gets it. Turn on `object_space` for anything that moves, or the
 texture slides across it. Ported from the Ucupaint material in the Blender repo's
 `tools/tetro-reference.blend`; Blender's AgX view mutes colour, which Grade
 (`saturation`, `brightness`) stands in for. Textures: `assets/textures/terrain/`.
-Test scene: `explores/ideal_workflow.tscn` (ramps at 15/30/45/60 degrees for tuning Slope).
+**Corner** softens inside corners (wall meets floor or wall): `corner_soften` lights
+them as if rounded, `corner_climb` lets the ground drift up the wall and
+`corner_breakup` makes that line wavy. It only shows on baked CSG (see below);
+live CSG keeps hard corners. Test scene: `explores/ideal_workflow.tscn` (ramps at 15/30/45/60 degrees for tuning Slope).
 
 ### Baking CSG (`addons/csg_bake/`)
 
@@ -783,7 +786,12 @@ collision), keeping its place, Material Override, collision layers and groups.
 Everything else in the CSG scene (lights, spawns, props) is left out, and so is
 hidden CSG. Use one combiner per area, so off-screen ones are culled. Shift-click
 adds lightmap UVs. Never edit a baked scene: change the CSG and bake again, then
-re-bake the level's navmesh. Instance it at the level's origin, or world-projected
+re-bake the level's navmesh. If the material has a `corner_soften` uniform
+(terrain), `csg_corners.gd` also cuts the visible mesh finer near inside corners
+and stores each corner's distance and rounded facing in the vertex COLOR;
+collision keeps the plain mesh. It only finds corners within one combiner, not
+where two combiners touch. Bakes from before this need baking again to get it.
+Instance it at the level's origin, or world-projected
 materials (terrain) won't line up with the CSG scene. `csg_baker.gd` does the work
 and runs in-game too, for testing; it refuses to overwrite a scene it didn't bake.
 
