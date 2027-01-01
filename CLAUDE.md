@@ -13,7 +13,7 @@ Combat is **bump-based** — you damage things by running into them — not shoo
 A bump needs the player moving *toward* the target (`BumpCombat` ›
 `max_bump_angle`) and not being thrown by a hit, so an enemy's lunge never damages
 the enemy.
-The player has no gun, and the `attack` input only advances dialogue.
+The player has no gun and no attack button. Only `interact` advances dialogue.
 
 Main scene: `main.tscn` (project root), which loads one location scene from
 `levels/` (see Locations). The project ships a Godot MCP server
@@ -684,7 +684,7 @@ the Interaction's parent. It plays `sound` on pickup (default
 
 **`KeyItemsUI`** (Main › HUD) shows a thumbnail per item in the lower left
 (pop-in on pickup, rebuilt from the Inventory on load). `key_items_inspect`
-(U / d-pad up) toggles inspect mode: a vignette, `key_item_prev` / `key_item_next`
+(U / Square) toggles inspect mode: a vignette, `key_item_prev` / `key_item_next`
 (arrows / d-pad) pick an item, which grows with a white glow
 (`icon_glow.gdshader`) while its description shows as a serif italic subtitle;
 "Nothing carried" when empty. A hint under the thumbnails reads "[U] Items" /
@@ -733,10 +733,12 @@ player. The brain collects regions from the actions that reference them.
 ### Input map (`project.godot`)
 
 Keyboard + gamepad throughout. `move_*` (WASD **and** IJKL), `jump`, `look_*`,
-`lock_on` (R3), `attack` (LMB / R2), `dash` (H / LB), `heal` (P),
-`ability_1` (`[` / X), `ability_2` (`'`; no pad button yet), `interact`
-(O / E / Y), `restart` (R / Back), `key_items_inspect` (U / d-pad up),
-`key_item_prev` / `key_item_next` (← → / d-pad left, right).
+`lock_on` (currently unbound, so lock-on is unreachable), `dash` (H / R1), `heal` (P / Triangle),
+`ability_1` (`;` / L1), `ability_2` (`'` / L2), `interact` (O / E / X),
+`restart` (R / Share), `key_items_inspect` (U / Square),
+`key_item_prev` / `key_item_next` (← → / d-pad left, right). `jump` is Space /
+Circle. Pad names are PlayStation's (X = the bottom button). The d-pad is for
+menus only; R3 is free and R2 is reserved for consumables.
 
 ### Collision layers
 

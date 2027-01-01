@@ -19,13 +19,13 @@ class_name DialogueBox
 ## next press moves on.
 ##
 ## Choices: `ask()` types a question, then lists options under it. Up/down (or
-## left/right) moves the highlight; only `choice_confirm_actions` picks, so the
-## jump/attack presses that skip through dialogue can't choose by accident.
+## left/right) moves the highlight; `choice_confirm_actions` picks, after
+## `choice_input_delay`, so mashing through dialogue can't choose by accident.
 
 ## Typewriter speed.
 @export var characters_per_second: float = 45.0
-## Any of these advances a line. `attack` is LMB, so a mouse click works too.
-@export var advance_actions: Array[StringName] = [&"interact", &"jump", &"attack"]
+## Any of these advances a line.
+@export var advance_actions: Array[StringName] = [&"interact"]
 @export var fade_in_duration: float = 0.25
 @export var fade_out_duration: float = 0.25
 ## Seconds for one blink of the ▼ continue hint (0 = steady).
